@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แจ้งซ่อมและขอใช้บริการ งานอาคารสถานที่ มทร.อีสาน วข.สุรินทร์</title>
+<style>
+  html, body { margin: 0; height: 100%; }
+  iframe { border: 0; width: 100%; height: 100vh; height: 100dvh; display: block; }
+</style>
+</head>
+<body>
+<iframe id="app" title="แจ้งซ่อมและขอใช้บริการ"></iframe>
+<script>
+  // วางลิงก์เว็บแอปที่ลงท้าย /exec ตรงนี้
+  var APP = 'https://script.google.com/macros/s/AKfycbxBAtG_1QZSNHs6jtt6tgZVNoAvfEI-WBCWpTHKGLR7mNLbZrJbdwBOq4_32KX2mEaC/exec';
+
+  // ส่งต่อเฉพาะหน้าติดตามสถานะ ไม่รับค่าอื่นจากลิงก์
+  var q = new URLSearchParams(location.search), out = new URLSearchParams();
+  if (q.get('page') === 'track') {
+    out.set('page', 'track');
+    if (q.get('job')) out.set('job', q.get('job'));
+  }
+  document.getElementById('app').src = APP + (out.toString() ? '?' + out : '');
+</script>
+</body>
+</html>
