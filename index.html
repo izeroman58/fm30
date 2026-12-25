@@ -15,12 +15,11 @@
   // วางลิงก์เว็บแอปที่ลงท้าย /exec ตรงนี้
   var APP = 'https://script.google.com/macros/s/AKfycbxBAtG_1QZSNHs6jtt6tgZVNoAvfEI-WBCWpTHKGLR7mNLbZrJbdwBOq4_32KX2mEaC/exec';
 
-  // ส่งต่อเฉพาะหน้าติดตามสถานะ ไม่รับค่าอื่นจากลิงก์
+  // ส่งต่อเฉพาะหน้าที่รู้จัก ไม่รับค่าอื่นจากลิงก์
   var q = new URLSearchParams(location.search), out = new URLSearchParams();
-  if (q.get('page') === 'track') {
-    out.set('page', 'track');
-    if (q.get('job')) out.set('job', q.get('job'));
-  }
+  var page = q.get('page');
+  if (page === 'staff' || page === 'calendar' || page === 'track') out.set('page', page);
+  if (page === 'track' && q.get('job')) out.set('job', q.get('job'));
   document.getElementById('app').src = APP + (out.toString() ? '?' + out : '');
 </script>
 </body>
