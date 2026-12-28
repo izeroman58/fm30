@@ -20,7 +20,19 @@
   var page = q.get('page');
   if (page === 'staff' || page === 'calendar' || page === 'track') out.set('page', page);
   if (page === 'track' && q.get('job')) out.set('job', q.get('job'));
-  document.getElementById('app').src = APP + (out.toString() ? '?' + out : '');
+  var frame = document.getElementById('app');
+
+  // จำการเข้าระบบไว้ในเครื่อง: คุยเฉพาะกับหน้าแอปที่อยู่ในกรอบนี้เท่านั้น
+  function inside(w) { for (var i = 0; w && i < 5; i++, w = w.parent) { if (w === frame.contentWindow) return true; if (w === w.parent) break; } return false; }
+  window.addEventListener('message', function (e) {
+    var m = e.data;
+    if (!m || !/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(e.origin) || !e.source || !inside(e.source)) return;
+    try {
+      if (m.fm30 === 'get') e.source.postMessage({ fm30: 'session', value: localStorage.getItem('fm30s') || '' }, e.origin);
+      if (m.fm30 === 'set') { if (m.value) localStorage.setItem('fm30s', String(m.value).slice(0, 600)); else localStorage.removeItem('fm30s'); }
+    } catch (err) { /* เครื่องปิดที่เก็บข้อมูล: เข้าระบบใหม่ทุกครั้ง */ }
+  });
+  frame.src = APP + (out.toString() ? '?' + out : '');
 </script>
 </body>
 </html>
