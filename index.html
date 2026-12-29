@@ -200,7 +200,7 @@ var BOOT = (function () {
   var q = new URLSearchParams(location.search), page = q.get('page'), form = {"types":["งานซ่อมบำรุงไฟฟ้า","งานซ่อมบำรุงประปา","งานซ่อมแซมครุภัณฑ์","งานซ่อมแซมอาคาร","งานขนย้ายวัสดุและจัดสถานที่","อื่น ๆ"],"places":[],"evalItems":[["1.1","การให้บริการเป็นไปตามระยะเวลาที่กำหนด"],["1.2","มีความตรงเวลาตามที่นัดหมาย"],["2.1","ปฏิบัติงานอย่างมีระบบ มีขั้นตอน"],["2.2","ขั้นตอนการให้บริการสะดวก รวดเร็ว ทันต่อการดำเนินงาน"],["2.3","สามารถติดต่อประสานงานโดยไม่มีอุปสรรค"],["2.4","มีการรับฟังความคิดเห็นและข้อเสนอแนะจากผู้ขอใช้บริการ"],["3.1","ให้บริการด้วยความสุภาพ เป็นมิตร"],["3.2","ดูแลเอาใจใส่ กระตือรือร้น เต็มใจให้บริการ"],["3.3","มีความซื่อสัตย์สุจริตในการปฏิบัติหน้าที่ เช่น ไม่รับค่าตอบแทน,อามิสสินจ้าง"],["4.1","สภาพห้องที่มาติดต่อเอื้ออำนวยต่อการให้บริการ"],["4.2","วัสดุอุปกรณ์เครื่องมือในการให้บริการมีความพร้อมเหมาะสมกับงาน"],["4.3","เอกสารและฟอร์มข้อมูลมีความชัดเจน เหมาะสม"],["5.1","การให้บริการแบบมืออาชีพและมีทักษะ"],["5.2","การให้บริการไม่มีข้อบกพร่องหรือต้องแก้ไข"],["5.3","การให้บริการคำแนะนำและช่วยแก้ไขอุปสรรค"]],"layouts":[]};
   try { form = JSON.parse(localStorage.getItem('fm30p:form')) || form; } catch (e) { }
   page = ['staff', 'calendar', 'track'].indexOf(page) >= 0 ? page : 'request';
-  return { page: page, k: '', job: page === 'track' ? q.get('job') || '' : '', api: 'https://script.google.com/macros/s/AKfycbxBAtG_1QZSNHs6jtt6tgZVNoAvfEI-WBCWpTHKGLR7mNLbZrJbdwBOq4_32KX2mEaC/exec', home: './', version: '4.3', sso: '', ssoError: '', form: form };
+  return { page: page, k: '', job: page === 'track' ? q.get('job') || '' : '', api: 'https://script.google.com/macros/s/AKfycbxBAtG_1QZSNHs6jtt6tgZVNoAvfEI-WBCWpTHKGLR7mNLbZrJbdwBOq4_32KX2mEaC/exec', home: './', version: '4.4', sso: '', ssoError: '', form: form };
 })();
 var app = document.getElementById('app');
 var LOGO = '';
@@ -904,12 +904,15 @@ function staffLog(j) { var x = SESSION && D && D.me && D.me.staff ? (j.duty ? fi
 function logBlock(j, d) {
   if (j.carried) return null;
   var g = j.log, full = staffLog(j), can = j.day <= todayStr() && j.day >= addDays(todayStr(), -7) && !(j.done && g && g.end);
-  if (!g && !can) return null;
+  var early = j.day > todayStr();
+  if (!g && !can && !early && j.done) return null;
   return h('div', { class: 'worklog' }, h('b', { text: '⏱ เวลาปฏิบัติงานจริง' }), h('div', { text: g ? logText(g) : 'ยังไม่ได้บันทึก' }),
     full && full.note ? h('div', { style: 'white-space:pre-wrap', text: 'รายละเอียด / อุปสรรค: ' + full.note }) : null,
     full && full.by ? h('div', { class: 'muted', text: 'บันทึกโดย ' + full.by }) : null,
     g && g.end && !j.done ? h('div', { class: 'muted', text: 'รอหัวหน้ายืนยันว่างานเสร็จ' }) : null,
     can ? h('button', { class: 'green', text: g ? 'บันทึก / แก้เวลางาน' : 'บันทึกเวลางาน', onclick: function () { logForm(j, d); } }) : null,
+    early ? [h('button', { disabled: true, text: 'บันทึกเวลางาน' }), h('div', { class: 'muted', text: 'ปุ่มนี้เปิดให้กดในวันงาน ' + thDate(j.day) })] : null,
+    !can && !early && !(g && g.end) ? h('div', { class: 'muted', text: 'เลยกำหนดบันทึกย้อนหลัง 7 วัน กรุณาแจ้งหัวหน้า' }) : null,
     can && !canDuty() ? h('div', { class: 'muted', text: 'สำหรับผู้ที่ได้รับมอบหมายงานนี้ ไม่ต้องเข้าระบบ' }) : null);
 }
 /* ฟอร์มตัวใหญ่ กดน้อย: เลือกชื่อ ลงเวลา บันทึก */
@@ -1911,11 +1914,16 @@ VIEWS.profile = function (box) {
   box.appendChild(card);
 };
 function bars(list, max) { return list.map(function (x) { return h('div', { class: 'bar' }, h('span', { text: x[0] }), h('span', { class: 't' }, h('i', { style: 'width:' + Math.round(x[1] / (max || 1) * 100) + '%' })), h('b', { text: x[1] })); }); }
+function minText(m) { m = Math.round(m); return (m >= 60 ? Math.floor(m / 60) + ' ชม. ' : '') + (m % 60 || m < 60 ? m % 60 + ' นาที' : ''); }
 VIEWS.stats = function (box) {
   var s = D.stats;
   box.appendChild(h('div', { class: 'card' }, h('h2', { text: 'จำนวนงานเดือนนี้แยกตามประเภท' }), bars(s.byType, Math.max.apply(null, s.byType.map(function (x) { return x[1]; }).concat(1))),
     h('h2', { text: 'สรุปเดือนนี้' }), [['รับแจ้งทั้งหมด', s.total + ' งาน'], ['ปิดงานแล้ว', s.closed + ' งาน'], ['เวลาเฉลี่ยจนเสร็จ', s.avgDays === null ? '-' : s.avgDays + ' วัน'], ['เสร็จตามกำหนด', s.onTimePct === null ? '-' : s.onTimePct + '%']]
-      .map(function (x) { return h('div', { class: 'item' }, h('b', { text: x[0] }), h('span', { text: x[1] })); })));
+      .map(function (x) { return h('div', { class: 'item' }, h('b', { text: x[0] }), h('span', { text: x[1] })); }),
+    s.work ? [h('h2', { text: 'เวลาปฏิบัติงานจริงเฉลี่ยต่องาน' }),
+      s.workJobs ? [['ทุกประเภท', s.workJobs, s.workMins]].concat(s.work.map(function (x) { return [TYPES_SHORT[x[0]] || x[0], x[1], x[2]]; })).filter(function (x) { return x[1]; }).map(function (x) {
+        return h('div', { class: 'item' }, h('b', { text: x[0] }), h('span', { text: minText(x[2] / x[1]) + ' (' + x[1] + ' งาน)' })); }) : h('div', { class: 'muted', text: 'ยังไม่มีงานที่เสร็จและลงเวลาครบในเดือนนี้' })] : null,
+    h('div', { class: 'muted', text: 'คิดจากเวลาที่ผู้ปฏิบัติงานหรือหัวหน้าบันทึกไว้ งานที่ไม่มีเวลาจริงใช้เวลาที่หัวหน้ากดว่าเสร็จในการหาวันเฉลี่ย' })));
 };
 /* ---------- รายงานความพึงพอใจ ---------- */
 var EV_GROUPS = ['ด้านเวลา', 'ด้านกระบวนการ ขั้นตอนการให้บริการ', 'ด้านการให้บริการของเจ้าหน้าที่', 'ด้านสิ่งอำนวยความสะดวก', 'คุณภาพการให้บริการ'], EV_WORD = { 5: 'มากที่สุด', 4: 'มาก', 3: 'ปานกลาง', 2: 'น้อย', 1: 'น้อยที่สุด' };
