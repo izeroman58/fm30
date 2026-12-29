@@ -200,7 +200,7 @@ var BOOT = (function () {
   var q = new URLSearchParams(location.search), page = q.get('page'), form = {"types":["งานซ่อมบำรุงไฟฟ้า","งานซ่อมบำรุงประปา","งานซ่อมแซมครุภัณฑ์","งานซ่อมแซมอาคาร","งานขนย้ายวัสดุและจัดสถานที่","อื่น ๆ"],"places":[],"evalItems":[["1.1","การให้บริการเป็นไปตามระยะเวลาที่กำหนด"],["1.2","มีความตรงเวลาตามที่นัดหมาย"],["2.1","ปฏิบัติงานอย่างมีระบบ มีขั้นตอน"],["2.2","ขั้นตอนการให้บริการสะดวก รวดเร็ว ทันต่อการดำเนินงาน"],["2.3","สามารถติดต่อประสานงานโดยไม่มีอุปสรรค"],["2.4","มีการรับฟังความคิดเห็นและข้อเสนอแนะจากผู้ขอใช้บริการ"],["3.1","ให้บริการด้วยความสุภาพ เป็นมิตร"],["3.2","ดูแลเอาใจใส่ กระตือรือร้น เต็มใจให้บริการ"],["3.3","มีความซื่อสัตย์สุจริตในการปฏิบัติหน้าที่ เช่น ไม่รับค่าตอบแทน,อามิสสินจ้าง"],["4.1","สภาพห้องที่มาติดต่อเอื้ออำนวยต่อการให้บริการ"],["4.2","วัสดุอุปกรณ์เครื่องมือในการให้บริการมีความพร้อมเหมาะสมกับงาน"],["4.3","เอกสารและฟอร์มข้อมูลมีความชัดเจน เหมาะสม"],["5.1","การให้บริการแบบมืออาชีพและมีทักษะ"],["5.2","การให้บริการไม่มีข้อบกพร่องหรือต้องแก้ไข"],["5.3","การให้บริการคำแนะนำและช่วยแก้ไขอุปสรรค"]],"layouts":[]};
   try { form = JSON.parse(localStorage.getItem('fm30p:form')) || form; } catch (e) { }
   page = ['staff', 'calendar', 'track'].indexOf(page) >= 0 ? page : 'request';
-  return { page: page, k: '', job: page === 'track' ? q.get('job') || '' : '', api: 'https://script.google.com/macros/s/AKfycbxBAtG_1QZSNHs6jtt6tgZVNoAvfEI-WBCWpTHKGLR7mNLbZrJbdwBOq4_32KX2mEaC/exec', home: './', version: '4.1', sso: '', ssoError: '', form: form };
+  return { page: page, k: '', job: page === 'track' ? q.get('job') || '' : '', api: 'https://script.google.com/macros/s/AKfycbxBAtG_1QZSNHs6jtt6tgZVNoAvfEI-WBCWpTHKGLR7mNLbZrJbdwBOq4_32KX2mEaC/exec', home: './', version: '4.2', sso: '', ssoError: '', form: form };
 })();
 var app = document.getElementById('app');
 var LOGO = '';
@@ -551,7 +551,7 @@ function homeView() { return D.me.staff ? 'queue' : D.me.buyer ? 'director' : 'm
 function mayView(id) { return menuGroups().some(function (g) { return g.items.some(function (x) { return x[0] === id; }); }); }
 function roleText() {
   var r = D.me.role;
-  return D.me.acting ? 'ปฏิบัติหน้าที่แทนหัวหน้าแผนก' : r === 'หัวหน้างาน' ? 'หัวหน้างานอำนวยการ' : r === 'หัวหน้าแผนก' ? 'หัวหน้าแผนกอาคารสถานที่' : r;
+  return D.me.acting ? 'รักษาราชการแทนหัวหน้าแผนก' : r === 'หัวหน้างาน' ? 'หัวหน้างานอำนวยการ' : r === 'หัวหน้าแผนก' ? 'หัวหน้าแผนกอาคารสถานที่' : r;
 }
 function go(id) {
   closeNav();
@@ -1497,11 +1497,11 @@ var VIEWS = {};
 VIEWS.queue = function (box) {
   var me = D.me, wait = myQueue();
   if (me.role === 'หัวหน้างาน') box.appendChild(h('div', { class: 'card item', style: 'flex-direction:row;border:2px solid ' + (me.acting ? '#e0a100' : '#c5cde8') },
-    h('div', {}, h('b', { text: me.acting ? 'กำลังปฏิบัติหน้าที่แทนหัวหน้าแผนกอาคารสถานที่' : 'หัวหน้าแผนกอาคารสถานที่ลา?' }), h('div', { class: 'muted', text: 'เมื่อเปิด จะจัดคิว มอบหมายงาน และพิจารณาลำดับ 1 แทนได้' })),
-    h('button', { class: me.acting ? 'blue' : 'line', text: me.acting ? 'สิ้นสุดการทำแทน' : 'ปฏิบัติหน้าที่แทน', onclick: function () {
-      if (confirm(me.acting ? 'สิ้นสุดการปฏิบัติหน้าที่แทน?' : 'เริ่มปฏิบัติหน้าที่แทนหัวหน้าแผนก?')) { changes++; call('setActing', [SESSION, !me.acting], function () { changes++; D = null; wipeCache(); load(); }, box, this); }
+    h('div', {}, h('b', { text: me.acting ? 'กำลังรักษาราชการแทนหัวหน้าแผนกอาคารสถานที่' : 'หัวหน้าแผนกอาคารสถานที่ลา?' }), h('div', { class: 'muted', text: me.headLeave ? 'หัวหน้าแผนกลา ' + leaveSpan(me.headLeave) + ' ท่านทำแทนได้ทุกอย่างจนครบวันลา' : me.acting ? 'ท่านจัดคิว มอบหมายงาน และพิจารณาลำดับ 1 แทนได้' : 'บันทึกวันลาของหัวหน้าแผนกไว้ ระบบจะเปิดให้เองในวันลา หรือกดเริ่มเองเมื่อจำเป็น' })),
+    me.headLeave ? null : h('button', { class: me.acting ? 'blue' : 'line', text: me.acting ? 'สิ้นสุดการรักษาราชการแทน' : 'เริ่มรักษาราชการแทน', onclick: function () {
+      if (confirm(me.acting ? 'สิ้นสุดการรักษาราชการแทน?' : 'เริ่มรักษาราชการแทนหัวหน้าแผนก?')) { changes++; call('setActing', [SESSION, !me.acting], function () { changes++; D = null; wipeCache(); load(); }, box, this); }
     } })));
-  else if (D.actingName) box.appendChild(h('div', { class: 'msg', text: D.actingName + ' กำลังปฏิบัติหน้าที่แทนหัวหน้าแผนก' }));
+  else if (D.actingName) box.appendChild(h('div', { class: 'msg', text: D.actingName + ' กำลังรักษาราชการแทนหัวหน้าแผนก' }));
   box.appendChild(h('div', { class: 'card wait' }, h('h2', { text: 'รอท่านพิจารณาและลงนาม (' + wait.length + ')' }),
     wait.map(function (w) {
       return h('div', { class: 'item' }, h('div', {}, h('b', { text: w.j['เลขงาน'] + ' ' + w.j['รายละเอียด'].slice(0, 60) }),
@@ -1628,7 +1628,7 @@ function review(no, step) {
         if (!note.value.trim()) return say(card, 'กรุณาระบุเหตุผลในช่องความเห็น');
         if (confirm('ส่งกลับและยกเลิกคำขอ ' + no + '? ผู้ขอต้องส่งใหม่')) { var x = job(no); x['สถานะ'] = 'ยกเลิก'; x['ขั้นพิจารณา'] = ''; syncJob(no); if (!state.closed) D.jobs.splice(D.jobs.indexOf(x), 1); send('sendBack', [SESSION, no, note.value]); render(); }
       } }));
-    page([h('h2', { text: no + ' · ' + (step === 2 ? 'ลำดับ 2: หัวหน้างานอำนวยการ' : D.me.acting ? 'ลำดับ 1: ปฏิบัติหน้าที่แทนหัวหน้าแผนก' : 'ลำดับ 1: หัวหน้าแผนกอาคารสถานที่') }), h('div', { class: 'review' }, card, wrap)]);
+    page([h('h2', { text: no + ' · ' + (step === 2 ? 'ลำดับ 2: หัวหน้างานอำนวยการ' : D.me.acting ? 'ลำดับ 1: รักษาราชการแทนหัวหน้าแผนก' : 'ลำดับ 1: หัวหน้าแผนกอาคารสถานที่') }), h('div', { class: 'review' }, card, wrap)]);
     draw();
   });
 }
@@ -1711,7 +1711,10 @@ VIEWS.duty = function (box) {
       x[1].disabled = !!(a && a.all); x[1].className = a && a.all ? 'away' : (k >= 0 ? 'on' : '') + (a ? ' part' : '');
       x[1].setAttribute('aria-pressed', String(k >= 0)); x[1].textContent = label(x[0]) + (a ? ' · ' + a.text : '');
     });
-  };
+    var firsts = !f.weekly || !f.from ? [] : f.days.map(function (n) { for (var i = 0, day = f.from; i < 7; i++, day = addDays(day, 1)) if (String(utc(day).getUTCDay() || 7) === n) return { n: n, day: day }; })
+      .filter(function (x) { return !f.to || x.day <= f.to; }).sort(function (a, b) { return a.day < b.day ? -1 : 1; });
+    hint.textContent = firsts.length ? 'ขึ้นปฏิทินครั้งแรก: ' + firsts.map(function (x) { return 'วัน' + DOW[x.n - 1] + ' ' + thDate(x.day); }).join(' · ') : '';
+  }, hint = h('div', { style: 'color:#14532d', role: 'status' });
   var toggle = function (arr, value, text) {
     var b = h('button', { type: 'button', class: arr.indexOf(value) >= 0 ? 'on' : '', 'aria-pressed': String(arr.indexOf(value) >= 0), text: text, onclick: function () {
       var k = arr.indexOf(value); if (k >= 0) arr.splice(k, 1); else arr.push(value);
@@ -1753,6 +1756,7 @@ VIEWS.duty = function (box) {
     h('b', { text: 'รูปแบบ' }),
     h('div', { class: 'btns' }, mode(false, 'ตามวันที่'), mode(true, 'งานประจำทุกสัปดาห์')),
     f.weekly ? [h('b', { text: 'ทำทุกวัน *' }), h('div', { class: 'btns wd' }, DOW.map(function (x, i) { return toggle(f.days, String(i + 1), x); }))] : null,
+    f.weekly ? hint : null,
     h('div', { class: 'row' }, field(f.weekly ? 'เริ่มวันที่ *' : 'วันที่ *', bind(inp({ type: 'date', value: f.from }), 'from')),
       field(f.weekly ? 'สิ้นสุด (เว้นว่าง = ต่อเนื่อง)' : 'ถึงวันที่ (ถ้าทำหลายวัน)', bind(inp({ type: 'date', value: f.to }), 'to'))),
     h('div', { class: 'row' }, field('เวลาเริ่ม', bind(inp({ type: 'time', value: f.start }), 'start')), field('เวลาสิ้นสุด', bind(inp({ type: 'time', value: f.end }), 'end'))),
@@ -1805,7 +1809,7 @@ function leaveClash(v) {
 }
 VIEWS.leave = function (box) {
   var f = state.leaveForm || (state.leaveForm = blankLeave()), today = todayStr(), all = D.leaves || (D.leaves = []);
-  var card = h('div', { class: 'card leave' }), name = function (id) { var m = D.team.filter(function (x) { return x.id === id; })[0]; return m ? label(m) : '-'; };
+  var card = h('div', { class: 'card leave' }), name = function (id) { if (id === 'HEAD') return D.headName + ' (หัวหน้าแผนก)'; var m = D.team.filter(function (x) { return x.id === id; })[0]; return m ? label(m) : '-'; };
   var bind = function (el, key) { el.oninput = el.onchange = function () { f[key] = this.value; }; return el; };
   var team = D.team.filter(function (m) { return (m.active && !m.pending) || m.id === f.who; }), types = h('div', { class: 'btns' });
   var paint = function () { types.textContent = ''; LEAVE_TYPES.forEach(function (t) { types.appendChild(h('button', { type: 'button', class: f.type === t ? 'on' : '', 'aria-pressed': String(f.type === t), text: t, onclick: function () { f.type = t; paint(); } })); }); };
@@ -1824,8 +1828,8 @@ VIEWS.leave = function (box) {
     if (old) all[all.indexOf(old)] = item; else all.push(item);
     state.leaveForm = null; syncLeaves(); send('saveLeave', [SESSION, item]); render();
   };
-  [h('h2', { text: f.id ? 'แก้ไขวันลา' : 'บันทึกวันลา' }), h('div', { class: 'muted', text: 'คนที่ลาจะมอบหมายงานในวันนั้นไม่ได้ และมีประเภทการลาต่อท้ายชื่อ ผู้ที่ไม่ใช่หัวหน้าเห็นในปฏิทินเพียงว่า "ลา"' }),
-    field('บุคลากร *', bind(h('select', { value: f.who }, h('option', { value: '', text: '— เลือกบุคลากร —' }), team.map(function (m) { return h('option', { value: m.id, text: label(m) }); })), 'who')),
+  [h('h2', { text: f.id ? 'แก้ไขวันลา' : 'บันทึกวันลา' }), h('div', { class: 'muted', text: 'คนที่ลาจะมอบหมายงานในวันนั้นไม่ได้ และมีประเภทการลาต่อท้ายชื่อ ผู้ที่ไม่ใช่หัวหน้าเห็นในปฏิทินเพียงว่า "ลา"' }), h('div', { class: 'muted', text: 'ถ้าหัวหน้าแผนกลา หัวหน้างานอำนวยการจะรักษาราชการแทนโดยอัตโนมัติตลอดวันที่ลา' }),
+    field('บุคลากร *', bind(h('select', { value: f.who }, h('option', { value: '', text: '— เลือกบุคลากร —' }), D.headName ? h('option', { value: 'HEAD', text: name('HEAD') }) : null, team.map(function (m) { return h('option', { value: m.id, text: label(m) }); })), 'who')),
     h('b', { text: 'ประเภทการลา *' }), types,
     h('div', { class: 'row' }, field('ลาวันที่ *', bind(inp({ type: 'date', value: f.from }), 'from')), field('ถึงวันที่ (เว้นว่าง = วันเดียว)', bind(inp({ type: 'date', value: f.to }), 'to'))),
     field('หมายเหตุ', bind(inp({ value: f.note, maxlength: 300 }), 'note')),
@@ -2466,7 +2470,7 @@ function page1(v) {
     h('div', { class: 'b', style: 'margin-top:4px', text: 'เรียนผู้อำนวยการสำนักงานวิทยาเขตสุรินทร์' }),
     h('div', { style: 'display:flex;justify-content:space-between;padding:0 60px 0 100px' }, 'เห็นควรพิจารณา', bx(has('จัดซื้อวัสดุ'), 'จัดซื้อวัสดุ'), bx(has('จัดจ้าง'), 'จัดจ้าง'), bx(has('มอบผู้ปฏิบัติงาน'), 'มอบผู้ปฏิบัติงาน')),
     h('div', { text: 'ความเห็นของหัวหน้าแผนก' }), two(v['ความเห็นหัวหน้าแผนก']),
-    signer(v.sig.s1, v['ผู้ลงนาม 1'], 'หัวหน้าแผนกอาคารสถานที่', v['ทำหน้าที่แทน'] ? '(หัวหน้างานอำนวยการ ปฏิบัติหน้าที่แทน)' : ''),
+    signer(v.sig.s1, v['ผู้ลงนาม 1'], 'หัวหน้าแผนกอาคารสถานที่', v['ทำหน้าที่แทน'] ? '(หัวหน้างานอำนวยการ รักษาราชการแทน)' : ''),
     h('div', { text: 'ความเห็นของหัวหน้างานอำนวยการ' }), two(v['ความเห็นหัวหน้างาน']),
     signer(v.sig.s2, v['ผู้ลงนาม 2'], 'หัวหน้างานอำนวยการ'),
     h('div', { text: 'พิจารณาอนุมัติ/มอบหมายงาน' }), two(''),
