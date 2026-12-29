@@ -66,6 +66,8 @@ table.q th,table.q td{padding:10px 6px;border-top:1px solid #e3e8f6;vertical-ali
 .ud button{display:block;min-height:28px;min-width:32px;padding:0;border-radius:6px}
 .teambox{background:#eef2fb;border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:6px;margin-top:6px}
 .teambox button{text-align:left;font-weight:400;font-size:13px}
+.teambox button.away,.who button.away{background:#fdeaea;border-color:#e3a5a5;color:#8e1b12;opacity:1;cursor:not-allowed}.who button.part:not(.on){border-color:#e3a5a5}.lv{color:#be1e3c;font-weight:600;white-space:nowrap}
+button.ev.off,.ev.off{background:#fdeaea;color:#8e1b12;border:1px solid #e3a5a5}.leave .btns button.on{background:#be1e3c;border-color:#be1e3c;color:#fff}
 .bar{display:grid;grid-template-columns:minmax(100px,230px) 1fr 44px;gap:10px;align-items:center}
 .bar span.t{background:#e6ebff;border-radius:6px;height:16px;display:block}.bar span.t i{display:block;height:16px;border-radius:6px;background:#2547c9}
 table.cal{width:100%;min-width:820px;border-collapse:collapse;table-layout:fixed}
@@ -176,7 +178,7 @@ var BOOT = (function () {
   var q = new URLSearchParams(location.search), page = q.get('page'), form = {"types":["งานซ่อมบำรุงไฟฟ้า","งานซ่อมบำรุงประปา","งานซ่อมแซมครุภัณฑ์","งานซ่อมแซมอาคาร","งานขนย้ายวัสดุและจัดสถานที่","อื่น ๆ"],"places":[],"evalItems":[["1.1","การให้บริการเป็นไปตามระยะเวลาที่กำหนด"],["1.2","มีความตรงเวลาตามที่นัดหมาย"],["2.1","ปฏิบัติงานอย่างมีระบบ มีขั้นตอน"],["2.2","ขั้นตอนการให้บริการสะดวก รวดเร็ว ทันต่อการดำเนินงาน"],["2.3","สามารถติดต่อประสานงานโดยไม่มีอุปสรรค"],["2.4","มีการรับฟังความคิดเห็นและข้อเสนอแนะจากผู้ขอใช้บริการ"],["3.1","ให้บริการด้วยความสุภาพ เป็นมิตร"],["3.2","ดูแลเอาใจใส่ กระตือรือร้น เต็มใจให้บริการ"],["3.3","มีความซื่อสัตย์สุจริตในการปฏิบัติหน้าที่ เช่น ไม่รับค่าตอบแทน อามิสสินจ้าง"],["4.1","สภาพห้องที่มาติดต่อเอื้ออำนวยต่อการให้บริการ"],["4.2","วัสดุอุปกรณ์เครื่องมือในการให้บริการมีความพร้อมเหมาะสมกับงาน"],["4.3","เอกสารและฟอร์มข้อมูลมีความชัดเจน เหมาะสม"],["5.1","การให้บริการแบบมืออาชีพและมีทักษะ"],["5.2","การให้บริการไม่มีข้อบกพร่องหรือต้องแก้ไข"],["5.3","การให้บริการคำแนะนำและช่วยแก้ไขอุปสรรค"]],"layouts":[]};
   try { form = JSON.parse(localStorage.getItem('fm30p:form')) || form; } catch (e) { }
   page = ['staff', 'calendar', 'track'].indexOf(page) >= 0 ? page : 'request';
-  return { page: page, k: '', job: page === 'track' ? q.get('job') || '' : '', api: 'https://script.google.com/macros/s/AKfycbxBAtG_1QZSNHs6jtt6tgZVNoAvfEI-WBCWpTHKGLR7mNLbZrJbdwBOq4_32KX2mEaC/exec', home: './', version: '3.5', sso: '', ssoError: '', form: form };
+  return { page: page, k: '', job: page === 'track' ? q.get('job') || '' : '', api: 'https://script.google.com/macros/s/AKfycbxBAtG_1QZSNHs6jtt6tgZVNoAvfEI-WBCWpTHKGLR7mNLbZrJbdwBOq4_32KX2mEaC/exec', home: './', version: '3.6', sso: '', ssoError: '', form: form };
 })();
 var app = document.getElementById('app');
 var LOGO = '';
@@ -308,7 +310,7 @@ function paintNet() {
 /* ---------- บันทึกเบื้องหลัง: แก้บนจอก่อน เก็บคิวไว้ในเครื่อง แล้วส่งเข้าชีตทีละรายการตามลำดับ ---------- */
 var queue = [], waiting = [], saving = false, changes = 0, FORMS = {}, SCHED = {}, failed = [], retryIn = 0, retryTimer = 0, loadedFor = '';
 var SENT_AS = { signReview: 'ลงนาม', sendBack: 'ส่งกลับคำขอ', assignTeam: 'มอบหมายงาน', moveQueue: 'เลื่อนคิว', updateJob: 'บันทึกงาน', carryJob: 'ทำต่อวันอื่น', addMember: 'เพิ่มบุคลากร', updateMember: 'แก้ไขบุคลากร', setMemberActive: 'ปรับสถานะบุคลากร',
-  saveDuty: 'สั่งงาน', cancelDuty: 'ยกเลิกงาน', skipDuty: 'ยกเว้นวัน', finishDuty: 'ยืนยันงานเสร็จ', carryDuty: 'เลื่อนงาน' };
+  saveDuty: 'สั่งงาน', cancelDuty: 'ยกเลิกงาน', skipDuty: 'ยกเว้นวัน', finishDuty: 'ยืนยันงานเสร็จ', carryDuty: 'เลื่อนงาน', saveLeave: 'บันทึกวันลา', cancelLeave: 'ยกเลิกวันลา' };
 function taskName(t) { return (SENT_AS[t.f] || t.f) + (/^S\d/.test(t.a[1]) ? ' ' + t.a[1] : ''); }
 function toast(text, cls, tap) {
   var t = document.getElementById('toast');
@@ -517,7 +519,7 @@ function menuGroups() {
   return [
     ['request', 'แจ้งงาน', 'plus', [['request', 'แจ้งงานใหม่', 1], ['mine', 'งานที่ฉันแจ้ง', 1], ['drafts', 'รอลงนาม', 1], ['track', 'ค้นด้วยเลขงาน', 1]]],
     ['work', 'งานซ่อม', 'queue', [['queue', 'คิวงาน', s], ['director', 'จัดซื้อ / เสนอ ผอ.', s || me.buyer]]],
-    ['plan', 'ปฏิทินงาน', 'cal', [['calendar', 'ปฏิทินบุคลากร', 1], ['duty', 'สั่งงาน / งานประจำ', s]]],
+    ['plan', 'ปฏิทินงาน', 'cal', [['calendar', 'ปฏิทินบุคลากร', 1], ['duty', 'สั่งงาน / งานประจำ', s], ['leave', 'บันทึกวันลา', s]]],
     ['reports', 'รายงาน', 'stats', [['sla', 'ไฟฟ้า / ประปา', s], ['report', 'ผลงานบุคลากร', s], ['stats', 'สถิติเดือนนี้', s], ['evals', 'ความพึงพอใจ', s]]],
     ['system', 'จัดการระบบ', 'team', [['team', 'บุคลากรในแผนก', s], ['users', 'ผู้ใช้และสิทธิ์', me.admin], ['layouts', 'ตัวอย่างจัดห้อง', me.admin]]],
     ['me', 'โปรไฟล์', 'user', [['profile', 'บัญชีและรหัส', 1], ['signature', 'ลายเซ็น', s], ['help', 'คู่มือ', 1]]]
@@ -746,6 +748,24 @@ var CAL = { mode: 'month', date: '', who: '' };
 var MONTHS = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
 var DOW = ['จันทร์', 'อังคาร', 'พุธ', 'พฤหัส', 'ศุกร์', 'เสาร์', 'อาทิตย์'];
 function label(m) { return m.name + (m.nick && m.nick !== m.name ? ' (' + m.nick + ')' : ''); }
+/* ---------- วันลา: หัวหน้าเห็นประเภท ผู้อื่นเห็นเพียงว่า "ลา" ---------- */
+var LEAVE_TYPES = ['ลาป่วย', 'ลากิจ', 'ลาพักผ่อน', 'ลาบวช'];
+function leaveList(d) { return (SESSION && D && D.me && D.me.staff && D.leaves) || (d && d.leaves) || []; }
+function leaveOn(id, day, d) { return day ? leaveList(d).filter(function (v) { return v.who === id && v.from <= day && v.to >= day; })[0] : null; }
+function leaveSpan(v) { return thDate(v.from) + (v.to > v.from ? '–' + thDate(v.to) : ''); }
+function dutyDays(x) { var out = []; if (x.from) for (var day = x.from, i = 0; i < 366 && (!x.to || day <= x.to); day = addDays(day, 1), i++) if (dutyOn(x, day)) out.push(day); return out; }
+/* ลาทุกวันของงานนี้ = มอบหมายไม่ได้, ลาบางวัน = มอบหมายได้แต่บอกวัน */
+function awayFrom(id, days) {
+  var hit = days.map(function (day) { return leaveOn(id, day); }), some = hit.filter(Boolean);
+  return some.length ? { all: some.length === days.length, type: some[0].type, text: some.length === days.length ? some[0].type : some[0].type + ' ' + leaveSpan(some[0]) } : null;
+}
+function awayNames(ids, days) {
+  return D.team.filter(function (m) { var a = ids.indexOf(m.id) >= 0 && awayFrom(m.id, days); return a && a.all; }).map(function (m) { return label(m) + ' ' + awayFrom(m.id, days).type; }).join(', ');
+}
+function person(m, i, day, d) {
+  var v = leaveOn(m.id, day, d);
+  return h('div', { class: 'item' }, h('span', {}, (i + 1) + '. ' + m.name, v ? h('span', { class: 'lv', text: ' (' + (v.type || 'ลา') + ')' }) : null));
+}
 /* คิดวันที่แบบ UTC เพื่อไม่ให้เขตเวลาของเครื่องทำให้วันเลื่อน */
 function utc(ymd) { return new Date(ymd + 'T00:00:00Z'); }
 function ymd(d) { return d.toISOString().slice(0, 10); }
@@ -814,7 +834,7 @@ function historyList(list) {
     return h('div', { class: 'muted', text: thDate(x.day) + ' ' + x.start + '–' + x.end + ' ยังไม่เสร็จ → ทำต่อ ' + thDate(x.to) + (x.reason ? ' : ' + x.reason : '') });
   })) : null;
 }
-function carryForm(title, start, end, save) {
+function carryForm(title, start, end, save, ids) {
   var day = inp({ type: 'date', value: nextWorkDay(), min: todayStr() }), a = inp({ type: 'time', value: start || '08:30' }), b = inp({ type: 'time', value: end || '16:30' });
   var why = area('', { maxlength: 300, placeholder: 'เช่น รออะไหล่ ฝนตก งานมากกว่าที่ประเมิน' }), close;
   var box = h('div', { class: 'boxform' }, field('ทำต่อวันที่ *', day), h('div', { class: 'row' }, field('เวลาเริ่ม', a), field('เวลาสิ้นสุด', b)), field('เหตุผลที่ยังไม่เสร็จ *', why),
@@ -823,6 +843,8 @@ function carryForm(title, start, end, save) {
       if (!(a.value && b.value && a.value < b.value)) return say(box, 'เวลาสิ้นสุดต้องหลังเวลาเริ่ม');
       if (new Date(day.value + 'T' + b.value + ':00+07:00') <= new Date()) return say(box, 'กรุณาเลือกวันและเวลาใหม่ที่ยังไม่เลย');
       if (!why.value.trim()) return say(box, 'กรุณาระบุเหตุผล');
+      var away = awayNames(ids || [], [day.value]);
+      if (away) return say(box, 'วันที่เลือกมีผู้ลา: ' + away + ' กรุณาเลือกวันอื่น หรือเปลี่ยนผู้ปฏิบัติงานก่อน');
       save({ day: day.value, start: a.value, end: b.value, reason: why.value.trim() }, box, close, this);
     } }));
   close = popup('ทำต่อวันอื่น · ' + title, box);
@@ -854,7 +876,7 @@ function carryJobForm(no, start, end) {
     var x = job(no);
     if (x) { x.history = (x.history || []).concat({ day: x.workDay, start: x.start, end: x.end, to: v.day, reason: v.reason }); x.workDay = v.day; x.start = v.start; x.end = v.end; x.overdue = false; }
     syncJob(no, v.day); send('carryJob', [SESSION, no, v.day, v.start, v.end, v.reason]); close(); redraw();
-  });
+  }, ((job(no) || {})['รหัสผู้ปฏิบัติ'] || '').split(','));
 }
 function findDuty(id) { return (D.duties || []).filter(function (v) { return v.id === id; })[0]; }
 function confirmDuty(items, on) {
@@ -872,7 +894,7 @@ function carryDutyForm(x, day, after) {
     D.duties.push({ id: fresh, title: x.title, detail: x.detail, place: x.place, ids: x.ids.slice(), days: [], from: v.day, to: v.day, start: v.start, end: v.end, skip: [], done: [], moved: {} });
     D.pending = (D.pending || []).filter(function (p) { return p.id !== x.id || p.day !== day; });
     syncDuties(); send('carryDuty', [SESSION, x.id, day, fresh, v.day, v.start, v.end, v.reason]); close(); after();
-  });
+  }, x.ids);
 }
 function overdueCard() {
   if (!canDuty()) return null;
@@ -910,7 +932,7 @@ function showDuty(j, d) {
     stateLine(j),
     x && j.carried && x.moved && x.moved[j.day] ? kv('เหตุผล', x.moved[j.day].reason) : null,
     h('h2', { text: 'บุคลากรที่ปฏิบัติงาน (' + people.length + ' คน)' }),
-    people.map(function (m, i) { return h('div', { class: 'item' }, h('span', { text: (i + 1) + '. ' + m.name })); }),
+    people.map(function (m, i) { return person(m, i, j.day, d); }),
     x && !j.done && !j.carried && j.day <= todayStr() ? h('div', { class: 'btns' },
       h('button', { class: 'green', text: '✓ เสร็จแล้ว', onclick: function () {
         close(); confirmDuty([{ id: x.id, day: j.day }], true); redraw();
@@ -941,7 +963,7 @@ function showJob(j, d) {
     h('div', { class: 'ev', style: 'background:' + color(j.type), text: thDate(j.day) + ' · ' + timeText(j) }),
     kv('สถานที่', j.place), kv('ชั้น / ห้อง', (j.floor || '-') + ' / ' + (j.room || '-')), kv('สถานะ', j.status), stateLine(j),
     h('h2', { text: 'บุคลากรที่ปฏิบัติงาน (' + people.length + ' คน)' }),
-    people.map(function (m, i) { return h('div', { class: 'item' }, h('span', { text: (i + 1) + '. ' + m.name })); }),
+    people.map(function (m, i) { return person(m, i, j.day, d); }),
     full && !j.done && !j.carried && j.day <= todayStr() ? [h('div', { class: 'btns' },
       h('button', { class: 'green', text: '✓ เสร็จแล้ว', onclick: function () { finishJobNow(j.no, holder, this, close); } }),
       D.me.manage ? h('button', { text: 'ทำต่อวันอื่น', onclick: function () { carryJobForm(j.no, j.start, j.end); } }) : null), holder] : null,
@@ -951,19 +973,32 @@ function showJob(j, d) {
       h('button', { class: 'blue', text: 'เปิดหน้าจัดการงาน', onclick: function () { close(); manageNo(j.no); } })] : null]);
 }
 function jobChip(j, d) {
-  var names = d.team.filter(function (m) { return j.ids.indexOf(m.id) >= 0; }).map(function (m) { return m.name; }).join(', ');
+  var names = d.team.filter(function (m) { return j.ids.indexOf(m.id) >= 0; }).map(function (m) { var v = leaveOn(m.id, j.day, d); return m.name + (v ? ' (' + (v.type || 'ลา') + ')' : ''); }).join(', ');
   return h('button', { type: 'button', class: 'ev' + (j.late ? ' late' : '') + (j.done ? ' done' : ''), style: 'background:' + jobBg(j), title: (stateText(j) ? stateText(j) + ' · ' : '') + timeText(j) + ' · ' + names, onclick: function () { showJob(j, d); } },
     h('b', {}, jobMark(j), j.late ? h('span', { class: 'wide-only', text: ' ค้าง ' }) : '', j.start || '—'), h('span', { class: 'wide-only', text: j.end ? '–' + j.end : '' }), ' ' + (j.duty ? j.title + (j.place ? ' · ' + j.place : '') : (TYPES_SHORT[j.type] || j.type) + ' · ' + j.place));
 }
+/* ป้ายวันลาในช่องวัน */
+function awayOn(day, d) { return CAL.show === 'jobs' ? [] : d.team.filter(function (m) { return (!CAL.who || m.id === CAL.who) && leaveOn(m.id, day, d); }).map(function (m) { return { m: m, type: leaveOn(m.id, day, d).type || 'ลา' }; }); }
+function shortName(name) { var m = /\(([^()]+)\)\s*$/.exec(name); return m ? m[1] : name; }
+/* วันลาเป็นรายคน แยกจากป้ายงาน */
+function leaveChips(day, list, d) {
+  return awayOn(day, d).map(function (x) {
+    return h('button', { type: 'button', class: 'ev off', title: x.m.name + ' ' + x.type, onclick: function () { showDay(day, list, d); } }, h('b', { text: shortName(x.m.name) }), ' ' + x.type);
+  });
+}
 function showDay(day, list, d) {
-  var close = popup('งานวันที่ ' + thDate(day), [list.length ? list.map(function (j) { return jobChip(j, d); }) : h('div', { class: 'muted', text: 'ไม่มีงานที่มอบหมาย' }),
+  var away = awayOn(day, d);
+  var close = popup('งานวันที่ ' + thDate(day), [list.length ? list.map(function (j) { return jobChip(j, d); }) : CAL.show === 'leave' ? null : h('div', { class: 'muted', text: 'ไม่มีงานที่มอบหมาย' }),
+    away.length ? [h('h2', { text: 'ผู้ลา (' + away.length + ' คน)' }), away.map(function (x, i) { return person(x.m, i, day, d); })] : null,
     canDuty() ? h('button', { class: 'blue', text: '+ สั่งงานวันที่ ' + thDate(day), onclick: function () { close(); newDuty(day); } }) : null]);
 }
 
 var WORK = [510, 990]; // เวลาราชการ 08:30–16:30
 function mins(t) { var p = String(t).split(':'); return Number(p[0]) * 60 + Number(p[1]); }
 function clock(m) { return ('0' + Math.floor(m / 60)).slice(-2) + ':' + ('0' + m % 60).slice(-2); }
-function dayCell(jobs, weekend, d) {
+function dayCell(jobs, weekend, d, off, only) {
+  if (only && !off) return [];
+  if (off) return [h('div', { class: 'ev off', text: off.type || 'ลา' }), jobs.map(function (j) { return jobChip(j, d); })];
   if (!jobs.length) return weekend ? [] : [h('div', { class: 'tl' }), h('div', { class: 'free', text: 'ว่างทั้งวัน' })];
   var list = jobs.slice().sort(byTime).map(function (j) {
     var timed = !!(j.start && j.end);
@@ -992,7 +1027,7 @@ function calendarBlock(box) {
   var mode = CAL.mode, date = CAL.date || today;
   var month = date.slice(0, 7), range = calRange(mode, date), start = range.start, count = range.count, key = start + ':' + count, seen = '';
   hydrate();
-  box.setAttribute('data-cal', key + mode + CAL.who);
+  box.setAttribute('data-cal', key + mode + CAL.who + (CAL.show || ''));
   var mine = box.getAttribute('data-cal');
   var go = function (change) { Object.keys(change).forEach(function (k) { CAL[k] = change[k]; }); calendarBlock(box); };
   var step = function (n) { go({ date: mode === 'week' ? addDays(date, 7 * n) : addMonths(date, n) }); };
@@ -1013,8 +1048,11 @@ function calendarBlock(box) {
     var pick = h('select', { value: CAL.who, 'aria-label': 'เลือกบุคลากร', onchange: function () { go({ who: this.value }); } },
       h('option', { value: '', text: 'บุคลากรทุกคน' }), d.team.filter(function (m) { return m.active; }).map(function (m) { return h('option', { value: m.id, text: m.name }); }));
     box.appendChild(pick);
-    box.appendChild(h('div', { class: 'legend' }, Object.keys(TYPES_SHORT).concat(Object.keys(DUTY_COLORS)).map(function (t) { return h('span', {}, h('i', { style: 'background:' + color(t) }), TYPES_SHORT[t] || t); }), h('span', {}, h('i', { style: 'background:#c4001d' }), '⚠ ค้างดำเนินการ'), h('span', { text: '✓ เสร็จแล้ว' }), h('span', { text: '↪ ทำต่อวันอื่น' })));
-    var jobs = d.jobs.filter(function (j) { return !CAL.who || j.ids.indexOf(CAL.who) >= 0; });
+    box.appendChild(h('div', { class: 'btns' }, [['', 'งานและวันลา'], ['jobs', 'เฉพาะงาน'], ['leave', 'เฉพาะวันลา']].map(function (x) {
+      return h('button', { class: (CAL.show || '') === x[0] ? 'on' : '', 'aria-pressed': String((CAL.show || '') === x[0]), text: x[1], onclick: function () { go({ show: x[0] }); } });
+    })));
+    box.appendChild(h('div', { class: 'legend' }, Object.keys(TYPES_SHORT).concat(Object.keys(DUTY_COLORS)).map(function (t) { return h('span', {}, h('i', { style: 'background:' + color(t) }), TYPES_SHORT[t] || t); }), h('span', {}, h('i', { style: 'background:#c4001d' }), '⚠ ค้างดำเนินการ'), h('span', { text: '✓ เสร็จแล้ว' }), h('span', { text: '↪ ทำต่อวันอื่น' }), h('span', {}, h('i', { style: 'background:#fdeaea;border:1px solid #e3a5a5' }), 'ลา')));
+    var jobs = d.jobs.filter(function (j) { return CAL.show !== 'leave' && (!CAL.who || j.ids.indexOf(CAL.who) >= 0); });
     var on = function (day) { return jobs.filter(function (j) { return j.day === day; }).sort(byTime); };
     if (mode === 'month') {
       var rows = [];
@@ -1023,13 +1061,20 @@ function calendarBlock(box) {
           var list = on(day);
           return h('td', { class: (n > 4 ? 'we ' : '') + (day === d.today ? 'today ' : '') + (day.slice(0, 7) !== month ? 'other' : '') },
             h('button', { type: 'button', class: 'daynum', 'aria-label': 'งานวันที่ ' + thDate(day), text: String(Number(day.slice(8))), onclick: function () { showDay(day, list, d); } }, day === d.today ? h('small', { text: ' วันนี้' }) : null),
-            list.map(function (j) { return jobChip(j, d); }));
+            leaveChips(day, list, d), list.map(function (j) { return jobChip(j, d); }));
         })));
       }
       box.appendChild(h('table', { class: 'month' }, h('tr', {}, DOW.map(function (x, i) { return h('th', { class: i > 4 ? 'we' : '', text: x }); })), rows));
     } else if (mode === 'list') {
       var shown = jobs.filter(function (j) { return j.day.slice(0, 7) === month; }).sort(function (a, b) { return a.day < b.day ? -1 : a.day > b.day ? 1 : byTime(a, b); });
-      box.appendChild(h('div', { style: 'display:flex;flex-direction:column;gap:6px' }, shown.length
+      if (CAL.show !== 'jobs') {
+        var away = leaveList(d).filter(function (v) { return v.from.slice(0, 7) <= month && v.to.slice(0, 7) >= month && (!CAL.who || v.who === CAL.who); }).sort(function (a, b) { return a.from < b.from ? -1 : 1; });
+        box.appendChild(h('div', {}, h('h2', { text: 'วันลา (' + away.length + ')' }), away.map(function (v) {
+          var m = d.team.filter(function (x) { return x.id === v.who; })[0];
+          return h('div', { class: 'item' }, h('span', { text: m ? m.name : '-' }), h('span', {}, h('span', { class: 'lv', text: v.type || 'ลา' }), ' ' + leaveSpan(v)));
+        }), away.length ? null : h('div', { class: 'muted', text: 'ไม่มีผู้ลาในเดือนนี้' })));
+      }
+      if (CAL.show !== 'leave') box.appendChild(h('div', { style: 'display:flex;flex-direction:column;gap:6px' }, CAL.show ? null : h('h2', { text: 'งาน (' + shown.length + ')' }), shown.length
         ? shown.map(function (j) { return h('div', { class: 'item' }, h('b', { style: 'flex:0 0 90px', text: thDate(j.day) }), h('div', { style: 'flex:1 1 220px' }, jobChip(j, d))); })
         : h('div', { class: 'muted', text: 'ไม่มีงานที่มอบหมายในเดือนนี้' })));
     } else {
@@ -1040,7 +1085,7 @@ function calendarBlock(box) {
         h('tr', {}, h('th', { style: 'width:140px', text: 'บุคลากร' }), d.days.map(function (x, i) { return h('th', { text: DOW[i] + ' ' + Number(x.slice(8)) }); })),
         team.map(function (m) {
           return h('tr', {}, h('td', {}, h('b', { text: m.name })), d.days.map(function (day, i) {
-            return h('td', { style: i > 4 ? 'background:#fbeeee' : '' }, dayCell(on(day).filter(function (j) { return j.ids.indexOf(m.id) >= 0; }), i > 4, d));
+            return h('td', { style: i > 4 ? 'background:#fbeeee' : '' }, dayCell(on(day).filter(function (j) { return j.ids.indexOf(m.id) >= 0; }), i > 4, d, CAL.show === 'jobs' ? null : leaveOn(m.id, day, d), CAL.show === 'leave'));
           }));
         }))));
     }
@@ -1238,6 +1283,9 @@ function syncDuties() {
     });
   });
 }
+function syncLeaves() {
+  eachSched(function (d) { d.leaves = D.leaves.filter(function (v) { return v.from <= d.days[d.days.length - 1] && v.to >= d.days[0]; }).map(function (v) { return { who: v.who, from: v.from, to: v.to }; }); });
+}
 /* แก้งานในเครื่องให้ตรงกับที่ส่งขึ้นชีต */
 var JOB_COLS = { status: 'สถานะ', type: 'ประเภทงาน', approver: 'ผู้อนุมัติ (กระดาษ)', approvedOn: 'approvedOn', result: 'ผลการปฏิบัติงาน', problem: 'ปัญหา/อุปสรรค', material: 'วัสดุที่ใช้', cost: 'ค่าใช้จ่าย', svcDay: 'svcDay', svcStart: 'svcStart', svcEnd: 'svcEnd' };
 function saveJob(no, f) {
@@ -1343,7 +1391,7 @@ VIEWS.queue = function (box) {
 function jobRow(j, i) {
   var no = j['เลขงาน'], open = state.openTeam === no;
   var ids = j['รหัสผู้ปฏิบัติ'] ? j['รหัสผู้ปฏิบัติ'].split(',') : [];
-  var names = D.team.filter(function (m) { return ids.indexOf(m.id) >= 0; }).map(label).join(', ');
+  var names = D.team.filter(function (m) { return ids.indexOf(m.id) >= 0; }).map(function (m) { var v = isOpen(j) && leaveOn(m.id, j.workDay); return label(m) + (v ? ' (' + v.type + ')' : ''); }).join(', ');
   if (names && j.start) names += ' · ' + j.start + '–' + j.end + ' น.';
   var move = function (dir) { return function () { if (moveLocal(no, dir)) { send('moveQueue', [SESSION, no, dir]); render(); } }; };
   var cell = h('td', {}, h('b', { text: j['รายละเอียด'].slice(0, 70) }), h('div', { class: 'muted', text: no }),
@@ -1354,18 +1402,26 @@ function jobRow(j, i) {
   if (open && D.me.manage) {
     var sel = ids.slice(), day = inp({ type: 'date', value: j.workDay });
     var from = inp({ type: 'time', value: j.start || '08:30' }), till = inp({ type: 'time', value: j.end || '16:30' });
-    var tb = h('div', { class: 'teambox' });
+    var tb = h('div', { class: 'teambox' }), picks = [];
+    tb.appendChild(field('วันปฏิบัติงาน (เลือกวันก่อน จะเห็นว่าใครลา)', day));
     D.team.filter(function (m) { return m.active && !m.pending; }).forEach(function (m) {
-      var on = sel.indexOf(m.id) >= 0, shown = label(m);
-      var b = h('button', { class: on ? 'on' : '', text: (on ? '✓ ' : '') + shown, onclick: function () {
+      var b = h('button', { onclick: function () {
         var k = sel.indexOf(m.id); if (k >= 0) sel.splice(k, 1); else sel.push(m.id);
-        this.className = k >= 0 ? '' : 'on'; this.textContent = (k >= 0 ? '' : '✓ ') + shown;
+        paint();
       } });
-      tb.appendChild(b);
+      picks.push([m, b]); tb.appendChild(b);
     });
+    // คนที่ลาในวันที่เลือก กดไม่ได้ และบอกประเภทการลาท้ายชื่อ
+    var paint = function () {
+      picks.forEach(function (x) {
+        var v = leaveOn(x[0].id, day.value), k = sel.indexOf(x[0].id);
+        if (v && k >= 0) { sel.splice(k, 1); k = -1; }
+        x[1].disabled = !!v; x[1].className = v ? 'away' : k >= 0 ? 'on' : ''; x[1].textContent = (k >= 0 ? '✓ ' : '') + label(x[0]) + (v ? ' · ' + v.type + ' ' + leaveSpan(v) : '');
+      });
+    };
+    day.oninput = day.onchange = paint; paint();
     if (!D.team.length) tb.appendChild(h('div', { class: 'muted', text: 'ยังไม่มีรายชื่อ เพิ่มได้ที่เมนูจัดการระบบ > บุคลากรในแผนก' }));
     if (j.overdue) tb.appendChild(h('div', { class: 'muted', text: 'เลยเวลาที่มอบหมายเดิมแล้ว ถ้าเลือกวันใหม่ ระบบจะเก็บวันเดิมไว้ในประวัติ' }));
-    tb.appendChild(field('วันปฏิบัติงาน', day));
     tb.appendChild(h('div', { class: 'row' }, field('เวลาเริ่ม', from), field('เวลาสิ้นสุด', till)));
     tb.appendChild(h('button', { class: 'blue', text: 'บันทึกการมอบหมาย', onclick: function () {
       if (sel.length && !day.value) return say(tb, 'กรุณาเลือกวันปฏิบัติงาน');
@@ -1507,11 +1563,21 @@ VIEWS.duty = function (box) {
   var today = todayStr(), duties = D.duties || (D.duties = []);
   var team = D.team.filter(function (m) { return m.active && !m.pending; });
   var card = h('div', { class: 'card' });
-  var bind = function (el, key) { el.oninput = el.onchange = function () { f[key] = this.value; }; return el; };
+  var bind = function (el, key) { el.oninput = el.onchange = function () { f[key] = this.value; paintWho(); }; return el; }, whoBtns = [];
+  var workDays = function () { return dutyDays({ from: f.from, to: f.to || (f.weekly ? '' : f.from), days: f.weekly ? f.days : [], skip: [] }); };
+  var paintWho = function () {
+    var days = whoBtns.length ? workDays() : [];
+    whoBtns.forEach(function (x) {
+      var a = awayFrom(x[0].id, days), k = f.ids.indexOf(x[0].id);
+      if (a && a.all && k >= 0) { f.ids.splice(k, 1); k = -1; }
+      x[1].disabled = !!(a && a.all); x[1].className = a && a.all ? 'away' : (k >= 0 ? 'on' : '') + (a ? ' part' : '');
+      x[1].setAttribute('aria-pressed', String(k >= 0)); x[1].textContent = label(x[0]) + (a ? ' · ' + a.text : '');
+    });
+  };
   var toggle = function (arr, value, text) {
     var b = h('button', { type: 'button', class: arr.indexOf(value) >= 0 ? 'on' : '', 'aria-pressed': String(arr.indexOf(value) >= 0), text: text, onclick: function () {
       var k = arr.indexOf(value); if (k >= 0) arr.splice(k, 1); else arr.push(value);
-      this.className = k >= 0 ? '' : 'on'; this.setAttribute('aria-pressed', String(k < 0));
+      this.className = k >= 0 ? '' : 'on'; this.setAttribute('aria-pressed', String(k < 0)); paintWho();
     } });
     return b;
   };
@@ -1544,7 +1610,7 @@ VIEWS.duty = function (box) {
     field('สถานที่', bind(inp({ value: f.place, maxlength: 200 }), 'place')),
     field('รายละเอียด / คำสั่ง', bind(area(f.detail, { maxlength: 800 }), 'detail')),
     h('b', { text: 'ผู้ปฏิบัติงาน *' }),
-    h('div', { class: 'btns who' }, team.map(function (m) { return toggle(f.ids, m.id, label(m)); }),
+    h('div', { class: 'btns who' }, team.map(function (m) { var b = toggle(f.ids, m.id, label(m)); whoBtns.push([m, b]); return b; }),
       team.length ? null : h('div', { class: 'muted', text: 'ยังไม่มีรายชื่อ เพิ่มได้ที่เมนูจัดการระบบ > บุคลากรในแผนก' })),
     h('b', { text: 'รูปแบบ' }),
     h('div', { class: 'btns' }, mode(false, 'ตามวันที่'), mode(true, 'งานประจำทุกสัปดาห์')),
@@ -1556,6 +1622,7 @@ VIEWS.duty = function (box) {
     h('div', { class: 'btns' }, h('button', { class: 'blue', text: 'บันทึกและขึ้นปฏิทิน', onclick: save }),
       editing ? h('button', { text: 'เลิกแก้ไข', onclick: function () { state.dutyForm = null; render(); } }) : null)
   ].forEach(function (el) { [].concat(el).forEach(function (x) { if (x) card.appendChild(x); }); });
+  paintWho();
   var od = overdueCard(); if (od) box.appendChild(od);
   box.appendChild(card);
 
@@ -1584,6 +1651,67 @@ VIEWS.duty = function (box) {
       state.dutyForm = { id: '', title: x.title, detail: x.detail, place: x.place, ids: x.ids.slice(), weekly: x.days.length > 0, days: x.days.slice(), from: today, to: '', start: x.start, end: x.end };
       render(); window.scrollTo(0, 0);
     } })); }) : null));
+};
+/* บันทึกวันลา */
+function blankLeave() { return { id: '', who: '', type: '', from: todayStr(), to: '', note: '' }; }
+/* งานที่มอบหมายไว้แล้วในช่วงลา ต้องเปลี่ยนคน */
+function leaveClash(v) {
+  var today = todayStr(), out = [];
+  D.jobs.forEach(function (j) { if (isOpen(j) && j.workDay && j.workDay >= today && j.workDay >= v.from && j.workDay <= v.to && (j['รหัสผู้ปฏิบัติ'] || '').split(',').indexOf(v.who) >= 0) out.push(j['เลขงาน'] + ' วันที่ ' + thDate(j.workDay)); });
+  (D.duties || []).forEach(function (x) {
+    if (x.ids.indexOf(v.who) < 0 || x.days.length) return;
+    var days = dutyDays(x).filter(function (day) { return day >= today && day >= v.from && day <= v.to && !closedOn(x, day); });
+    if (days.length) out.push(x.title + ' วันที่ ' + thDate(days[0]));
+  });
+  return out;
+}
+VIEWS.leave = function (box) {
+  var f = state.leaveForm || (state.leaveForm = blankLeave()), today = todayStr(), all = D.leaves || (D.leaves = []);
+  var card = h('div', { class: 'card leave' }), name = function (id) { var m = D.team.filter(function (x) { return x.id === id; })[0]; return m ? label(m) : '-'; };
+  var bind = function (el, key) { el.oninput = el.onchange = function () { f[key] = this.value; }; return el; };
+  var team = D.team.filter(function (m) { return (m.active && !m.pending) || m.id === f.who; }), types = h('div', { class: 'btns' });
+  var paint = function () { types.textContent = ''; LEAVE_TYPES.forEach(function (t) { types.appendChild(h('button', { type: 'button', class: f.type === t ? 'on' : '', 'aria-pressed': String(f.type === t), text: t, onclick: function () { f.type = t; paint(); } })); }); };
+  paint();
+  var save = function () {
+    if (!f.who) return say(card, 'กรุณาเลือกบุคลากร');
+    if (!f.type) return say(card, 'กรุณาเลือกประเภทการลา');
+    if (!f.from) return say(card, 'กรุณาเลือกวันที่เริ่มลา');
+    var to = f.to || f.from;
+    if (to < f.from) return say(card, 'วันสิ้นสุดต้องไม่ก่อนวันเริ่ม');
+    if (to > addDays(f.from, 365)) return say(card, 'บันทึกได้ครั้งละไม่เกิน 1 ปี');
+    var hit = all.filter(function (v) { return v.id !== f.id && v.who === f.who && v.from <= to && v.to >= f.from; })[0];
+    if (hit) return say(card, name(f.who) + ' มีวันลาช่วงนี้อยู่แล้ว: ' + hit.type + ' ' + leaveSpan(hit));
+    var item = { id: f.id || newId().replace('W', 'L'), who: f.who, type: f.type, from: f.from, to: to, note: f.note.trim() };
+    var old = all.filter(function (v) { return v.id === item.id; })[0];
+    if (old) all[all.indexOf(old)] = item; else all.push(item);
+    state.leaveForm = null; syncLeaves(); send('saveLeave', [SESSION, item]); render();
+  };
+  [h('h2', { text: f.id ? 'แก้ไขวันลา' : 'บันทึกวันลา' }), h('div', { class: 'muted', text: 'คนที่ลาจะมอบหมายงานในวันนั้นไม่ได้ และมีประเภทการลาต่อท้ายชื่อ ผู้ที่ไม่ใช่หัวหน้าเห็นในปฏิทินเพียงว่า "ลา"' }),
+    field('บุคลากร *', bind(h('select', { value: f.who }, h('option', { value: '', text: '— เลือกบุคลากร —' }), team.map(function (m) { return h('option', { value: m.id, text: label(m) }); })), 'who')),
+    h('b', { text: 'ประเภทการลา *' }), types,
+    h('div', { class: 'row' }, field('ลาวันที่ *', bind(inp({ type: 'date', value: f.from }), 'from')), field('ถึงวันที่ (เว้นว่าง = วันเดียว)', bind(inp({ type: 'date', value: f.to }), 'to'))),
+    field('หมายเหตุ', bind(inp({ value: f.note, maxlength: 300 }), 'note')),
+    h('div', { class: 'btns' }, h('button', { class: 'blue', text: f.id ? 'บันทึกการแก้ไข' : 'บันทึกวันลา', onclick: save }),
+      f.id ? h('button', { text: 'เลิกแก้ไข', onclick: function () { state.leaveForm = null; render(); } }) : null)
+  ].forEach(function (x) { card.appendChild(x); });
+  box.appendChild(card);
+  var item = function (v) {
+    var n = Math.round((utc(v.to) - utc(v.from)) / 86400000) + 1, clash = v.to >= today ? leaveClash(v) : [];
+    return h('div', { class: 'item' }, h('div', { style: 'flex:1 1 240px' }, h('b', { text: name(v.who) }), h('span', { class: 'lv', text: ' (' + v.type + ')' }),
+      h('div', { class: 'muted', text: leaveSpan(v) + ' · ' + n + ' วัน' + (v.note ? ' · ' + v.note : '') }),
+      clash.length ? h('div', { class: 'lv', style: 'white-space:normal', text: '⚠ มีงานมอบหมายไว้ในช่วงลา กรุณาเปลี่ยนคน: ' + clash.join(', ') }) : null),
+      h('div', { class: 'btns' }, h('button', { text: 'แก้ไข', onclick: function () { state.leaveForm = { id: v.id, who: v.who, type: v.type, from: v.from, to: v.to > v.from ? v.to : '', note: v.note }; render(); window.scrollTo(0, 0); } }),
+        h('button', { class: 'line', text: 'ยกเลิกวันลา', onclick: function () {
+          if (!confirm('ยกเลิก' + v.type + 'ของ ' + name(v.who) + ' ' + leaveSpan(v) + '?')) return;
+          D.leaves = all.filter(function (x) { return x.id !== v.id; }); if (f.id === v.id) state.leaveForm = null;
+          syncLeaves(); send('cancelLeave', [SESSION, v.id]); render();
+        } })));
+  };
+  var sorted = all.slice().sort(function (a, b) { return a.from < b.from ? -1 : a.from > b.from ? 1 : 0; });
+  var now = sorted.filter(function (v) { return v.to >= today; }), old = sorted.filter(function (v) { return v.to < today; }).reverse();
+  box.appendChild(h('div', { class: 'card' }, h('h2', { text: 'กำลังลาและลาล่วงหน้า (' + now.length + ')' }), now.map(item), now.length ? null : h('div', { class: 'muted', text: 'ไม่มีผู้ลา' }),
+    old.length ? h('button', { text: state.leaveOld ? 'ซ่อนวันลาที่ผ่านมา' : 'ดูวันลาที่ผ่านมา (' + old.length + ')', onclick: function () { state.leaveOld = !state.leaveOld; render(); } }) : null,
+    state.leaveOld ? old.map(item) : null));
 };
 function isApproved(j) { return !!(j['ผู้อนุมัติ (กระดาษ)'] && j.approvedOn); }
 VIEWS.director = function (box) {
@@ -1966,7 +2094,7 @@ VIEWS.signature = function (box) {
 };
 VIEWS.help = function (box) {
   if (!D.me.staff) return void box.appendChild(helpCard());
-  box.appendChild(h('div', { class: 'card' }, [['1. ตั้งค่าลายเซ็น', 'เมนูโปรไฟล์ > ลายเซ็น ทำครั้งเดียวก่อนใช้งาน'], ['2. กล่องสีเหลือง', 'ใบที่รอท่านลงนาม ตามลำดับหัวหน้าแผนก แล้วหัวหน้างาน'], ['3. ตารางคิว', 'จัดลำดับ มอบหมายบุคลากร และกด "จัดการ" เพื่อบันทึกผล'], ['4. จัดซื้อ/จัดจ้าง', 'พิมพ์เสนอ ผอ. แล้วบันทึกชื่อและวันที่อนุมัติ'], ['5. งานเร่งด่วน', 'เริ่มทำก่อนลงนามได้'], ['6. งานนอกใบคำขอและงานประจำ', 'เมนูปฏิทินงาน > สั่งงาน / งานประจำ เลือกคน วัน เวลา แล้วบันทึก งานจะขึ้นปฏิทินให้ทุกคนดู'], ['7. งานค้างดำเนินการ', 'งานที่เลยเวลามอบหมายจะขึ้นสีแดง กด "เสร็จแล้ว" หรือ "ทำต่อวันอื่น" พร้อมเหตุผล วันเดิมยังเก็บไว้']]
+  box.appendChild(h('div', { class: 'card' }, [['1. ตั้งค่าลายเซ็น', 'เมนูโปรไฟล์ > ลายเซ็น ทำครั้งเดียวก่อนใช้งาน'], ['2. กล่องสีเหลือง', 'ใบที่รอท่านลงนาม ตามลำดับหัวหน้าแผนก แล้วหัวหน้างาน'], ['3. ตารางคิว', 'จัดลำดับ มอบหมายบุคลากร และกด "จัดการ" เพื่อบันทึกผล'], ['4. จัดซื้อ/จัดจ้าง', 'พิมพ์เสนอ ผอ. แล้วบันทึกชื่อและวันที่อนุมัติ'], ['5. งานเร่งด่วน', 'เริ่มทำก่อนลงนามได้'], ['6. งานนอกใบคำขอและงานประจำ', 'เมนูปฏิทินงาน > สั่งงาน / งานประจำ เลือกคน วัน เวลา แล้วบันทึก งานจะขึ้นปฏิทินให้ทุกคนดู'], ['วันลาของบุคลากร', 'เมนูปฏิทินงาน > บันทึกวันลา คนที่ลาจะมอบหมายงานในวันนั้นไม่ได้'], ['7. งานค้างดำเนินการ', 'งานที่เลยเวลามอบหมายจะขึ้นสีแดง กด "เสร็จแล้ว" หรือ "ทำต่อวันอื่น" พร้อมเหตุผล วันเดิมยังเก็บไว้']]
     .map(function (x) { return h('div', { class: 'item' }, h('b', { text: x[0] }), h('span', { text: x[1] })); })));
 };
 
