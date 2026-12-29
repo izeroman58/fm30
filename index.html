@@ -199,7 +199,7 @@ var BOOT = (function () {
   var q = new URLSearchParams(location.search), page = q.get('page'), form = {"types":["งานซ่อมบำรุงไฟฟ้า","งานซ่อมบำรุงประปา","งานซ่อมแซมครุภัณฑ์","งานซ่อมแซมอาคาร","งานขนย้ายวัสดุและจัดสถานที่","อื่น ๆ"],"places":[],"evalItems":[["1.1","การให้บริการเป็นไปตามระยะเวลาที่กำหนด"],["1.2","มีความตรงเวลาตามที่นัดหมาย"],["2.1","ปฏิบัติงานอย่างมีระบบ มีขั้นตอน"],["2.2","ขั้นตอนการให้บริการสะดวก รวดเร็ว ทันต่อการดำเนินงาน"],["2.3","สามารถติดต่อประสานงานโดยไม่มีอุปสรรค"],["2.4","มีการรับฟังความคิดเห็นและข้อเสนอแนะจากผู้ขอใช้บริการ"],["3.1","ให้บริการด้วยความสุภาพ เป็นมิตร"],["3.2","ดูแลเอาใจใส่ กระตือรือร้น เต็มใจให้บริการ"],["3.3","มีความซื่อสัตย์สุจริตในการปฏิบัติหน้าที่ เช่น ไม่รับค่าตอบแทน,อามิสสินจ้าง"],["4.1","สภาพห้องที่มาติดต่อเอื้ออำนวยต่อการให้บริการ"],["4.2","วัสดุอุปกรณ์เครื่องมือในการให้บริการมีความพร้อมเหมาะสมกับงาน"],["4.3","เอกสารและฟอร์มข้อมูลมีความชัดเจน เหมาะสม"],["5.1","การให้บริการแบบมืออาชีพและมีทักษะ"],["5.2","การให้บริการไม่มีข้อบกพร่องหรือต้องแก้ไข"],["5.3","การให้บริการคำแนะนำและช่วยแก้ไขอุปสรรค"]],"layouts":[]};
   try { form = JSON.parse(localStorage.getItem('fm30p:form')) || form; } catch (e) { }
   page = ['staff', 'calendar', 'track'].indexOf(page) >= 0 ? page : 'request';
-  return { page: page, k: '', job: page === 'track' ? q.get('job') || '' : '', api: 'https://script.google.com/macros/s/AKfycbxBAtG_1QZSNHs6jtt6tgZVNoAvfEI-WBCWpTHKGLR7mNLbZrJbdwBOq4_32KX2mEaC/exec', home: './', version: '3.8', sso: '', ssoError: '', form: form };
+  return { page: page, k: '', job: page === 'track' ? q.get('job') || '' : '', api: 'https://script.google.com/macros/s/AKfycbxBAtG_1QZSNHs6jtt6tgZVNoAvfEI-WBCWpTHKGLR7mNLbZrJbdwBOq4_32KX2mEaC/exec', home: './', version: '3.9', sso: '', ssoError: '', form: form };
 })();
 var app = document.getElementById('app');
 var LOGO = '';
@@ -541,9 +541,9 @@ function menuGroups() {
     ['request', 'แจ้งงาน', 'plus', [['request', 'แจ้งงานใหม่', 1], ['mine', 'งานที่ฉันแจ้ง', 1], ['drafts', 'รอลงนาม', 1], ['track', 'ค้นด้วยเลขงาน', 1]]],
     ['work', 'งานซ่อม', 'queue', [['queue', 'คิวงาน', s], ['director', 'จัดซื้อ / เสนอ ผอ.', s || me.buyer]]],
     ['plan', 'ปฏิทินงาน', 'cal', [['calendar', 'ปฏิทินบุคลากร', 1], ['duty', 'สั่งงาน / งานประจำ', s], ['leave', 'บันทึกวันลา', s]]],
-    ['reports', 'รายงาน', 'stats', [['sla', 'ไฟฟ้า / ประปา', s], ['report', 'ผลงานบุคลากร', s], ['stats', 'สถิติเดือนนี้', s], ['evals', 'ความพึงพอใจ', s]]],
+    ['reports', 'รายงาน', 'stats', [['sla', 'ไฟฟ้า / ประปา', s], ['report', 'ผลงานบุคลากร', s], ['stats', 'สถิติเดือนนี้', s], ['evals', 'ความพึงพอใจ', s || me.buyer]]],
     ['system', 'จัดการระบบ', 'team', [['team', 'บุคลากรในแผนก', s], ['users', 'ผู้ใช้และสิทธิ์', me.admin], ['layouts', 'ตัวอย่างจัดห้อง', me.admin]]],
-    ['me', 'โปรไฟล์', 'user', [['profile', 'บัญชีและรหัส', 1], ['signature', 'ลายเซ็น', s], ['help', 'คู่มือ', 1]]]
+    ['me', 'โปรไฟล์', 'user', [['profile', 'บัญชีและรหัส', 1], ['signature', 'ลายเซ็น', s || me.buyer], ['help', 'คู่มือ', 1]]]
   ].map(function (g) { return { id: g[0], label: g[1], icon: g[2], items: g[3].filter(function (x) { return x[2]; }) }; }).filter(function (g) { return g.items.length; });
 }
 function homeView() { return D.me.staff ? 'queue' : D.me.buyer ? 'director' : 'mine'; }
@@ -558,7 +558,7 @@ function go(id) {
   state.view = id; load();
 }
 function badgeOf(id) {
-  return id === 'queue' ? myQueue().length : id === 'drafts' ? drafts().length : id === 'mine' ? D.mine.filter(function (x) { return x.evalUrl; }).length
+  return id === 'evals' ? D.notes || 0 : id === 'queue' ? myQueue().length : id === 'drafts' ? drafts().length : id === 'mine' ? D.mine.filter(function (x) { return x.evalUrl; }).length
     : id === 'director' && D.me.buyer ? D.jobs.filter(function (j) { return j['สถานะ'] === 'รออนุมัติ' && !isApproved(j); }).length : 0;
 }
 function staffShell(tab) {
@@ -1416,7 +1416,7 @@ function render() {
   screen = 'list';
   if (!mayView(state.view) || !VIEWS[state.view]) state.view = homeView();
   var content = staffShell(state.view);
-  if (D.me.staff && !D.me.hasSig && state.view !== 'signature') content.appendChild(h('div', { class: 'msg' }, 'ท่านยังไม่ได้ตั้งค่าลายเซ็น ', h('a', { onclick: function () { go('signature'); }, text: 'ตั้งค่าตอนนี้' })));
+  if ((D.me.staff || D.me.buyer) && !D.me.hasSig && state.view !== 'signature') content.appendChild(h('div', { class: 'msg' }, 'ท่านยังไม่ได้ตั้งค่าลายเซ็น ', h('a', { onclick: function () { go('signature'); }, text: 'ตั้งค่าตอนนี้' })));
   VIEWS[state.view](content);
 }
 function signOut() {
@@ -1829,7 +1829,7 @@ VIEWS.mine = function (box) {
 VIEWS.profile = function (box) {
   var me = D.me, old = inp({ type: 'password', autocomplete: 'current-password' }), p1 = inp({ type: 'password', autocomplete: 'new-password' }), p2 = inp({ type: 'password', autocomplete: 'new-password' });
   box.appendChild(h('div', { class: 'card', style: 'max-width:640px' }, h('h2', { text: me.name }), kv('สิทธิ์', roleText()), kv('อีเมลเข้าระบบ', me.email),
-    me.staff ? h('div', { class: 'item' }, h('b', { text: 'ลายเซ็น' }), h('button', { class: 'line', text: me.hasSig ? 'ดู / เปลี่ยนลายเซ็น' : 'ตั้งค่าลายเซ็น', onclick: function () { go('signature'); } })) : null,
+    me.staff || me.buyer ? h('div', { class: 'item' }, h('b', { text: 'ลายเซ็น' }), h('button', { class: 'line', text: me.hasSig ? 'ดู / เปลี่ยนลายเซ็น' : 'ตั้งค่าลายเซ็น', onclick: function () { go('signature'); } })) : null,
     kv('การเข้าระบบ', isKept(SESSION) ? 'จำไว้ในเครื่องนี้ ไม่ต้องเข้าใหม่' : 'เฉพาะครั้งนี้'),
     h('button', { class: 'warn', text: 'ออกจากระบบ', onclick: signOut })));
   var card = h('div', { class: 'card', style: 'max-width:640px' }, h('h2', { text: 'เปลี่ยนรหัสเข้าระบบ' }), me.hasPw ? field('รหัสปัจจุบัน', old) : null,
@@ -1921,8 +1921,8 @@ function evTable(d, k, cls) {
 function evCsv(d, k) {
   var rows = [['รายงานความพึงพอใจในการให้บริการ'], ['ช่วงวันที่', thDate(d.from) + ' – ' + thDate(d.to)], ['ประเภทงาน', k.type || 'ทุกประเภท'], ['จำนวนแบบประเมิน', k.n], [], ['รายการประเมิน', '5', '4', '3', '2', '1', 'ค่าเฉลี่ย', 'S.D.', 'ร้อยละ', 'ระดับ']]
     .concat(d.items.map(function (it, i) { var s = k.items[i]; return [it[0] + ' ' + it[1], s.count[5], s.count[4], s.count[3], s.count[2], s.count[1], fix2(s.mean), s.sd === null ? '-' : fix2(s.sd), fix2(s.mean * 20), evLevel(s.mean)]; }),
-      [['เฉลี่ยรวม', '', '', '', '', '', fix2(k.mean), k.sd === null ? '-' : fix2(k.sd), fix2(k.mean * 20), evLevel(k.mean)], [], ['วันที่ประเมิน', 'เลขงาน', 'ประเภท', 'สถานที่', 'ผู้ประเมิน'].concat(d.items.map(function (it) { return 'ข้อ ' + it[0]; }), 'เฉลี่ย', 'ข้อเสนอแนะ')],
-      k.rows.map(function (r) { return [thDate(r.day), r.no, r.type, r.place, r.name].concat(r.scores, fix2(evStat(r.scores).mean), r.note); }));
+      [['เฉลี่ยรวม', '', '', '', '', '', fix2(k.mean), k.sd === null ? '-' : fix2(k.sd), fix2(k.mean * 20), evLevel(k.mean)], [], ['วันที่ประเมิน', 'เลขงาน', 'ประเภท', 'สถานที่', 'ผู้ประเมิน'].concat(d.items.map(function (it) { return 'ข้อ ' + it[0]; }), 'เฉลี่ย', 'ข้อเสนอแนะ', 'บันทึกสรุป', 'ผู้บันทึก')],
+      k.rows.map(function (r) { return [thDate(r.day), r.no, r.type, r.place, r.name].concat(r.scores, fix2(evStat(r.scores).mean), r.note, r.memo || '', r.recorder || ''); }));
   return rows.map(function (r) { return r.map(function (x) { var v = String(x); if (/^[=+\-@]/.test(v) && v !== '-') v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; }).join(','); }).join('\r\n');
 }
 /* พิมพ์: ชื่อเอกสารใช้เป็นชื่อไฟล์เมื่อบันทึก PDF */
@@ -1942,7 +1942,7 @@ function evPrint(name, btn, fill) {
 }
 /* แบบประเมินรายใบ พร้อมลายเซ็นผู้ประเมิน */
 function evPrintForms(rows, name, btn) {
-  var need = rows.filter(function (r) { return r.signed; }).map(function (r) { return r.no; }), sigs = {}, label = btn.textContent; btn.disabled = true;
+  var need = rows.filter(function (r) { return r.signed || r.recorded; }).map(function (r) { return r.no; }), sigs = {}, label = btn.textContent; btn.disabled = true;
   (function next() {
     if (need.length) {
       btn.textContent = 'กำลังโหลดลายเซ็น… เหลือ ' + need.length;
@@ -1951,11 +1951,26 @@ function evPrintForms(rows, name, btn) {
     btn.textContent = label;
     evPrint(name, btn, function (p) {
       rows.forEach(function (r) {
-        var a = page2({ scores: r.scores, sig: { evaluator: sigs[r.no] || '' }, evaluator: r.name, 'ข้อเสนอแนะ': r.note }); p.appendChild(a); fitAll(a);
-        if (a.querySelector('.memo').dataset.over) p.appendChild(h('div', { class: 'page', style: 'padding-top:50px' }, h('b', { text: 'เอกสารแนบ ' + r.no + ': ข้อเสนอแนะฉบับเต็ม' }), h('p', { style: 'white-space:pre-wrap', text: r.note })));
+        var a = page2({ scores: r.scores, sig: { evaluator: sigs[r.no] || '', recorder: sigs[r.no + ':r'] || '' }, evaluator: r.name, memo: r.memo, recorder: r.recorder }); p.appendChild(a); fitAll(a);
       });
     });
   })();
+}
+/* บันทึกสรุปท้ายแบบประเมิน (เจ้าหน้าที่จัดซื้อ) */
+function noteForm(r, d, after) {
+  if (!D.me.hasSig) { toast('กรุณาตั้งค่าลายเซ็นของท่านก่อน', 'bad'); return go('signature'); }
+  var m = evStat(r.scores).mean, text = area(r.memo || '', { maxlength: 250, placeholder: 'เช่น ผู้ขอพึงพอใจระดับมากที่สุด นำข้อเสนอแนะแจ้งช่างแล้ว' }), close;
+  var box = h('div', { class: 'boxform' }, kv('ผู้ประเมิน', r.name), kv('คะแนนเฉลี่ย', fix2(m) + ' ระดับ' + evLevel(m)), kv('ข้อเสนอแนะจากผู้ขอ', r.note || 'ไม่มี'),
+    field('บันทึกสรุป * (ไม่เกิน 250 ตัวอักษร)', text), h('div', { class: 'muted', text: 'เมื่อกดลงนาม ลายเซ็นของ ' + D.me.name + ' จะอยู่ในช่องผู้บันทึกของใบนี้' }),
+    h('button', { class: 'green', text: 'บันทึกและลงนาม', onclick: function () {
+      var note = text.value.replace(/\s+/g, ' ').trim();
+      if (!note) return say(box, 'กรุณากรอกบันทึกสรุป');
+      if (!r.recorded) D.notes = Math.max(0, (D.notes || 0) - 1);
+      r.memo = note; r.recorder = D.me.name; r.recorded = true;
+      cache(liveKey('evalReport', [SESSION, d.from, d.to]), d);
+      send('saveEvalNote', [SESSION, r.no, note]); close(); after();
+    } }));
+  close = popup('บันทึกสรุป · ' + r.no, box);
 }
 /* รายงานกราฟสำหรับพิมพ์ */
 function evPages(holder, d, k) {
@@ -2001,6 +2016,14 @@ VIEWS.evals = function (box) {
     if (!k.n) return void out.appendChild(h('div', { class: 'card' }, h('b', { text: 'ยังไม่มีแบบประเมินในช่วง ' + thDate(d.from) + ' – ' + thDate(d.to) }), h('div', { class: 'muted', text: 'ส่งแบบประเมินให้ผู้ขอแล้ว ' + d.sent + ' งาน ตอบกลับ ' + d.back + ' งาน' })));
     out.appendChild(h('div', { class: 'evhero' }, h('div', {}, h('div', { text: 'คะแนนความพึงพอใจเฉลี่ย' }), h('div', { class: 'n' }, fix2(k.mean), h('small', { text: ' / 5.00' })), h('div', { class: 'stars', 'aria-hidden': 'true' }, '★★★★★', h('i', { style: 'width:' + k.mean * 20 + '%', text: '★★★★★' })), h('div', {}, h('span', { class: 'lv5', text: 'ระดับ' + evLevel(k.mean) }))),
       h('dl', {}, [['คิดเป็นร้อยละ', fix2(k.mean * 20), ''], ['แบบประเมิน', k.n, ' ฉบับ'], ['ส่วนเบี่ยงเบน (S.D.)', k.sd === null ? '–' : fix2(k.sd), '']].concat(q.type ? [] : [['ตอบกลับแบบประเมิน', d.sent ? Math.round(d.back * 100 / d.sent) + '%' : '–', d.sent ? ' (' + d.back + '/' + d.sent + ' งาน)' : '']]).map(function (x) { return h('div', {}, h('dt', { text: x[0] }), h('dd', {}, x[1], h('small', { text: x[2] }))); }))));
+    if (D.me.buyer) {
+      var todo = k.rows.filter(function (r) { return !r.recorded; }), more = (D.notes || 0) - d.rows.filter(function (r) { return !r.recorded; }).length;
+      out.appendChild(h('div', { class: 'card' }, h('h2', { text: 'รอบันทึกสรุปและลงนาม (' + todo.length + ')' }), todo.length ? todo.slice(0, 10).map(function (r) {
+        return h('div', { class: 'item' }, h('div', { style: 'flex:1 1 240px' }, h('b', { text: r.no + ' · ' + r.name }), h('div', { class: 'muted', text: thDate(r.day) + ' · เฉลี่ย ' + fix2(evStat(r.scores).mean) + (r.note ? ' · ' + r.note.slice(0, 80) : '') })),
+          h('button', { class: 'green', text: 'บันทึกสรุป', onclick: function () { noteForm(r, d, function () { draw(d); }); } }));
+      }) : h('div', { class: 'muted', text: 'ช่วงนี้บันทึกครบแล้ว' }), todo.length > 10 ? h('div', { class: 'muted', text: 'แสดง 10 ใบแรก ใบถัดไปจะขึ้นมาเมื่อบันทึกแล้ว' }) : null,
+        more > 0 ? h('div', { class: 'muted', text: 'ยังมีอีก ' + more + ' ใบนอกช่วงวันที่ที่เลือก' }) : null));
+    }
     out.appendChild(h('div', { class: 'card' }, h('h2', { text: 'พิมพ์ / บันทึก PDF' }), h('div', { class: 'btns' },
       h('button', { class: 'blue', text: 'รายงานพร้อมกราฟ', onclick: function () { evPrint('รายงานความพึงพอใจ_' + file, this, function (p) { evPages(p, d, k); }); } }),
       h('button', { class: 'blue', text: 'แบบประเมิน FM30-04 รายใบ (' + k.n + ' ใบ)', onclick: function () { evPrintForms(k.rows, 'แบบประเมิน_FM30-04_' + file, this); } }),
@@ -2018,7 +2041,8 @@ VIEWS.evals = function (box) {
     var notes = k.rows.filter(function (r) { return r.note; }).reverse();
     if (notes.length) out.appendChild(h('div', { class: 'card' }, h('h2', { text: 'ข้อเสนอแนะ (' + notes.length + ')' }), notes.slice(0, 30).map(function (r) { return h('div', { class: 'item' }, h('div', { style: 'white-space:pre-wrap;flex:1 1 240px', text: r.note }), h('div', { class: 'muted', text: r.no + ' · ' + thDate(r.day) })); }), notes.length > 30 ? h('div', { class: 'muted', text: 'แสดง 30 รายการล่าสุด ดูทั้งหมดได้ในรายงาน PDF หรือ Excel' }) : null));
     out.appendChild(h('div', { class: 'card' }, h('h2', { text: 'แบบประเมินที่ได้รับ (' + k.n + ')' }), k.rows.slice().reverse().slice(0, state.evalAll ? k.n : 20).map(function (r) {
-      return h('div', { class: 'item' }, h('div', { style: 'flex:1 1 240px' }, h('b', { text: r.no + ' · ' + r.name }), h('div', { class: 'muted', text: thDate(r.day) + ' · ' + (TYPES_SHORT[r.type] || r.type) + ' · ' + r.place + (r.signed ? ' · ลงนามแล้ว' : ' · ไม่มีลายเซ็น') })), h('b', { text: fix2(evStat(r.scores).mean) }),
+      return h('div', { class: 'item' }, h('div', { style: 'flex:1 1 240px' }, h('b', { text: r.no + ' · ' + r.name }), h('div', { class: 'muted', text: thDate(r.day) + ' · ' + (TYPES_SHORT[r.type] || r.type) + ' · ' + r.place + (r.signed ? ' · ผู้ขอลงนามแล้ว' : ' · ไม่มีลายเซ็นผู้ขอ') + (r.recorded ? ' · บันทึกสรุปแล้ว' : ' · รอจัดซื้อบันทึกสรุป') })), h('b', { text: fix2(evStat(r.scores).mean) }),
+        D.me.buyer && r.recorded ? h('button', { text: 'แก้บันทึกสรุป', onclick: function () { noteForm(r, d, function () { draw(d); }); } }) : null,
         h('button', { class: 'line', text: 'พิมพ์ใบนี้', onclick: function () { evPrintForms([r], 'แบบประเมิน_FM30-04_' + r.no, this); } }));
     }), k.n > 20 && !state.evalAll ? h('button', { text: 'แสดงทั้งหมด', onclick: function () { state.evalAll = true; draw(d); } }) : null));
   };
@@ -2054,7 +2078,7 @@ function memberForm(m) {
   return box;
 }
 VIEWS.users = function (box) {
-  var ROLES = [['สมาชิก', 'แจ้งงาน ติดตามงานของตนเอง ดูปฏิทิน'], ['เจ้าหน้าที่จัดซื้อ', 'งานที่ต้องใช้งบ พิมพ์เสนอ ผอ. บันทึกผลอนุมัติ วัสดุ และค่าใช้จ่าย'], ['หัวหน้าแผนกอาคารสถานที่', 'ลงนามลำดับ 1 จัดคิว มอบหมายงาน และดูรายงาน'],
+  var ROLES = [['สมาชิก', 'แจ้งงาน ติดตามงานของตนเอง ดูปฏิทิน'], ['เจ้าหน้าที่จัดซื้อ', 'งานที่ต้องใช้งบ พิมพ์เสนอ ผอ. บันทึกผลอนุมัติ วัสดุ และค่าใช้จ่าย กรอกบันทึกสรุปและลงนามในแบบประเมิน'], ['หัวหน้าแผนกอาคารสถานที่', 'ลงนามลำดับ 1 จัดคิว มอบหมายงาน และดูรายงาน'],
     ['หัวหน้างานอำนวยการ', 'ลงนามลำดับ 2 สั่งงาน ดูรายงาน และทำแทนหัวหน้าแผนก'], ['ไม่มีสิทธิ์', 'ยกเลิกสิทธิ์ รหัสเดิมใช้ไม่ได้อีก']];
   var full = function (r) { return r === 'หัวหน้างาน' ? 'หัวหน้างานอำนวยการ' : r === 'หัวหน้าแผนก' ? 'หัวหน้าแผนกอาคารสถานที่' : r; };
   var PW = { none: 'ยังไม่มีรหัส', hidden: 'มีรหัสเดิม (ดูไม่ได้)', ready: 'มีรหัสแล้ว' };
@@ -2399,7 +2423,10 @@ function page2(v) {
   v.scores.forEach(function (n, i) { if (P2_COL[n]) p.appendChild(p2Tick(n, i)); });
   if (done && v.sig && v.sig.evaluator) p.appendChild(h('img', { class: 'sig', style: 'top:472pt', src: v.sig.evaluator, alt: 'ลายเซ็นผู้ประเมิน' }));
   if (done) p.appendChild(p2Name(499.6, v.evaluator || v['ชื่อผู้ขอ']));
-  p.appendChild(h('div', { class: 'memo fit', text: v['ข้อเสนอแนะ'] || '' }));
+  // ช่องล่าง: เจ้าหน้าที่จัดซื้อกรอกและลงนาม
+  if (v.memo) p.appendChild(h('div', { class: 'memo fit', text: v.memo }));
+  if (v.sig && v.sig.recorder) p.appendChild(h('img', { class: 'sig', style: 'top:555.8pt', src: v.sig.recorder, alt: 'ลายเซ็นผู้บันทึก' }));
+  if (v.recorder) p.appendChild(p2Name(583.4, v.recorder));
   return p;
 }
 /* ใบสรุป: แต่ละช่องคือจำนวนผู้ประเมินที่ให้คะแนนระดับนั้น */
@@ -2408,7 +2435,7 @@ function page2Sum(k, d) {
   d.items.forEach(function (_, i) { [5, 4, 3, 2, 1].forEach(function (n) { p.appendChild(h('div', { class: 'num', style: 'left:' + pt(P2_COL[n] - 18) + ';top:' + pt(P2_ROW[i] - 7), text: k.items[i].count[n] })); }); });
   p.appendChild(p2Name(499.6, 'ผู้ขอใช้บริการ ' + k.n + ' ราย'));
   p.appendChild(h('div', { class: 'memo fit', text: 'สรุปแบบประเมิน ' + k.n + ' ฉบับ วันที่ ' + thShort(d.from) + ' – ' + thShort(d.to) + (k.type ? ' (' + k.type + ')' : '') + ' ตัวเลขในช่องคือจำนวนผู้ประเมิน คะแนนเฉลี่ยรวม ' + fix2(k.mean) + ' จาก 5.00 คิดเป็นร้อยละ ' + fix2(k.mean * 20) + ' ระดับ' + evLevel(k.mean) }));
-  p.appendChild(p2Name(583.4, D.me.name));
+  p.appendChild(p2Name(583.4, d.buyer));
   return p;
 }
 function bgMissing(root) {
