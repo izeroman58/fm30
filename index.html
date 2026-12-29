@@ -157,8 +157,27 @@ table.rep td.n,table.rep th.n{text-align:center}table.rep tr.sum td{font-weight:
 .bx{display:inline-flex;align-items:center;gap:6px}.bx i{width:12px;height:12px;border:1px solid #000;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:13px;line-height:1}
 .sg{position:relative;height:34px;display:flex;align-items:flex-end}.sg img{position:absolute;left:44px;bottom:1px;max-width:150px;height:38px;object-fit:contain}
 .foot{position:absolute;left:76px;right:70px;bottom:16px;display:flex;justify-content:space-between}
-table.ev5{width:100%;border-collapse:collapse;font-size:13px}table.ev5 td,table.ev5 th{border:1px solid #000;padding:2px 6px}
-table.ev5 .s{width:42px;text-align:center}
+/* แบบประเมินหน้า 2: พื้นหลังเป็นแบบฟอร์มต้นฉบับ ISSUE 2 วางเฉพาะข้อมูลทับ (หน่วย pt ตามไฟล์ต้นฉบับ) */
+.p2{padding:0}.p2>*{position:absolute;color:#14266b;line-height:1.2}.p2>.bg{left:0;top:0;width:595.44pt;height:841.68pt;max-width:none}
+.p2>.tick{width:11pt;height:11pt;overflow:visible}.p2>.num{width:36pt;text-align:center;font-size:10pt;height:14pt;line-height:14pt}
+.p2>.sig{left:366pt;width:122pt;height:27pt;object-fit:contain;object-position:center bottom}.p2>.nm{left:349pt;width:136pt;height:14pt;line-height:13pt;text-align:center;font-size:10.5pt;white-space:nowrap;overflow:hidden}
+.p2>.memo{left:58pt;width:500pt;top:531.5pt;height:31.8pt;line-height:15.84pt;font-size:10pt;white-space:pre-wrap;word-break:break-word;overflow:hidden}
+/* รายงานความพึงพอใจ */
+.evhero{background:linear-gradient(120deg,#111c47,#2547c9);color:#fff;border-radius:18px;padding:20px 22px;display:flex;flex-wrap:wrap;gap:16px 36px;align-items:center}
+.evhero .n{font-size:58px;font-weight:700;line-height:1}.evhero .n small{font-size:18px;font-weight:400;opacity:.85}.evhero .lv5{display:inline-block;background:#ffd45e;color:#14204a;border-radius:99px;padding:3px 14px;font-weight:700;margin-top:8px}
+.evhero dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:12px 22px;margin:0;flex:1 1 300px}.evhero dt{font-size:13px;opacity:.85}.evhero dd{margin:0;font-size:23px;font-weight:700}.evhero dd small{font-size:13px;font-weight:400}
+.stars{position:relative;display:inline-block;font-size:25px;letter-spacing:3px;line-height:1.2;color:rgba(255,255,255,.28);white-space:nowrap}.stars i{position:absolute;left:0;top:0;overflow:hidden;color:#ffd45e;font-style:normal}
+.evgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.evgrid .card{min-width:0}@media (max-width:900px){.evgrid{grid-template-columns:minmax(0,1fr)}}
+.hb{display:grid;grid-template-columns:minmax(96px,34%) 1fr 42px;gap:4px 10px;align-items:center;font-size:14px;line-height:1.35}.hb .tr{position:relative;height:18px;background:linear-gradient(90deg,#dde4f6 1px,transparent 1px) 0 0/20% 100%;border-right:1px solid #dde4f6}.hb .tr i{position:absolute;left:0;top:1px;height:16px;border-radius:0 4px 4px 0;background:#2547c9}.hb b{text-align:right}.hb small{display:block;color:#56618a;font-size:12px}
+.axis5{display:flex;justify-content:space-between;color:#56618a;font-size:11px}
+.sb{display:flex;gap:2px;height:22px}.sb i{font-style:normal;font-size:11.5px;display:flex;align-items:center;justify-content:center;min-width:2px;overflow:hidden}.sb i:first-child{border-radius:4px 0 0 4px}.sb i:last-child{border-radius:0 4px 4px 0}
+.r5{background:#1b338f;color:#fff}.r4{background:#3f63dc;color:#fff}.r3{background:#8ba3f0;color:#14204a}.r2{background:#bccaf8;color:#14204a}.r1{background:#dfe6fc;color:#14204a}
+.key5{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:#38436b}.key5 i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.trend{display:block;width:100%;height:auto}.trend text{font:12px Prompt,Sarabun,sans-serif;fill:#38436b}.trend .v{font-weight:600;fill:#14204a}
+.tip{position:fixed;z-index:90;pointer-events:none;background:#14204a;color:#fff;border-radius:8px;padding:6px 10px;font-size:13px;line-height:1.4;max-width:260px;white-space:pre-line;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+table.rep tr.grp td{font-weight:700;background:#f3f6ff}
+.gov .hb,.gov .sb,.gov .key5 i,.gov .hb .tr,.gov .hb .tr i,.gov .sb i,.gov .box5{-webkit-print-color-adjust:exact;print-color-adjust:exact}.gov .hb{font-size:12.5px;gap:2px 10px;grid-template-columns:190px 1fr 40px}.gov .hb .tr{height:15px}.gov .hb .tr i{height:13px}.gov .hb small{display:inline;margin-left:4px;font-size:11px}.gov .sb{height:17px}.gov .sb i{font-size:10.5px}.gov .trend text{font-family:Sarabun,sans-serif}
+.gov .box5{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #000;text-align:center;margin:8px 0}.gov .box5 div{padding:5px 4px;border-left:1px solid #000}.gov .box5 div:first-child{border-left:0}.gov .box5 b{display:block;font-size:20px;line-height:1.3}
 @media print{
  @page{size:A4;margin:0}
  body{background:#fff}
@@ -175,10 +194,10 @@ table.ev5 .s{width:42px;text-align:center}
 <script>
 var BOOT = (function () {
   // เปิดหน้าจาก GitHub ทันที แล้วรับส่งข้อมูลกับเว็บแอปโดยตรง
-  var q = new URLSearchParams(location.search), page = q.get('page'), form = {"types":["งานซ่อมบำรุงไฟฟ้า","งานซ่อมบำรุงประปา","งานซ่อมแซมครุภัณฑ์","งานซ่อมแซมอาคาร","งานขนย้ายวัสดุและจัดสถานที่","อื่น ๆ"],"places":[],"evalItems":[["1.1","การให้บริการเป็นไปตามระยะเวลาที่กำหนด"],["1.2","มีความตรงเวลาตามที่นัดหมาย"],["2.1","ปฏิบัติงานอย่างมีระบบ มีขั้นตอน"],["2.2","ขั้นตอนการให้บริการสะดวก รวดเร็ว ทันต่อการดำเนินงาน"],["2.3","สามารถติดต่อประสานงานโดยไม่มีอุปสรรค"],["2.4","มีการรับฟังความคิดเห็นและข้อเสนอแนะจากผู้ขอใช้บริการ"],["3.1","ให้บริการด้วยความสุภาพ เป็นมิตร"],["3.2","ดูแลเอาใจใส่ กระตือรือร้น เต็มใจให้บริการ"],["3.3","มีความซื่อสัตย์สุจริตในการปฏิบัติหน้าที่ เช่น ไม่รับค่าตอบแทน อามิสสินจ้าง"],["4.1","สภาพห้องที่มาติดต่อเอื้ออำนวยต่อการให้บริการ"],["4.2","วัสดุอุปกรณ์เครื่องมือในการให้บริการมีความพร้อมเหมาะสมกับงาน"],["4.3","เอกสารและฟอร์มข้อมูลมีความชัดเจน เหมาะสม"],["5.1","การให้บริการแบบมืออาชีพและมีทักษะ"],["5.2","การให้บริการไม่มีข้อบกพร่องหรือต้องแก้ไข"],["5.3","การให้บริการคำแนะนำและช่วยแก้ไขอุปสรรค"]],"layouts":[]};
+  var q = new URLSearchParams(location.search), page = q.get('page'), form = {"types":["งานซ่อมบำรุงไฟฟ้า","งานซ่อมบำรุงประปา","งานซ่อมแซมครุภัณฑ์","งานซ่อมแซมอาคาร","งานขนย้ายวัสดุและจัดสถานที่","อื่น ๆ"],"places":[],"evalItems":[["1.1","การให้บริการเป็นไปตามระยะเวลาที่กำหนด"],["1.2","มีความตรงเวลาตามที่นัดหมาย"],["2.1","ปฏิบัติงานอย่างมีระบบ มีขั้นตอน"],["2.2","ขั้นตอนการให้บริการสะดวก รวดเร็ว ทันต่อการดำเนินงาน"],["2.3","สามารถติดต่อประสานงานโดยไม่มีอุปสรรค"],["2.4","มีการรับฟังความคิดเห็นและข้อเสนอแนะจากผู้ขอใช้บริการ"],["3.1","ให้บริการด้วยความสุภาพ เป็นมิตร"],["3.2","ดูแลเอาใจใส่ กระตือรือร้น เต็มใจให้บริการ"],["3.3","มีความซื่อสัตย์สุจริตในการปฏิบัติหน้าที่ เช่น ไม่รับค่าตอบแทน,อามิสสินจ้าง"],["4.1","สภาพห้องที่มาติดต่อเอื้ออำนวยต่อการให้บริการ"],["4.2","วัสดุอุปกรณ์เครื่องมือในการให้บริการมีความพร้อมเหมาะสมกับงาน"],["4.3","เอกสารและฟอร์มข้อมูลมีความชัดเจน เหมาะสม"],["5.1","การให้บริการแบบมืออาชีพและมีทักษะ"],["5.2","การให้บริการไม่มีข้อบกพร่องหรือต้องแก้ไข"],["5.3","การให้บริการคำแนะนำและช่วยแก้ไขอุปสรรค"]],"layouts":[]};
   try { form = JSON.parse(localStorage.getItem('fm30p:form')) || form; } catch (e) { }
   page = ['staff', 'calendar', 'track'].indexOf(page) >= 0 ? page : 'request';
-  return { page: page, k: '', job: page === 'track' ? q.get('job') || '' : '', api: 'https://script.google.com/macros/s/AKfycbxBAtG_1QZSNHs6jtt6tgZVNoAvfEI-WBCWpTHKGLR7mNLbZrJbdwBOq4_32KX2mEaC/exec', home: './', version: '3.6', sso: '', ssoError: '', form: form };
+  return { page: page, k: '', job: page === 'track' ? q.get('job') || '' : '', api: 'https://script.google.com/macros/s/AKfycbxBAtG_1QZSNHs6jtt6tgZVNoAvfEI-WBCWpTHKGLR7mNLbZrJbdwBOq4_32KX2mEaC/exec', home: './', version: '3.7', sso: '', ssoError: '', form: form };
 })();
 var app = document.getElementById('app');
 var LOGO = '';
@@ -209,7 +228,7 @@ function errorText(e) { return String(e.message || e).replace(/^Error: /, ''); }
 var GS = window.google && google.script && google.script.run; // หน้า /exec ใช้ช่องทางของ Google ส่วนหน้า GitHub ส่งตรง
 var OFFLINE = 'เชื่อมต่อไม่ได้ กรุณาตรวจอินเทอร์เน็ตแล้วลองใหม่';
 /* อ่านข้อมูล หรือทำซ้ำแล้วผลเท่าเดิม: ลองใหม่เองได้ */
-var SAFE = ['getFormData', 'getLogo', 'trackJob', 'getSchedule', 'evalInfo', 'staffData', 'getForm', 'getPhoto', 'mySignature', 'workReport', 'slaReport', 'userList', 'logout'];
+var SAFE = ['getFormData', 'getLogo', 'trackJob', 'getSchedule', 'evalInfo', 'staffData', 'getForm', 'getPhoto', 'mySignature', 'workReport', 'evalReport', 'evalSigs', 'slaReport', 'userList', 'logout'];
 /* บันทึกครั้งเดียว: มีรหัสรายการ เซิร์ฟเวอร์ไม่บันทึกซ้ำ */
 var ONCE = ['submitRequest', 'submitEval'], ids = {};
 function reqId() { var s = ''; while (s.length < 28) s += Math.random().toString(36).slice(2); return (Date.now().toString(36) + s).slice(0, 32); }
@@ -1105,21 +1124,29 @@ function pageEval() {
     call('evalInfo', [BOOT.job, BOOT.k], function (j) {
       app.textContent = '';
       var body = h('div', { class: 'pub' }); app.appendChild(body); app.appendChild(ver());
-      if (j.status !== 'รอตรวจรับ') return body.appendChild(h('div', { class: 'card', text: 'งาน ' + j.job + ' สถานะ: ' + j.status + ' (ยังไม่ถึงขั้นตรวจรับ หรือประเมินแล้ว)' }));
-      var comment = area('');
+      if (!j.open) return body.appendChild(h('div', { class: 'card', text: 'งาน ' + j.job + ' สถานะ: ' + j.status + ' (ยังไม่ถึงขั้นตรวจรับ หรือประเมินแล้ว)' }));
+      var comment = area(''), pad = signPad(''), who = inp({ value: j.name, maxlength: 100 });
       var card = h('div', { class: 'card' }, h('h2', { text: 'ตรวจรับงาน ' + j.job }), h('div', { text: j.type + ' | ' + j.place }),
         h('div', { text: 'ผลการปฏิบัติงาน: ' + (j.result || '-') }), h('div', { class: 'muted', text: 'ระดับความพึงพอใจ: 5 = มากที่สุด, 1 = น้อยที่สุด' }),
         d.evalItems.map(function (it, i) {
           return h('div', { class: 'item' }, h('div', { style: 'flex:1 1 260px', text: it[0] + ' ' + it[1] }),
             h('div', { class: 'btns' }, [5, 4, 3, 2, 1].map(function (n) { return h('label', {}, inp({ type: 'radio', name: 's' + i, value: n }), ' ' + n); })));
-        }), field('ข้อเสนอแนะ / สิ่งที่ยังไม่เรียบร้อย', comment));
+        }), field('ข้อเสนอแนะ / สิ่งที่ยังไม่เรียบร้อย', comment),
+        h('b', { text: 'ลงลายมือชื่อผู้ประเมิน *' }), h('div', { class: 'muted', text: 'ใช้นิ้วหรือเมาส์เซ็นในกรอบ ลายเซ็นจะอยู่ในแบบประเมิน FM30-04 ของงานนี้เท่านั้น' }), pad.el,
+        h('div', { class: 'btns' }, h('button', { type: 'button', text: 'ล้างลายเซ็น', onclick: pad.clear })), field('ชื่อผู้ประเมิน *', who));
       var send = function (notDone, btn) {
-        var scores = d.evalItems.map(function (_, i) { var c = card.querySelector('input[name=s' + i + ']:checked'); return c ? Number(c.value) : 0; });
-        call('submitEval', [BOOT.job, BOOT.k, scores, comment.value, notDone], function () {
-          body.textContent = ''; body.appendChild(h('div', { class: 'msg ok', text: notDone ? 'ส่งกลับให้ช่างแล้ว' : 'ขอบคุณครับ ปิดงานเรียบร้อย' }));
+        var scores = d.evalItems.map(function (_, i) { var c = card.querySelector('input[name=s' + i + ']:checked'); return c ? Number(c.value) : 0; }), sig = notDone ? '' : pad.data();
+        if (!notDone) {
+          var lack = scores.indexOf(0);
+          if (lack >= 0) { card.querySelector('input[name=s' + lack + ']').focus(); return say(card, 'กรุณาให้คะแนนข้อ ' + d.evalItems[lack][0]); }
+          if (!sig) return say(card, 'กรุณาลงลายมือชื่อผู้ประเมินในกรอบ');
+          if (!who.value.trim()) return say(card, 'กรุณากรอกชื่อผู้ประเมิน');
+        }
+        call('submitEval', [BOOT.job, BOOT.k, scores, comment.value, notDone, sig, notDone ? '' : who.value], function () {
+          body.textContent = ''; body.appendChild(h('div', { class: 'msg ok', text: notDone ? 'ส่งกลับให้ช่างแล้ว' : 'ขอบคุณครับ ได้รับแบบประเมินที่ลงนามแล้ว ปิดงานเรียบร้อย' }));
         }, card, btn);
       };
-      card.appendChild(h('button', { class: 'green', text: 'ตรวจรับและส่งแบบประเมิน', onclick: function () { send(false, this); } }));
+      card.appendChild(h('button', { class: 'green', text: 'ลงนามและส่งแบบประเมิน', onclick: function () { send(false, this); } }));
       card.appendChild(h('button', { text: 'งานยังไม่เรียบร้อย', onclick: function () { send(true, this); } }));
       body.appendChild(card);
     }, app);
@@ -1779,8 +1806,181 @@ VIEWS.stats = function (box) {
     h('h2', { text: 'สรุปเดือนนี้' }), [['รับแจ้งทั้งหมด', s.total + ' งาน'], ['ปิดงานแล้ว', s.closed + ' งาน'], ['เวลาเฉลี่ยจนเสร็จ', s.avgDays === null ? '-' : s.avgDays + ' วัน'], ['เสร็จตามกำหนด', s.onTimePct === null ? '-' : s.onTimePct + '%']]
       .map(function (x) { return h('div', { class: 'item' }, h('b', { text: x[0] }), h('span', { text: x[1] })); })));
 };
+/* ---------- รายงานความพึงพอใจ ---------- */
+var EV_GROUPS = ['ด้านเวลา', 'ด้านกระบวนการ ขั้นตอนการให้บริการ', 'ด้านการให้บริการของเจ้าหน้าที่', 'ด้านสิ่งอำนวยความสะดวก', 'คุณภาพการให้บริการ'], EV_WORD = { 5: 'มากที่สุด', 4: 'มาก', 3: 'ปานกลาง', 2: 'น้อย', 1: 'น้อยที่สุด' };
+function evLevel(m) { m = Math.round(m * 100) / 100; return EV_WORD[m >= 4.51 ? 5 : m >= 3.51 ? 4 : m >= 2.51 ? 3 : m >= 1.51 ? 2 : 1]; }
+function evStat(list) {
+  var v = list.filter(Boolean), n = v.length, sum = v.reduce(function (a, b) { return a + b; }, 0), mean = n ? sum / n : 0, count = { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 };
+  v.forEach(function (x) { count[x]++; });
+  return { n: n, mean: mean, sd: n > 1 ? Math.sqrt(v.reduce(function (a, b) { return a + (b - mean) * (b - mean); }, 0) / (n - 1)) : null, count: count };
+}
+function evSum(d, type) {
+  var rows = d.rows.filter(function (r) { return !type || r.type === type; }), all = [];
+  var flat = function (list, g) { var o = []; list.forEach(function (r) { r.scores.forEach(function (v, i) { if (!g || Number(d.items[i][0].charAt(0)) === g) o.push(v); }); }); return o; };
+  var k = evStat(flat(rows)); k.scored = k.n; k.n = rows.length; k.rows = rows; k.type = type;
+  k.items = d.items.map(function (_, i) { return evStat(rows.map(function (r) { return r.scores[i]; })); });
+  k.groups = EV_GROUPS.map(function (name, g) { var s = evStat(flat(rows, g + 1)); s.name = name; return s; });
+  k.types = Object.keys(TYPES_SHORT).map(function (t) { var x = rows.filter(function (r) { return r.type === t; }), s = evStat(flat(x)); s.name = TYPES_SHORT[t]; s.forms = x.length; return s; }).filter(function (s) { return s.forms; });
+  // ช่วงเกินหนึ่งเดือนดูเป็นรายเดือน ช่วงสั้นดูเป็นรายวัน
+  var monthly = d.from.slice(0, 7) !== d.to.slice(0, 7), by = {};
+  rows.forEach(function (r) { var key = monthly ? r.day.slice(0, 7) : r.day; (by[key] = by[key] || []).push(r); });
+  k.monthly = monthly;
+  k.trend = Object.keys(by).sort().map(function (key) { var s = evStat(flat(by[key])); s.key = key; s.forms = by[key].length; s.label = monthly ? MON[Number(key.slice(5, 7)) - 1] + ' ' + String(Number(key.slice(0, 4)) + 543).slice(2) : String(Number(key.slice(8))); s.full = monthly ? thMonth(key) : thLong(key); return s; });
+  return k;
+}
+function tipOn(el, text) {
+  var t, off = function () { if (t) { t.remove(); t = null; } };
+  var at = function (e) { if (!t) { t = document.body.appendChild(h('div', { class: 'tip', text: text })); } t.style.left = Math.max(6, Math.min(innerWidth - t.offsetWidth - 6, e.clientX + 12)) + 'px'; t.style.top = Math.max(6, e.clientY - t.offsetHeight - 12) + 'px'; };
+  el.addEventListener('pointerenter', at); el.addEventListener('pointermove', at); el.addEventListener('pointerleave', off); el.addEventListener('pointercancel', off);
+  return el;
+}
+/* แท่งคะแนนเฉลี่ย 0–5 */
+function evBars(list) {
+  return h('div', { style: 'display:flex;flex-direction:column;gap:7px' }, list.map(function (s) {
+    return tipOn(h('div', { class: 'hb' }, h('span', {}, s.name, s.forms ? h('small', { text: s.forms + ' ฉบับ' }) : null), h('span', { class: 'tr' }, h('i', { style: 'width:' + s.mean * 20 + '%' })), h('b', { text: fix2(s.mean) })),
+      s.name + '\nเฉลี่ย ' + fix2(s.mean) + ' · ร้อยละ ' + fix2(s.mean * 20) + '\nระดับ' + evLevel(s.mean));
+  }), h('div', { class: 'hb', 'aria-hidden': 'true' }, h('span'), h('span', { class: 'axis5' }, [0, 1, 2, 3, 4, 5].map(function (n) { return h('span', { text: n }); })), h('span')));
+}
+/* สัดส่วนผู้ให้คะแนนแต่ละระดับ */
+function evShare(list) {
+  return h('div', { style: 'display:flex;flex-direction:column;gap:8px' },
+    h('div', { class: 'key5' }, [5, 4, 3, 2, 1].map(function (n) { return h('span', {}, h('i', { class: 'r' + n }), n + ' ' + EV_WORD[n]); })),
+    list.map(function (s) {
+      return h('div', {}, h('div', { style: 'font-size:13px;margin-bottom:2px', text: s.name }), h('div', { class: 'sb' }, [5, 4, 3, 2, 1].filter(function (n) { return s.count[n]; }).map(function (n) {
+        var p = s.count[n] * 100 / s.n; return tipOn(h('i', { class: 'r' + n, style: 'flex:' + s.count[n] + ' 1 0', text: p >= 9 ? Math.round(p) + '%' : '' }), s.name + '\nให้ ' + n + ' คะแนน (' + EV_WORD[n] + ')\n' + s.count[n] + ' จาก ' + s.n + ' คำตอบ · ร้อยละ ' + fix2(p));
+      })));
+    }));
+}
+function evTrend(k, w, hgt) {
+  var ns = 'http://www.w3.org/2000/svg', g = function (tag, a, text) { var e = document.createElementNS(ns, tag); Object.keys(a).forEach(function (x) { e.setAttribute(x, a[x]); }); if (text !== undefined) e.textContent = text; return e; };
+  var svg = g('svg', { viewBox: '0 0 ' + w + ' ' + hgt, class: 'trend', role: 'img', 'aria-label': 'แนวโน้มคะแนนเฉลี่ย ' + k.trend.map(function (t) { return t.full + ' ' + fix2(t.mean); }).join(', ') });
+  var L = 26, R = 20, T = 22, B = 26, n = k.trend.length, x = function (i) { return n === 1 ? (L + w - R) / 2 : L + 14 + (w - L - R - 28) * i / (n - 1); }, y = function (v) { return T + (hgt - T - B) * (5 - v) / 4; };
+  [1, 2, 3, 4, 5].forEach(function (v) { svg.appendChild(g('line', { x1: L, x2: w - R, y1: y(v), y2: y(v), stroke: '#dde4f6' })); svg.appendChild(g('text', { x: L - 8, y: y(v) + 4, 'text-anchor': 'end' }, v)); });
+  if (n > 1) svg.appendChild(g('polyline', { points: k.trend.map(function (t, i) { return x(i).toFixed(1) + ',' + y(t.mean).toFixed(1); }).join(' '), fill: 'none', stroke: '#2547c9', 'stroke-width': 2, 'stroke-linejoin': 'round' }));
+  var every = Math.max(1, Math.ceil(n / Math.max(2, Math.floor((w - L - R) / 48))));
+  k.trend.forEach(function (t, i) {
+    svg.appendChild(g('circle', { cx: x(i), cy: y(t.mean), r: 5, fill: '#2547c9', stroke: '#fff', 'stroke-width': 2 }));
+    if (i % every === 0) { svg.appendChild(g('text', { x: x(i), y: hgt - 7, 'text-anchor': 'middle' }, t.label)); svg.appendChild(g('text', { x: x(i), y: y(t.mean) - 9, 'text-anchor': 'middle', class: 'v' }, fix2(t.mean))); }
+    var hit = g('rect', { x: x(i) - 14, y: T, width: 28, height: hgt - T - B, fill: 'transparent' }); tipOn(hit, t.full + '\nเฉลี่ย ' + fix2(t.mean) + ' · ' + t.forms + ' ฉบับ'); svg.appendChild(hit);
+  });
+  return svg;
+}
+function evTable(d, k, cls) {
+  var rows = [], group = 0, cells = function (s) { return [5, 4, 3, 2, 1].map(function (n) { return s.count[n]; }).concat(fix2(s.mean), s.sd === null ? '–' : fix2(s.sd), fix2(s.mean * 20), evLevel(s.mean)).map(function (x) { return h('td', { class: 'n', text: x }); }); };
+  d.items.forEach(function (it, i) {
+    var g = Number(it[0].charAt(0));
+    if (g !== group) { group = g; rows.push(h('tr', { class: 'grp sum' }, h('td', { text: g + '. ' + EV_GROUPS[g - 1] }), cells(k.groups[g - 1]))); }
+    rows.push(h('tr', {}, h('td', { text: it[0] + ' ' + it[1] }), cells(k.items[i])));
+  });
+  rows.push(h('tr', { class: 'sum' }, h('td', { text: 'เฉลี่ยรวมทุกด้าน' }), cells(k)));
+  return h('table', cls ? { class: cls } : {}, h('tr', {}, ['รายการประเมิน', '5', '4', '3', '2', '1', 'ค่าเฉลี่ย', 'S.D.', 'ร้อยละ', 'ระดับ'].map(function (x, i) { return h('th', { class: i ? 'n' : '', text: x }); })), rows);
+}
+function evCsv(d, k) {
+  var rows = [['รายงานความพึงพอใจในการให้บริการ'], ['ช่วงวันที่', thDate(d.from) + ' – ' + thDate(d.to)], ['ประเภทงาน', k.type || 'ทุกประเภท'], ['จำนวนแบบประเมิน', k.n], [], ['รายการประเมิน', '5', '4', '3', '2', '1', 'ค่าเฉลี่ย', 'S.D.', 'ร้อยละ', 'ระดับ']]
+    .concat(d.items.map(function (it, i) { var s = k.items[i]; return [it[0] + ' ' + it[1], s.count[5], s.count[4], s.count[3], s.count[2], s.count[1], fix2(s.mean), s.sd === null ? '-' : fix2(s.sd), fix2(s.mean * 20), evLevel(s.mean)]; }),
+      [['เฉลี่ยรวม', '', '', '', '', '', fix2(k.mean), k.sd === null ? '-' : fix2(k.sd), fix2(k.mean * 20), evLevel(k.mean)], [], ['วันที่ประเมิน', 'เลขงาน', 'ประเภท', 'สถานที่', 'ผู้ประเมิน'].concat(d.items.map(function (it) { return 'ข้อ ' + it[0]; }), 'เฉลี่ย', 'ข้อเสนอแนะ')],
+      k.rows.map(function (r) { return [thDate(r.day), r.no, r.type, r.place, r.name].concat(r.scores, fix2(evStat(r.scores).mean), r.note); }));
+  return rows.map(function (r) { return r.map(function (x) { var v = String(x); if (/^[=+\-@]/.test(v) && v !== '-') v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; }).join(','); }).join('\r\n');
+}
+/* พิมพ์: ชื่อเอกสารใช้เป็นชื่อไฟล์เมื่อบันทึก PDF */
+function evPrint(name, btn, fill) {
+  var label = btn.textContent, p = document.getElementById('print'); btn.disabled = true; btn.textContent = 'กำลังเตรียมเอกสาร…';
+  var end = function () { btn.disabled = false; btn.textContent = label; };
+  withLogo(function () {
+    p.textContent = '';
+    (document.fonts && document.fonts.load ? Promise.all([document.fonts.load('400 14px Sarabun', 'กA1'), document.fonts.load('700 14px Sarabun', 'กA1')]).catch(function () {}) : Promise.resolve()).then(function () {
+      fill(p);
+      return Promise.all(Array.prototype.map.call(p.querySelectorAll('img'), function (i) { return i.decode ? i.decode().catch(function () {}) : null; }));
+    }).then(function () {
+      end(); if (bgMissing(p)) return;
+      var old = document.title; document.title = name; window.addEventListener('afterprint', function back() { window.removeEventListener('afterprint', back); document.title = old; }); window.print();
+    }, function () { end(); toast('เตรียมเอกสารไม่สำเร็จ กรุณาลองใหม่', 'bad'); });
+  }, null);
+}
+/* แบบประเมินรายใบ พร้อมลายเซ็นผู้ประเมิน */
+function evPrintForms(rows, name, btn) {
+  var need = rows.filter(function (r) { return r.signed; }).map(function (r) { return r.no; }), sigs = {}, label = btn.textContent; btn.disabled = true;
+  (function next() {
+    if (need.length) {
+      btn.textContent = 'กำลังโหลดลายเซ็น… เหลือ ' + need.length;
+      return ask('evalSigs', [SESSION, need.splice(0, 10)], function (x) { Object.keys(x).forEach(function (no) { sigs[no] = x[no]; }); next(); }, function (text) { btn.disabled = false; btn.textContent = label; toast('โหลดลายเซ็นไม่สำเร็จ: ' + text, 'bad'); });
+    }
+    btn.textContent = label;
+    evPrint(name, btn, function (p) {
+      rows.forEach(function (r) {
+        var a = page2({ scores: r.scores, sig: { evaluator: sigs[r.no] || '' }, evaluator: r.name, 'ข้อเสนอแนะ': r.note }); p.appendChild(a); fitAll(a);
+        if (a.querySelector('.memo').dataset.over) p.appendChild(h('div', { class: 'page', style: 'padding-top:50px' }, h('b', { text: 'เอกสารแนบ ' + r.no + ': ข้อเสนอแนะฉบับเต็ม' }), h('p', { style: 'white-space:pre-wrap', text: r.note })));
+      });
+    });
+  })();
+}
+/* รายงานกราฟสำหรับพิมพ์ */
+function evPages(holder, d, k) {
+  var pages = [], add = function (kids) { var g = h('div', { class: 'gov' }, kids); holder.appendChild(g); pages.push(g); return g; };
+  var room = function (g) { var e = g.lastElementChild; return g.clientHeight - 50 - (e.offsetTop + e.offsetHeight); };
+  var range = 'ระหว่างวันที่ ' + thLong(d.from) + ' ถึง ' + thLong(d.to);
+  add([h('div', { class: 'hd' }, LOGO ? h('img', { src: LOGO, alt: '' }) : null, h('div', { class: 't', text: 'รายงานผลการประเมินความพึงพอใจในการให้บริการ' }), h('div', { text: 'แผนกอาคารสถานที่ งานอำนวยการ สำนักงานวิทยาเขตสุรินทร์' }), h('div', { text: 'มหาวิทยาลัยเทคโนโลยีราชมงคลอีสาน วิทยาเขตสุรินทร์' }), h('div', { text: range + (k.type ? ' · ' + k.type : '') })),
+    h('div', { class: 'box5' }, [['คะแนนเฉลี่ย (เต็ม 5)', fix2(k.mean)], ['คิดเป็นร้อยละ', fix2(k.mean * 20)], ['ระดับความพึงพอใจ', evLevel(k.mean)], ['ผู้ประเมิน (ราย)', k.n]].map(function (x) { return h('div', {}, x[0], h('b', { text: x[1] })); })),
+    h('h3', { text: '1. คะแนนเฉลี่ยแยกตามด้าน' }), evBars(k.groups),
+    h('h3', { text: '2. สัดส่วนระดับความพึงพอใจ' }), evShare(k.groups),
+    h('h3', { text: '3. แนวโน้มคะแนนเฉลี่ย' + (k.monthly ? 'รายเดือน' : 'รายวัน') }), evTrend(k, 678, 165)]);
+  add([h('h3', { style: 'margin-top:0', text: '4. ผลการประเมินรายข้อ (จำนวนผู้ให้คะแนนแต่ละระดับ)' }), evTable(d, k),
+    h('div', { class: 'small', text: 'เกณฑ์แปลผล : 4.51–5.00 มากที่สุด, 3.51–4.50 มาก, 2.51–3.50 ปานกลาง, 1.51–2.50 น้อย, 1.00–1.50 น้อยที่สุด · S.D. คือส่วนเบี่ยงเบนมาตรฐาน' }),
+    k.type ? null : [h('h3', { text: '5. คะแนนเฉลี่ยแยกตามประเภทงาน' }), evBars(k.types)]]);
+  var notes = k.rows.filter(function (r) { return r.note; }), g = pages[1], title = h('h3', { text: (k.type ? '5' : '6') + '. ข้อเสนอแนะจากผู้ประเมิน' });
+  g.appendChild(title); if (room(g) < 30) { title.remove(); g = add([title]); }
+  (notes.length ? notes : [null]).forEach(function (r) {
+    var e = h('p', { style: 'font-size:13px', text: r ? '• ' + r.note + ' (' + r.no + ', ' + thShort(r.day) + ')' : 'ไม่มีข้อเสนอแนะ' }); g.appendChild(e); if (room(g) < 0) { e.remove(); g = add([e]); }
+  });
+  if (room(g) < 130) g = add([h('p', { text: '' })]);
+  var sign = function (role, name) { return h('div', {}, 'ลงชื่อ ........................................', h('br'), '(' + (name || '........................................') + ')', h('br'), role, h('br'), 'วันที่ ......../......../........'); };
+  g.appendChild(h('div', { class: 'signs' }, sign('ผู้จัดทำรายงาน', D.me.name), sign('หัวหน้าแผนกอาคารสถานที่', d.head), sign('หัวหน้างานอำนวยการ', d.chief)));
+  pages.forEach(function (x, i) { x.appendChild(h('div', { class: 'pf' }, h('span', { text: 'ข้อมูล ณ วันที่ ' + thLong(d.today) }), h('span', { text: 'หน้า ' + (i + 1) + ' / ' + pages.length }))); });
+}
 VIEWS.evals = function (box) {
-  box.appendChild(h('div', { class: 'card' }, h('h2', { text: 'คะแนนเฉลี่ยจากแบบประเมิน ' + D.stats.evals + ' ฉบับ (เต็ม 5)' }), bars(D.stats.scores, 5)));
+  var t = todayStr(), y = Number(t.slice(0, 4)), m = Number(t.slice(5, 7)), fy = m >= 10 ? y + 1 : y, end = function (ym) { return addDays(addMonths(ym + '-01', 1), -1); }, month = t.slice(0, 7), last = addMonths(month + '-01', -1).slice(0, 7);
+  var q = state.evals || (state.evals = { from: (fy - 1) + '-10-01', to: fy + '-09-30', type: '' });
+  var from = inp({ type: 'date', value: q.from }), to = inp({ type: 'date', value: q.to }), out = h('div', { style: 'display:flex;flex-direction:column;gap:14px' }), turn = 0;
+  var type = h('select', { value: q.type, onchange: function () { q.type = this.value; run(); } }, h('option', { value: '', text: 'ทุกประเภทงาน' }), Object.keys(TYPES_SHORT).map(function (x) { return h('option', { value: x, text: x }); }));
+  var sets = [['เดือนนี้', month + '-01', end(month)], ['เดือนก่อน', last + '-01', end(last)], ['ปีงบประมาณ ' + (fy + 543), (fy - 1) + '-10-01', fy + '-09-30'], ['ปี พ.ศ. ' + (y + 543), y + '-01-01', y + '-12-31']], quick = h('div', { class: 'btns' });
+  var paint = function () { quick.textContent = ''; sets.forEach(function (s) { var on = q.from === s[1] && q.to === s[2]; quick.appendChild(h('button', { class: on ? 'on' : '', 'aria-pressed': String(on), text: s[0], onclick: function () { from.value = s[1]; to.value = s[2]; pick(); } })); }); };
+  var pick = function () { q.from = from.value; q.to = to.value; paint(); run(); };
+  from.onchange = to.onchange = pick;
+  var run = function () {
+    var mine = ++turn;
+    if (!q.from || !q.to || q.from > q.to) { out.textContent = ''; return void out.appendChild(h('div', { class: 'msg', text: 'กรุณาเลือกช่วงวันที่ให้ถูกต้อง' })); }
+    out.textContent = ''; out.appendChild(h('div', { class: 'card', text: 'กำลังโหลดรายงาน…' }));
+    live('evalReport', [SESSION, q.from, q.to], function (d) { if (mine === turn) draw(d); }, out);
+  };
+  var draw = function (d) {
+    out.textContent = '';
+    var k = evSum(d, q.type), file = d.from + '_' + d.to;
+    if (!k.n) return void out.appendChild(h('div', { class: 'card' }, h('b', { text: 'ยังไม่มีแบบประเมินในช่วง ' + thDate(d.from) + ' – ' + thDate(d.to) }), h('div', { class: 'muted', text: 'ส่งแบบประเมินให้ผู้ขอแล้ว ' + d.sent + ' งาน ตอบกลับ ' + d.back + ' งาน' })));
+    out.appendChild(h('div', { class: 'evhero' }, h('div', {}, h('div', { text: 'คะแนนความพึงพอใจเฉลี่ย' }), h('div', { class: 'n' }, fix2(k.mean), h('small', { text: ' / 5.00' })), h('div', { class: 'stars', 'aria-hidden': 'true' }, '★★★★★', h('i', { style: 'width:' + k.mean * 20 + '%', text: '★★★★★' })), h('div', {}, h('span', { class: 'lv5', text: 'ระดับ' + evLevel(k.mean) }))),
+      h('dl', {}, [['คิดเป็นร้อยละ', fix2(k.mean * 20), ''], ['แบบประเมิน', k.n, ' ฉบับ'], ['ส่วนเบี่ยงเบน (S.D.)', k.sd === null ? '–' : fix2(k.sd), '']].concat(q.type ? [] : [['ตอบกลับแบบประเมิน', d.sent ? Math.round(d.back * 100 / d.sent) + '%' : '–', d.sent ? ' (' + d.back + '/' + d.sent + ' งาน)' : '']]).map(function (x) { return h('div', {}, h('dt', { text: x[0] }), h('dd', {}, x[1], h('small', { text: x[2] }))); }))));
+    out.appendChild(h('div', { class: 'card' }, h('h2', { text: 'พิมพ์ / บันทึก PDF' }), h('div', { class: 'btns' },
+      h('button', { class: 'blue', text: 'รายงานพร้อมกราฟ', onclick: function () { evPrint('รายงานความพึงพอใจ_' + file, this, function (p) { evPages(p, d, k); }); } }),
+      h('button', { class: 'blue', text: 'แบบประเมิน FM30-04 รายใบ (' + k.n + ' ใบ)', onclick: function () { evPrintForms(k.rows, 'แบบประเมิน_FM30-04_' + file, this); } }),
+      h('button', { class: 'line', text: 'ใบสรุปตามแบบ FM30-04 หน้า 2', onclick: function () { evPrint('สรุปแบบประเมิน_FM30-04_' + file, this, function (p) { var a = page2Sum(k, d); p.appendChild(a); fitAll(a); }); } }),
+      h('a', { class: 'btn', href: 'data:text/csv;charset=utf-8,' + encodeURIComponent('\ufeff' + evCsv(d, k)), download: 'รายงานความพึงพอใจ_' + file + '.csv', text: 'ดาวน์โหลด Excel (CSV)' })),
+      h('div', { class: 'muted', text: 'ในหน้าต่างพิมพ์ เลือกปลายทาง "บันทึกเป็น PDF" เพื่อเก็บเป็นไฟล์' })));
+    var trend = h('div', {});
+    out.appendChild(h('div', { class: 'evgrid' },
+      h('div', { class: 'card' }, h('h2', { text: 'คะแนนเฉลี่ยแยกตามด้าน' }), evBars(k.groups)),
+      h('div', { class: 'card' }, h('h2', { text: 'สัดส่วนระดับความพึงพอใจ' }), evShare(k.groups)),
+      h('div', { class: 'card' }, h('h2', { text: 'แนวโน้มคะแนนเฉลี่ย' + (k.monthly ? 'รายเดือน' : 'รายวัน (วันที่)') }), trend),
+      h('div', { class: 'card' }, h('h2', { text: 'คะแนนเฉลี่ยแยกตามประเภทงาน' }), evBars(k.types))));
+    trend.appendChild(evTrend(k, Math.max(280, trend.clientWidth || 480), 220));
+    out.appendChild(h('div', { class: 'card' }, h('h2', { text: 'ผลการประเมินรายข้อ' }), h('div', { style: 'overflow-x:auto' }, evTable(d, k, 'rep')), h('div', { class: 'muted', text: 'ช่อง 5–1 คือจำนวนคำตอบ · เกณฑ์แปลผล 4.51–5.00 มากที่สุด, 3.51–4.50 มาก, 2.51–3.50 ปานกลาง, 1.51–2.50 น้อย, 1.00–1.50 น้อยที่สุด' })));
+    var notes = k.rows.filter(function (r) { return r.note; }).reverse();
+    if (notes.length) out.appendChild(h('div', { class: 'card' }, h('h2', { text: 'ข้อเสนอแนะ (' + notes.length + ')' }), notes.slice(0, 30).map(function (r) { return h('div', { class: 'item' }, h('div', { style: 'white-space:pre-wrap;flex:1 1 240px', text: r.note }), h('div', { class: 'muted', text: r.no + ' · ' + thDate(r.day) })); }), notes.length > 30 ? h('div', { class: 'muted', text: 'แสดง 30 รายการล่าสุด ดูทั้งหมดได้ในรายงาน PDF หรือ Excel' }) : null));
+    out.appendChild(h('div', { class: 'card' }, h('h2', { text: 'แบบประเมินที่ได้รับ (' + k.n + ')' }), k.rows.slice().reverse().slice(0, state.evalAll ? k.n : 20).map(function (r) {
+      return h('div', { class: 'item' }, h('div', { style: 'flex:1 1 240px' }, h('b', { text: r.no + ' · ' + r.name }), h('div', { class: 'muted', text: thDate(r.day) + ' · ' + (TYPES_SHORT[r.type] || r.type) + ' · ' + r.place + (r.signed ? ' · ลงนามแล้ว' : ' · ไม่มีลายเซ็น') })), h('b', { text: fix2(evStat(r.scores).mean) }),
+        h('button', { class: 'line', text: 'พิมพ์ใบนี้', onclick: function () { evPrintForms([r], 'แบบประเมิน_FM30-04_' + r.no, this); } }));
+    }), k.n > 20 && !state.evalAll ? h('button', { text: 'แสดงทั้งหมด', onclick: function () { state.evalAll = true; draw(d); } }) : null));
+  };
+  box.appendChild(h('div', { class: 'card' }, h('div', { class: 'row' }, field('ตั้งแต่วันที่', from), field('ถึงวันที่', to), field('ประเภทงาน', type)), quick));
+  box.appendChild(out); paint(); run();
 };
 VIEWS.team = function (box) {
   var name = inp(), nick = inp(), role = inp();
@@ -2094,7 +2294,7 @@ VIEWS.signature = function (box) {
 };
 VIEWS.help = function (box) {
   if (!D.me.staff) return void box.appendChild(helpCard());
-  box.appendChild(h('div', { class: 'card' }, [['1. ตั้งค่าลายเซ็น', 'เมนูโปรไฟล์ > ลายเซ็น ทำครั้งเดียวก่อนใช้งาน'], ['2. กล่องสีเหลือง', 'ใบที่รอท่านลงนาม ตามลำดับหัวหน้าแผนก แล้วหัวหน้างาน'], ['3. ตารางคิว', 'จัดลำดับ มอบหมายบุคลากร และกด "จัดการ" เพื่อบันทึกผล'], ['4. จัดซื้อ/จัดจ้าง', 'พิมพ์เสนอ ผอ. แล้วบันทึกชื่อและวันที่อนุมัติ'], ['5. งานเร่งด่วน', 'เริ่มทำก่อนลงนามได้'], ['6. งานนอกใบคำขอและงานประจำ', 'เมนูปฏิทินงาน > สั่งงาน / งานประจำ เลือกคน วัน เวลา แล้วบันทึก งานจะขึ้นปฏิทินให้ทุกคนดู'], ['วันลาของบุคลากร', 'เมนูปฏิทินงาน > บันทึกวันลา คนที่ลาจะมอบหมายงานในวันนั้นไม่ได้'], ['7. งานค้างดำเนินการ', 'งานที่เลยเวลามอบหมายจะขึ้นสีแดง กด "เสร็จแล้ว" หรือ "ทำต่อวันอื่น" พร้อมเหตุผล วันเดิมยังเก็บไว้']]
+  box.appendChild(h('div', { class: 'card' }, [['1. ตั้งค่าลายเซ็น', 'เมนูโปรไฟล์ > ลายเซ็น ทำครั้งเดียวก่อนใช้งาน'], ['2. กล่องสีเหลือง', 'ใบที่รอท่านลงนาม ตามลำดับหัวหน้าแผนก แล้วหัวหน้างาน'], ['3. ตารางคิว', 'จัดลำดับ มอบหมายบุคลากร และกด "จัดการ" เพื่อบันทึกผล'], ['รายงานความพึงพอใจ', 'เมนูรายงาน > ความพึงพอใจ เลือกช่วงวันที่ ดูกราฟ และพิมพ์แบบประเมิน FM30-04 หน้า 2 ที่ผู้ขอลงนามแล้ว'], ['4. จัดซื้อ/จัดจ้าง', 'พิมพ์เสนอ ผอ. แล้วบันทึกชื่อและวันที่อนุมัติ'], ['5. งานเร่งด่วน', 'เริ่มทำก่อนลงนามได้'], ['6. งานนอกใบคำขอและงานประจำ', 'เมนูปฏิทินงาน > สั่งงาน / งานประจำ เลือกคน วัน เวลา แล้วบันทึก งานจะขึ้นปฏิทินให้ทุกคนดู'], ['วันลาของบุคลากร', 'เมนูปฏิทินงาน > บันทึกวันลา คนที่ลาจะมอบหมายงานในวันนั้นไม่ได้'], ['7. งานค้างดำเนินการ', 'งานที่เลยเวลามอบหมายจะขึ้นสีแดง กด "เสร็จแล้ว" หรือ "ทำต่อวันอื่น" พร้อมเหตุผล วันเดิมยังเก็บไว้']]
     .map(function (x) { return h('div', { class: 'item' }, h('b', { text: x[0] }), h('span', { text: x[1] })); })));
 };
 
@@ -2140,23 +2340,38 @@ function page1(v) {
     h('div', { style: 'width:290px;margin-left:auto' }, sline(''), frow('(', line('', 'text-align:center'), ') ผู้ปฏิบัติงาน')),
     foot(1));
 }
-var EVAL_GROUPS = ['1.ด้านเวลา', '2. ด้านกระบวนการ ขั้นตอนการให้บริการ', '3.ด้านการให้บริการของเจ้าหน้าที่', '4. ด้านสิ่งอำนวยความสะดวก', '5. คุณภาพการให้บริการ'];
-function page2(v, items) {
-  var rows = [], group = '';
-  items.forEach(function (it, i) {
-    var g = it[0].charAt(0);
-    if (g !== group) { group = g; rows.push(h('tr', {}, h('td', { class: 'b', text: EVAL_GROUPS[g - 1] }), [1, 2, 3, 4, 5].map(function () { return h('td'); }))); }
-    rows.push(h('tr', {}, h('td', { text: it[0] + ' ' + it[1] }), [5, 4, 3, 2, 1].map(function (n) { return h('td', { class: 's', text: v.scores[i] === n ? '✓' : '' }); })));
-  });
-  var done = v.scores.some(Boolean);
-  var who = function (name, label) { return h('div', { style: 'width:300px;margin:10px 0 0 auto' }, sline(''), frow('(', line(name, 'text-align:center'), ') ' + label)); };
-  return h('div', { class: 'page' }, head(),
-    h('div', { class: 'c b', style: 'margin:30px 0 14px', text: 'แบบประเมินความพึงพอใจในการให้บริการ' }),
-    h('table', { class: 'ev5' }, h('tr', {}, h('th', { rowspan: 2, text: 'คุณภาพ/คุณลักษณะการให้บริการ' }), h('th', { colspan: 5, text: 'ระดับความพึงพอใจ' })),
-      h('tr', {}, [5, 4, 3, 2, 1].map(function (n) { return h('th', { class: 's', text: n }); })), rows),
-    who(done ? v['ชื่อผู้ขอ'] : '', 'ผู้ประเมิน'),
-    h('div', { class: 'b', text: 'บันทึกสรุป' }), two(v['ข้อเสนอแนะ']),
-    who('', 'ผู้บันทึก'), foot(2));
+/* หน้า 2: ใช้แบบฟอร์มต้นฉบับเป็นพื้นหลัง ตำแหน่งวัดจากไฟล์ FM30-04 ISSUE 2 */
+var P2_ROW = [171.7, 188, 220.7, 237, 253.3, 269.7, 302.3, 318.6, 335, 367.6, 383.9, 400.2, 432.9, 449.2, 465.5], P2_COL = { 5: 394, 4: 430.9, 3: 467.9, 2: 504.7, 1: 541.7 };
+function pt(v) { return v.toFixed(2) + 'pt'; }
+function p2Tick(col, row) {
+  var ns = 'http://www.w3.org/2000/svg', s = document.createElementNS(ns, 'svg'), p = document.createElementNS(ns, 'path');
+  s.setAttribute('viewBox', '0 0 11 11'); s.setAttribute('class', 'tick'); s.setAttribute('style', 'left:' + pt(P2_COL[col] - 5.5) + ';top:' + pt(P2_ROW[row] - 5.5));
+  p.setAttribute('d', 'M1.5 6 4.3 9 9.8 1.6'); p.setAttribute('fill', 'none'); p.setAttribute('stroke', '#14266b'); p.setAttribute('stroke-width', '1.5'); p.setAttribute('stroke-linecap', 'round'); p.setAttribute('stroke-linejoin', 'round');
+  s.appendChild(p); return s;
+}
+function p2Blank() { return h('div', { class: 'page p2' }, h('img', { class: 'bg', alt: '', src: BOOT.home.replace(/[^\/]*$/, '') + 'fm30-04-p2.svg' })); }
+function p2Name(top, text) { return h('div', { class: 'nm fit', style: 'top:' + pt(top), text: text || '' }); }
+function page2(v) {
+  var p = p2Blank(), done = v.scores.some(Boolean);
+  v.scores.forEach(function (n, i) { if (P2_COL[n]) p.appendChild(p2Tick(n, i)); });
+  if (done && v.sig && v.sig.evaluator) p.appendChild(h('img', { class: 'sig', style: 'top:472pt', src: v.sig.evaluator, alt: 'ลายเซ็นผู้ประเมิน' }));
+  if (done) p.appendChild(p2Name(499.6, v.evaluator || v['ชื่อผู้ขอ']));
+  p.appendChild(h('div', { class: 'memo fit', text: v['ข้อเสนอแนะ'] || '' }));
+  return p;
+}
+/* ใบสรุป: แต่ละช่องคือจำนวนผู้ประเมินที่ให้คะแนนระดับนั้น */
+function page2Sum(k, d) {
+  var p = p2Blank();
+  d.items.forEach(function (_, i) { [5, 4, 3, 2, 1].forEach(function (n) { p.appendChild(h('div', { class: 'num', style: 'left:' + pt(P2_COL[n] - 18) + ';top:' + pt(P2_ROW[i] - 7), text: k.items[i].count[n] })); }); });
+  p.appendChild(p2Name(499.6, 'ผู้ขอใช้บริการ ' + k.n + ' ราย'));
+  p.appendChild(h('div', { class: 'memo fit', text: 'สรุปแบบประเมิน ' + k.n + ' ฉบับ วันที่ ' + thShort(d.from) + ' – ' + thShort(d.to) + (k.type ? ' (' + k.type + ')' : '') + ' ตัวเลขในช่องคือจำนวนผู้ประเมิน คะแนนเฉลี่ยรวม ' + fix2(k.mean) + ' จาก 5.00 คิดเป็นร้อยละ ' + fix2(k.mean * 20) + ' ระดับ' + evLevel(k.mean) }));
+  p.appendChild(p2Name(583.4, D.me.name));
+  return p;
+}
+function bgMissing(root) {
+  var bad = Array.prototype.some.call(root.querySelectorAll('.bg'), function (i) { return !i.naturalWidth; });
+  if (bad) toast('โหลดแบบฟอร์มต้นฉบับไม่ได้ กรุณาต่ออินเทอร์เน็ตแล้วพิมพ์อีกครั้ง', 'bad');
+  return bad;
 }
 /* ย่อตัวอักษรให้ข้อความอยู่ในช่องของใบ */
 function fitAll(root) {
@@ -2171,11 +2386,11 @@ function printForm(no, btn) {
   withForm(no, function (v) {
     call('getFormData', [], function (d) {
       var p = document.getElementById('print'); p.textContent = '';
-      var a = page1(v), b = page2(v, d.evalItems); p.appendChild(a); p.appendChild(b); fitAll(a); fitAll(b);
+      var a = page1(v), b = page2(v); p.appendChild(a); p.appendChild(b); fitAll(a); fitAll(b);
       var over = Array.prototype.filter.call(p.querySelectorAll('.fit'), function (e) { return e.dataset.over; });
       if (over.length) p.appendChild(h('div', { class: 'page', style: 'padding-top:50px' }, h('b', { text: 'เอกสารแนบ ' + no + ': ข้อความเต็มที่เกินช่องในใบ' }), over.map(function (e) { return h('p', { style: 'white-space:pre-wrap', text: e.textContent }); })));
       var imgs = Array.prototype.slice.call(p.querySelectorAll('img'));
-      Promise.all(imgs.map(function (i) { return i.decode ? i.decode().catch(function () {}) : null; })).then(function () { if (btn) btn.disabled = false; window.print(); });
+      Promise.all(imgs.map(function (i) { return i.decode ? i.decode().catch(function () {}) : null; })).then(function () { if (btn) btn.disabled = false; if (bgMissing(p)) return; window.print(); });
     });
   });
 }
