@@ -210,7 +210,7 @@ var BOOT = (function () {
   var q = new URLSearchParams(location.search), page = q.get('page'), form = {"types":["งานซ่อมบำรุงไฟฟ้า","งานซ่อมบำรุงประปา","งานซ่อมแซมครุภัณฑ์","งานซ่อมแซมอาคาร","งานขนย้ายวัสดุและจัดสถานที่","อื่น ๆ"],"places":[],"evalItems":[["1.1","การให้บริการเป็นไปตามระยะเวลาที่กำหนด"],["1.2","มีความตรงเวลาตามที่นัดหมาย"],["2.1","ปฏิบัติงานอย่างมีระบบ มีขั้นตอน"],["2.2","ขั้นตอนการให้บริการสะดวก รวดเร็ว ทันต่อการดำเนินงาน"],["2.3","สามารถติดต่อประสานงานโดยไม่มีอุปสรรค"],["2.4","มีการรับฟังความคิดเห็นและข้อเสนอแนะจากผู้ขอใช้บริการ"],["3.1","ให้บริการด้วยความสุภาพ เป็นมิตร"],["3.2","ดูแลเอาใจใส่ กระตือรือร้น เต็มใจให้บริการ"],["3.3","มีความซื่อสัตย์สุจริตในการปฏิบัติหน้าที่ เช่น ไม่รับค่าตอบแทน,อามิสสินจ้าง"],["4.1","สภาพห้องที่มาติดต่อเอื้ออำนวยต่อการให้บริการ"],["4.2","วัสดุอุปกรณ์เครื่องมือในการให้บริการมีความพร้อมเหมาะสมกับงาน"],["4.3","เอกสารและฟอร์มข้อมูลมีความชัดเจน เหมาะสม"],["5.1","การให้บริการแบบมืออาชีพและมีทักษะ"],["5.2","การให้บริการไม่มีข้อบกพร่องหรือต้องแก้ไข"],["5.3","การให้บริการคำแนะนำและช่วยแก้ไขอุปสรรค"]],"layouts":[]};
   try { form = JSON.parse(localStorage.getItem('fm30p:form')) || form; } catch (e) { }
   page = ['staff', 'calendar', 'track'].indexOf(page) >= 0 ? page : 'request';
-  return { page: page, k: '', job: page === 'track' ? q.get('job') || '' : '', api: 'https://script.google.com/macros/s/AKfycbxBAtG_1QZSNHs6jtt6tgZVNoAvfEI-WBCWpTHKGLR7mNLbZrJbdwBOq4_32KX2mEaC/exec', home: './', version: '4.8', sso: '', ssoError: '', form: form };
+  return { page: page, k: '', job: page === 'track' ? q.get('job') || '' : '', api: 'https://script.google.com/macros/s/AKfycbxBAtG_1QZSNHs6jtt6tgZVNoAvfEI-WBCWpTHKGLR7mNLbZrJbdwBOq4_32KX2mEaC/exec', home: './', version: '4.9', sso: '', ssoError: '', form: form };
 })();
 var app = document.getElementById('app');
 var LOGO = '';
@@ -1689,8 +1689,9 @@ VIEWS.queue = function (box) {
   box.appendChild(h('div', { class: 'card wait' }, h('h2', { text: 'รอท่านพิจารณาและลงนาม (' + wait.length + ')' }),
     wait.map(function (w) {
       return h('div', { class: 'item' }, h('div', {}, h('b', { text: w.j['เลขงาน'] + ' ' + w.j['รายละเอียด'].slice(0, 60) }),
-        h('div', { class: 'muted', text: (w.j['ความเร่งด่วน'] === 'เร่งด่วน' ? 'ด่วน · ' : '') + w.j['อาคาร/สถานที่'] + ' · แจ้ง ' + w.j.created })),
-        h('button', { class: 'green', text: 'เปิดใบ พิจารณา / ลงนาม', onclick: function () { review(w.j['เลขงาน'], w.step); } }));
+        h('div', { class: 'muted', text: (w.j['ความเร่งด่วน'] === 'เร่งด่วน' ? 'ด่วน · ' : '') + w.j['อาคาร/สถานที่'] + ' · แจ้ง ' + w.j.created }),
+          w.j['รหัสผู้ปฏิบัติ'] ? h('div', { class: 'muted', text: 'มอบหมาย: ' + teamNames(w.j['รหัสผู้ปฏิบัติ'].split(',')) + (w.j.workDay ? ' · ' + thDate(w.j.workDay) + ' ' + w.j.start + '–' + w.j.end + ' น.' : '') }) : null),
+        h('button', { class: 'green', text: w.step === 1 ? 'เปิดใบ พิจารณา / มอบหมาย / ลงนาม' : 'เปิดใบ พิจารณา / ลงนาม', onclick: function () { review(w.j['เลขงาน'], w.step); } }));
     })));
   var od = followCard(); if (od) box.appendChild(od);
   var count = function (f) { return D.jobs.filter(f).length; };
@@ -1710,8 +1711,50 @@ VIEWS.queue = function (box) {
     rows.length ? null : h('div', { class: 'muted', text: 'ไม่มีงานในรายการนี้' })));
 };
 
+/* เลือกวัน คน และเวลา ใช้ทั้งในตารางคิวและหน้าลงนาม */
+function teamPicker(j, tb) {
+  var sel = j['รหัสผู้ปฏิบัติ'] ? j['รหัสผู้ปฏิบัติ'].split(',') : [], day = inp({ type: 'date', value: j.workDay || todayStr() });
+  var from = inp({ type: 'time', value: j.start || '08:30' }), till = inp({ type: 'time', value: j.end || '16:30' }), picks = [], who = h('div', { class: 'who btns', role: 'group', 'aria-label': 'ผู้ปฏิบัติงาน' });
+  tb.appendChild(field('วันปฏิบัติงาน (เลือกวันก่อน จะเห็นว่าใครลา)', day)); tb.appendChild(who);
+  D.team.filter(function (m) { return m.active && !m.pending; }).forEach(function (m) {
+    var b = h('button', { type: 'button', onclick: function () { var k = sel.indexOf(m.id); if (k >= 0) sel.splice(k, 1); else sel.push(m.id); paint(); } });
+    picks.push([m, b]); who.appendChild(b);
+  });
+  // คนที่ลาในวันที่เลือก กดไม่ได้ และบอกประเภทการลาท้ายชื่อ
+  var paint = function () {
+    picks.forEach(function (x) {
+      var v = leaveOn(x[0].id, day.value), k = sel.indexOf(x[0].id);
+      if (v && k >= 0) { sel.splice(k, 1); k = -1; }
+      x[1].disabled = !!v; x[1].className = v ? 'away' : k >= 0 ? 'on' : ''; x[1].setAttribute('aria-pressed', String(k >= 0)); x[1].textContent = (k >= 0 ? '✓ ' : '') + label(x[0]) + (v ? ' · ' + v.type + ' ' + leaveSpan(v) : '');
+    });
+    if (api.onpick) api.onpick();
+  };
+  var api = { read: function () {
+    var out = { ids: sel.slice(), day: sel.length ? day.value : '', start: from.value, end: till.value };
+    if (sel.length && !day.value) out.error = 'กรุณาเลือกวันปฏิบัติงาน';
+    else if (sel.length && !(from.value && till.value && from.value < till.value)) out.error = 'เวลาสิ้นสุดต้องหลังเวลาเริ่ม';
+    else if (sel.length && j.wait === 'more' && day.value <= j.workDay) out.error = 'งานวันเดิมลงผลแล้วว่ายังไม่เสร็จ กรุณาเลือกวันถัดไป';
+    return out;
+  } };
+  day.oninput = day.onchange = paint; paint();
+  if (!D.team.length) tb.appendChild(h('div', { class: 'muted', text: 'ยังไม่มีรายชื่อ เพิ่มได้ที่เมนูจัดการระบบ > บุคลากรในแผนก' }));
+  if (j.wait === 'more') tb.appendChild(h('div', { class: 'muted', text: 'งานวันที่ ' + thDate(j.workDay) + ' ยังไม่เสร็จ: ' + (((j.logs || {})[j.workDay] || {}).note || '') + ' กรุณาเลือกวันถัดไป' }));
+  if (j.wait === 'miss') tb.appendChild(h('div', { class: 'muted', text: 'เลยเวลาที่มอบหมายเดิมแล้ว ถ้าเลือกวันใหม่ ระบบจะเก็บวันเดิมไว้ในประวัติ' }));
+  tb.appendChild(h('div', { class: 'row' }, field('เวลาเริ่ม', from), field('เวลาสิ้นสุด', till)));
+  return api;
+}
+function teamNames(ids) { return D.team.filter(function (m) { return ids.indexOf(m.id) >= 0; }).map(label).join(', '); }
+function putTeam(x, a) {
+  x['รหัสผู้ปฏิบัติ'] = D.team.filter(function (m) { return a.ids.indexOf(m.id) >= 0; }).map(function (m) { return m.id; }).join(',');
+  x['ผู้ปฏิบัติงาน'] = teamNames(a.ids); x.workDay = a.day; x.start = a.start; x.end = a.end; x.wait = '';
+}
+/* งานใหม่ที่ยังไม่ลงนามลำดับ 1: มอบหมายและลงนามในใบเดียว */
+function toSign(j) { return myQueue().filter(function (w) { return w.j === j; })[0]; }
+function signTag(j) { var s = j['ขั้นพิจารณา']; return isOpen(j) && (s === 'หัวหน้าแผนก' || s === 'หัวหน้างาน') ? h('div', {}, h('span', { class: 'tag amber', text: 'รอลงนาม: ' + (s === 'หัวหน้างาน' ? 'หัวหน้างานอำนวยการ' : 'หัวหน้าแผนก') })) : null; }
+
 function jobRow(j, i) {
-  var no = j['เลขงาน'], open = state.openTeam === no;
+  var turn = toSign(j), fresh = turn && turn.step === 1;
+  var no = j['เลขงาน'], open = state.openTeam === no && !fresh;
   var ids = j['รหัสผู้ปฏิบัติ'] ? j['รหัสผู้ปฏิบัติ'].split(',') : [];
   var names = D.team.filter(function (m) { return ids.indexOf(m.id) >= 0; }).map(function (m) { var v = isOpen(j) && leaveOn(m.id, j.workDay); return label(m) + (v ? ' (' + v.type + ')' : ''); }).join(', ');
   if (names && j.start) names += ' · ' + j.start + '–' + j.end + ' น.';
@@ -1719,42 +1762,14 @@ function jobRow(j, i) {
   var cell = h('td', {}, h('b', { text: j['รายละเอียด'].slice(0, 70) }), h('div', { class: 'muted', text: no }),
     WAIT_TEXT[j.wait] ? h('div', {}, h('span', { class: 'tag' + (j.wait === 'sign' ? '' : ' amber'), text: WAIT_TEXT[j.wait] })) : null,
     h('div', { class: 'm muted', style: 'display:none', text: j['อาคาร/สถานที่'] + ' · ' + j['สถานะ'] }),
-    D.me.manage ? h('button', { class: 'line', style: 'font-weight:400;font-size:13px', text: names ? 'ผู้ปฏิบัติ: ' + names : 'มอบหมายบุคลากร', onclick: function () { state.openTeam = open ? '' : no; render(); } })
+    fresh ? h('div', { class: 'muted', text: names ? 'ผู้ปฏิบัติ: ' + names : 'ยังไม่มอบหมาย (เลือกคนในหน้าลงนามได้เลย)' }) : D.me.manage ? h('button', { class: 'line', style: 'font-weight:400;font-size:13px', text: names ? 'ผู้ปฏิบัติ: ' + names : 'มอบหมายบุคลากร', onclick: function () { state.openTeam = open ? '' : no; render(); } })
       : names ? h('div', { class: 'muted', text: 'ผู้ปฏิบัติ: ' + names }) : null);
   if (open && D.me.manage) {
-    var sel = ids.slice(), day = inp({ type: 'date', value: j.workDay });
-    var from = inp({ type: 'time', value: j.start || '08:30' }), till = inp({ type: 'time', value: j.end || '16:30' });
-    var tb = h('div', { class: 'teambox' }), picks = [];
-    tb.appendChild(field('วันปฏิบัติงาน (เลือกวันก่อน จะเห็นว่าใครลา)', day));
-    D.team.filter(function (m) { return m.active && !m.pending; }).forEach(function (m) {
-      var b = h('button', { onclick: function () {
-        var k = sel.indexOf(m.id); if (k >= 0) sel.splice(k, 1); else sel.push(m.id);
-        paint();
-      } });
-      picks.push([m, b]); tb.appendChild(b);
-    });
-    // คนที่ลาในวันที่เลือก กดไม่ได้ และบอกประเภทการลาท้ายชื่อ
-    var paint = function () {
-      picks.forEach(function (x) {
-        var v = leaveOn(x[0].id, day.value), k = sel.indexOf(x[0].id);
-        if (v && k >= 0) { sel.splice(k, 1); k = -1; }
-        x[1].disabled = !!v; x[1].className = v ? 'away' : k >= 0 ? 'on' : ''; x[1].textContent = (k >= 0 ? '✓ ' : '') + label(x[0]) + (v ? ' · ' + v.type + ' ' + leaveSpan(v) : '');
-      });
-    };
-    day.oninput = day.onchange = paint; paint();
-    if (!D.team.length) tb.appendChild(h('div', { class: 'muted', text: 'ยังไม่มีรายชื่อ เพิ่มได้ที่เมนูจัดการระบบ > บุคลากรในแผนก' }));
-    if (j.wait === 'more') tb.appendChild(h('div', { class: 'muted', text: 'งานวันที่ ' + thDate(j.workDay) + ' ยังไม่เสร็จ: ' + (((j.logs || {})[j.workDay] || {}).note || '') + ' กรุณาเลือกวันถัดไป' }));
-    if (j.wait === 'miss') tb.appendChild(h('div', { class: 'muted', text: 'เลยเวลาที่มอบหมายเดิมแล้ว ถ้าเลือกวันใหม่ ระบบจะเก็บวันเดิมไว้ในประวัติ' }));
-    tb.appendChild(h('div', { class: 'row' }, field('เวลาเริ่ม', from), field('เวลาสิ้นสุด', till)));
+    var tb = h('div', { class: 'teambox' }), pickTeam = teamPicker(j, tb);
     tb.appendChild(h('button', { class: 'blue', text: 'บันทึกการมอบหมาย', onclick: function () {
-      if (sel.length && !day.value) return say(tb, 'กรุณาเลือกวันปฏิบัติงาน');
-      if (sel.length && !(from.value && till.value && from.value < till.value)) return say(tb, 'เวลาสิ้นสุดต้องหลังเวลาเริ่ม');
-      if (sel.length && j.wait === 'more' && day.value <= j.workDay) return say(tb, 'งานวันเดิมลงผลแล้วว่ายังไม่เสร็จ กรุณาเลือกวันถัดไป');
-      var x = job(no), picked = D.team.filter(function (m) { return sel.indexOf(m.id) >= 0; });
-      x['รหัสผู้ปฏิบัติ'] = picked.map(function (m) { return m.id; }).join(',');
-      x['ผู้ปฏิบัติงาน'] = picked.map(label).join(', ');
-      x.workDay = day.value; x.start = from.value; x.end = till.value; x.wait = ''; state.openTeam = '';
-      syncJob(no); send('assignTeam', [SESSION, no, sel, day.value, from.value, till.value]); render();
+      var a = pickTeam.read(); if (a.error) return say(tb, a.error);
+      state.openTeam = ''; putTeam(job(no), a);
+      syncJob(no); send('assignTeam', [SESSION, no, a.ids, a.day, a.start, a.end]); render();
     } }));
     cell.appendChild(tb);
   }
@@ -1762,8 +1777,9 @@ function jobRow(j, i) {
     h('td', { style: 'white-space:nowrap' }, h('b', { text: i + 1 }), D.me.manage && state.tab === 'all' && !state.closed ? h('div', { class: 'ud' },
       h('button', { 'aria-label': 'เลื่อนคิวขึ้น', text: '▲', onclick: move(-1) }), h('button', { 'aria-label': 'เลื่อนคิวลง', text: '▼', onclick: move(1) })) : null),
     cell, h('td', { class: 'hide', text: j['อาคาร/สถานที่'] }), h('td', { class: 'hide', style: j.late ? 'color:#be1e3c' : '', text: j.due || '-' }),
-    h('td', { class: 'hide' }, h('span', { class: 'tag' + (j.late ? ' red' : ''), text: j['สถานะ'] }), j['ความเร่งด่วน'] === 'เร่งด่วน' ? h('div', {}, h('span', { class: 'tag red', text: 'เร่งด่วน' })) : null),
-    h('td', {}, h('button', { class: 'blue', text: 'จัดการ', onclick: function () { manage(j); } }),
+    h('td', { class: 'hide' }, h('span', { class: 'tag' + (j.late ? ' red' : ''), text: j['สถานะ'] }), j['ความเร่งด่วน'] === 'เร่งด่วน' ? h('div', {}, h('span', { class: 'tag red', text: 'เร่งด่วน' })) : null, signTag(j)),
+    h('td', {}, turn ? h('button', { class: 'green', text: 'พิจารณา / ลงนาม', onclick: function () { review(no, turn.step); } }) : null,
+      fresh ? null : h('button', { class: 'blue', text: 'จัดการ', onclick: function () { manage(j); } }),
       canDuty() && (!j.scored || D.me.admin) ? h('button', { class: 'del', text: 'ลบงาน', 'aria-label': 'ลบงาน ' + no, onclick: function () { deleteForm(j); } }) : null));
 }
 
@@ -1779,12 +1795,17 @@ function withForm(no, fn) {
 }
 function review(no, step) {
   withForm(no, function (v) {
-    var picks = v['วิธีดำเนินการ'] ? v['วิธีดำเนินการ'].split(', ') : [];
+    var DO = 'มอบผู้ปฏิบัติงาน', live = job(no) || {}, picks = v['วิธีดำเนินการ'] ? v['วิธีดำเนินการ'].split(', ') : [];
+    if (step === 1 && live['รหัสผู้ปฏิบัติ'] && picks.indexOf(DO) < 0) picks.push(DO); // มอบหมายไว้ก่อนแล้ว
+    var given = live['รหัสผู้ปฏิบัติ'] ? teamNames(live['รหัสผู้ปฏิบัติ'].split(',')) + (live.workDay ? ' · ' + thDate(live.workDay) + ' ' + live.start + '–' + live.end + ' น.' : '') : '';
+    var tb = h('div', { class: 'teambox' }, h('b', { text: 'เลือกผู้ปฏิบัติงาน วัน และเวลา' })), team = step === 1 ? teamPicker(live, tb) : null, giving = function () { return !!team && picks.indexOf(DO) >= 0; };
     var note = area(step === 1 ? v['ความเห็นหัวหน้าแผนก'] : v['ความเห็นหัวหน้างาน'], { maxlength: 500 });
     var wrap = h('div', { class: 'paperwrap' });
     var draw = function () {
       var x = Object.assign({}, v); x['วิธีดำเนินการ'] = picks.join(', ');
       x[step === 1 ? 'ความเห็นหัวหน้าแผนก' : 'ความเห็นหัวหน้างาน'] = note.value;
+      if (giving()) x['ผู้ปฏิบัติงาน'] = teamNames(team.read().ids);
+      tb.style.display = giving() ? '' : 'none'; var m = wrap.parentNode && wrap.parentNode.querySelector('.card > .msg[role]'); if (m) m.remove();
       wrap.textContent = ''; var p = page1(x); wrap.appendChild(p); fitAll(p);
     };
     var chips = h('div', { class: 'btns' }, ['จัดซื้อวัสดุ', 'จัดจ้าง', 'มอบผู้ปฏิบัติงาน'].map(function (m) {
@@ -1792,15 +1813,18 @@ function review(no, step) {
         var k = picks.indexOf(m); if (k >= 0) picks.splice(k, 1); else picks.push(m); this.className = k >= 0 ? '' : 'on'; draw();
       } });
     }));
-    note.onchange = draw;
-    var card = h('div', { class: 'card' }, h('h2', { text: 'เห็นควรพิจารณา' }), chips,
+    note.onchange = draw; if (team) team.onpick = draw;
+    var card = h('div', { class: 'card' }, h('h2', { text: 'เห็นควรพิจารณา' }), chips, team ? tb : given ? h('div', { class: 'teambox' }, h('b', { text: 'หัวหน้าแผนกมอบหมายแล้ว' }), h('div', { text: given })) : null,
       field(step === 1 ? 'ความเห็นของหัวหน้าแผนก' : 'ความเห็นของหัวหน้างานอำนวยการ', note),
       attachments(no, v, app),
       h('button', { class: 'green', text: step === 2 ? 'ลงนามและเสร็จขั้นพิจารณา' : D.me.acting ? 'ลงนามแทนหัวหน้าแผนก' : 'ลงนามและส่งต่อหัวหน้างานอำนวยการ', onclick: function () {
         if (!D.me.hasSig) return say(card, 'กรุณาตั้งค่าลายเซ็นของท่านก่อน (เมนูโปรไฟล์ > ลายเซ็น)');
-        if (!confirm('ยืนยันลงนามในใบ ' + no + ' ด้วยลายเซ็นของท่าน?')) return;
         if (!picks.length) return say(card, 'กรุณาเลือก "เห็นควรพิจารณา" อย่างน้อยหนึ่งข้อ');
-        var x = job(no);
+        var a = giving() ? team.read() : null;
+        if (a && !a.ids.length) return say(card, 'กรุณาเลือกผู้ปฏิบัติงานอย่างน้อย 1 คน');
+        if (a && a.error) return say(card, a.error);
+        if (!confirm('ยืนยันลงนามในใบ ' + no + ' ด้วยลายเซ็นของท่าน?' + (a ? '\nมอบหมาย: ' + teamNames(a.ids) + '\nวันที่ ' + thDate(a.day) + ' ' + a.start + '–' + a.end + ' น.' : ''))) return;
+        var x = job(no); if (a) putTeam(x, a);
         x['ผู้ลงนาม ' + step] = D.me.name; x['วิธีดำเนินการ'] = picks.join(', ');
         x[step === 1 ? 'ความเห็นหัวหน้าแผนก' : 'ความเห็นหัวหน้างาน'] = note.value;
         if (step === 1) x['ขั้นพิจารณา'] = 'หัวหน้างาน';
@@ -1808,7 +1832,7 @@ function review(no, step) {
           x['ขั้นพิจารณา'] = 'ครบ';
           if (x['สถานะ'] === 'แจ้งใหม่' || x['สถานะ'] === 'รออนุมัติ') x['สถานะ'] = picks.some(function (m) { return m !== 'มอบผู้ปฏิบัติงาน'; }) ? 'รออนุมัติ' : 'มอบหมายแล้ว';
         }
-        syncJob(no); send('signReview', [SESSION, no, step, { methods: picks, note: note.value }]); render(); manageNo(no);
+        syncJob(no); send('signReview', [SESSION, no, step, a ? { methods: picks, note: note.value, assign: { ids: a.ids, day: a.day, start: a.start, end: a.end } } : { methods: picks, note: note.value }]); render(); window.scrollTo(0, 0);
       } }),
       h('button', { class: 'line', text: 'พิมพ์ใบ FM30-04', onclick: function () { printForm(no, this); } }),
       h('button', { class: 'warn', text: 'ส่งกลับให้แก้ไข', onclick: function () {
@@ -2641,7 +2665,7 @@ VIEWS.signature = function (box) {
 };
 VIEWS.help = function (box) {
   if (!D.me.staff) return void box.appendChild(helpCard());
-  box.appendChild(h('div', { class: 'card' }, [['1. ตั้งค่าลายเซ็น', 'เมนูโปรไฟล์ > ลายเซ็น ทำครั้งเดียวก่อนใช้งาน'], ['2. กล่องสีเหลือง', 'ใบที่รอท่านลงนาม ตามลำดับหัวหน้าแผนก แล้วหัวหน้างาน'], ['3. ตารางคิว', 'จัดลำดับ มอบหมายบุคลากร และกด "จัดการ" เพื่อบันทึกผล'], ['รายงานความพึงพอใจ', 'เมนูรายงาน > ความพึงพอใจ เลือกช่วงวันที่ ดูกราฟ และพิมพ์แบบประเมิน FM30-04 หน้า 2 ที่ผู้ขอลงนามแล้ว'], ['4. จัดซื้อ/จัดจ้าง', 'พิมพ์เสนอ ผอ. แล้วบันทึกชื่อและวันที่อนุมัติ'], ['5. งานเร่งด่วน', 'เริ่มทำก่อนลงนามได้'], ['6. งานนอกใบคำขอและงานประจำ', 'เมนูปฏิทินงาน > สั่งงาน / งานประจำ เลือกคน วัน เวลา แล้วบันทึก งานจะขึ้นปฏิทินให้ทุกคนดู'], ['วันลาของบุคลากร', 'เมนูปฏิทินงาน > บันทึกวันลา คนที่ลาจะมอบหมายงานในวันนั้นไม่ได้'], ['7. งานเสร็จ / ยังไม่เสร็จ', 'ผู้ปฏิบัติงานลงเวลาบนปฏิทินแล้วเลือก "งานเสร็จแล้ว" ระบบปิดงานและส่งแบบประเมินให้ผู้ขอเอง ถ้าเลือก "ยังไม่เสร็จ" งานจะขึ้นที่นี่ให้กด "มอบหมายต่อ" ถ้ากดผิดให้กด "เปิดงานกลับ" ในรายละเอียดงานบนปฏิทิน']]
+  box.appendChild(h('div', { class: 'card' }, [['1. ตั้งค่าลายเซ็น', 'เมนูโปรไฟล์ > ลายเซ็น ทำครั้งเดียวก่อนใช้งาน'], ['2. กล่องสีเหลือง', 'ใบใหม่ที่รอท่านลงนาม หัวหน้าแผนกเลือกคน วัน เวลา แล้วลงนามในหน้าเดียว จากนั้นส่งต่อหัวหน้างานอำนวยการ'], ['3. ตารางคิว', 'จัดลำดับ มอบหมายบุคลากร และกด "จัดการ" เพื่อบันทึกผล'], ['รายงานความพึงพอใจ', 'เมนูรายงาน > ความพึงพอใจ เลือกช่วงวันที่ ดูกราฟ และพิมพ์แบบประเมิน FM30-04 หน้า 2 ที่ผู้ขอลงนามแล้ว'], ['4. จัดซื้อ/จัดจ้าง', 'พิมพ์เสนอ ผอ. แล้วบันทึกชื่อและวันที่อนุมัติ'], ['5. งานเร่งด่วน', 'หัวหน้าแผนกลงนามพร้อมมอบหมายแล้ว เริ่มทำได้ทันที ไม่ต้องรอลำดับ 2'], ['6. งานนอกใบคำขอและงานประจำ', 'เมนูปฏิทินงาน > สั่งงาน / งานประจำ เลือกคน วัน เวลา แล้วบันทึก งานจะขึ้นปฏิทินให้ทุกคนดู'], ['วันลาของบุคลากร', 'เมนูปฏิทินงาน > บันทึกวันลา คนที่ลาจะมอบหมายงานในวันนั้นไม่ได้'], ['7. งานเสร็จ / ยังไม่เสร็จ', 'ผู้ปฏิบัติงานลงเวลาบนปฏิทินแล้วเลือก "งานเสร็จแล้ว" ระบบปิดงานและส่งแบบประเมินให้ผู้ขอเอง ถ้าเลือก "ยังไม่เสร็จ" งานจะขึ้นที่นี่ให้กด "มอบหมายต่อ" ถ้ากดผิดให้กด "เปิดงานกลับ" ในรายละเอียดงานบนปฏิทิน']]
     .map(function (x) { return h('div', { class: 'item' }, h('b', { text: x[0] }), h('span', { text: x[1] })); })));
 };
 
