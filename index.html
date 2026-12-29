@@ -28,6 +28,7 @@ button:disabled{opacity:.5}
 .card{background:#fff;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px}
 .row{display:flex;flex-wrap:wrap;gap:10px}.row>*{flex:1 1 150px;min-width:0}
 .btns{display:flex;flex-wrap:wrap;gap:8px}
+@media (min-width:761px){select.fit{display:block;width:auto;max-width:100%;align-self:flex-start}.snug{width:fit-content;min-width:min(620px,100%);max-width:100%}.narrow{width:100%;max-width:760px}}
 .muted{color:#56618a;font-size:13px}
 .toast{position:fixed;right:12px;bottom:12px;z-index:20;max-width:min(360px,80vw);padding:10px 14px;border-radius:10px;background:#14266b;color:#fff;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer}.toast.ok{background:#157f3c}.toast.bad{background:#8e1b12}
 .msg{background:#fdecea;color:#8e1b12;border-radius:10px;padding:12px;margin:8px 0}.ok{background:#dcf5e4;color:#14532d}
@@ -203,7 +204,7 @@ var BOOT = (function () {
   var q = new URLSearchParams(location.search), page = q.get('page'), form = {"types":["งานซ่อมบำรุงไฟฟ้า","งานซ่อมบำรุงประปา","งานซ่อมแซมครุภัณฑ์","งานซ่อมแซมอาคาร","งานขนย้ายวัสดุและจัดสถานที่","อื่น ๆ"],"places":[],"evalItems":[["1.1","การให้บริการเป็นไปตามระยะเวลาที่กำหนด"],["1.2","มีความตรงเวลาตามที่นัดหมาย"],["2.1","ปฏิบัติงานอย่างมีระบบ มีขั้นตอน"],["2.2","ขั้นตอนการให้บริการสะดวก รวดเร็ว ทันต่อการดำเนินงาน"],["2.3","สามารถติดต่อประสานงานโดยไม่มีอุปสรรค"],["2.4","มีการรับฟังความคิดเห็นและข้อเสนอแนะจากผู้ขอใช้บริการ"],["3.1","ให้บริการด้วยความสุภาพ เป็นมิตร"],["3.2","ดูแลเอาใจใส่ กระตือรือร้น เต็มใจให้บริการ"],["3.3","มีความซื่อสัตย์สุจริตในการปฏิบัติหน้าที่ เช่น ไม่รับค่าตอบแทน,อามิสสินจ้าง"],["4.1","สภาพห้องที่มาติดต่อเอื้ออำนวยต่อการให้บริการ"],["4.2","วัสดุอุปกรณ์เครื่องมือในการให้บริการมีความพร้อมเหมาะสมกับงาน"],["4.3","เอกสารและฟอร์มข้อมูลมีความชัดเจน เหมาะสม"],["5.1","การให้บริการแบบมืออาชีพและมีทักษะ"],["5.2","การให้บริการไม่มีข้อบกพร่องหรือต้องแก้ไข"],["5.3","การให้บริการคำแนะนำและช่วยแก้ไขอุปสรรค"]],"layouts":[]};
   try { form = JSON.parse(localStorage.getItem('fm30p:form')) || form; } catch (e) { }
   page = ['staff', 'calendar', 'track'].indexOf(page) >= 0 ? page : 'request';
-  return { page: page, k: '', job: page === 'track' ? q.get('job') || '' : '', api: 'https://script.google.com/macros/s/AKfycbxBAtG_1QZSNHs6jtt6tgZVNoAvfEI-WBCWpTHKGLR7mNLbZrJbdwBOq4_32KX2mEaC/exec', home: './', version: '4.6', sso: '', ssoError: '', form: form };
+  return { page: page, k: '', job: page === 'track' ? q.get('job') || '' : '', api: 'https://script.google.com/macros/s/AKfycbxBAtG_1QZSNHs6jtt6tgZVNoAvfEI-WBCWpTHKGLR7mNLbZrJbdwBOq4_32KX2mEaC/exec', home: './', version: '4.7', sso: '', ssoError: '', form: form };
 })();
 var app = document.getElementById('app');
 var LOGO = '';
@@ -1273,7 +1274,7 @@ function calendarBlock(box) {
         return h('button', { class: mode === x[0] ? 'on' : '', text: x[1], onclick: function () { go({ mode: x[0] }); } });
       }))));
     if (canDuty()) box.appendChild(h('div', { class: 'btns' }, h('button', { class: 'blue', text: '+ สั่งงาน / งานประจำ', onclick: function () { newDuty(); } })));
-    var pick = h('select', { value: CAL.who, 'aria-label': 'เลือกบุคลากร', onchange: function () { go({ who: this.value, show: this.value ? 'all' : 'craft' }); } }, // เลือกชื่อแล้วเห็นงานของคนนั้นครบทุกประเภท
+    var pick = h('select', { class: 'fit', value: CAL.who, 'aria-label': 'เลือกบุคลากร', onchange: function () { go({ who: this.value, show: this.value ? 'all' : 'craft' }); } }, // เลือกชื่อแล้วเห็นงานของคนนั้นครบทุกประเภท
      
       h('option', { value: '', text: 'บุคลากรทุกคน' }), d.team.filter(function (m) { return m.active; }).map(function (m) { return h('option', { value: m.id, text: m.name }); }));
     box.appendChild(pick);
@@ -1933,7 +1934,7 @@ function leaveClash(v) {
 }
 VIEWS.leave = function (box) {
   var f = state.leaveForm || (state.leaveForm = blankLeave()), today = todayStr(), all = D.leaves || (D.leaves = []);
-  var card = h('div', { class: 'card leave' }), name = function (id) { if (id === 'HEAD') return D.headName + ' (หัวหน้าแผนก)'; var m = D.team.filter(function (x) { return x.id === id; })[0]; return m ? label(m) : '-'; };
+  var card = h('div', { class: 'card leave narrow' }), name = function (id) { if (id === 'HEAD') return D.headName + ' (หัวหน้าแผนก)'; var m = D.team.filter(function (x) { return x.id === id; })[0]; return m ? label(m) : '-'; };
   var bind = function (el, key) { el.oninput = el.onchange = function () { f[key] = this.value; }; return el; };
   var team = D.team.filter(function (m) { return (m.active && !m.pending) || m.id === f.who; }), types = h('div', { class: 'btns' });
   var paint = function () { types.textContent = ''; LEAVE_TYPES.forEach(function (t) { types.appendChild(h('button', { type: 'button', class: f.type === t ? 'on' : '', 'aria-pressed': String(f.type === t), text: t, onclick: function () { f.type = t; paint(); } })); }); };
@@ -1953,7 +1954,7 @@ VIEWS.leave = function (box) {
     state.leaveForm = null; syncLeaves(); send('saveLeave', [SESSION, item]); render();
   };
   [h('h2', { text: f.id ? 'แก้ไขวันลา' : 'บันทึกวันลา' }), h('div', { class: 'muted', text: 'คนที่ลาจะมอบหมายงานในวันนั้นไม่ได้ และมีประเภทการลาต่อท้ายชื่อ ผู้ที่ไม่ใช่หัวหน้าเห็นในปฏิทินเพียงว่า "ลา"' }), h('div', { class: 'muted', text: 'ถ้าหัวหน้าแผนกลา หัวหน้างานอำนวยการจะรักษาราชการแทนโดยอัตโนมัติตลอดวันที่ลา' }),
-    field('บุคลากร *', bind(h('select', { value: f.who }, h('option', { value: '', text: '— เลือกบุคลากร —' }), D.headName ? h('option', { value: 'HEAD', text: name('HEAD') }) : null, team.map(function (m) { return h('option', { value: m.id, text: label(m) }); })), 'who')),
+    field('บุคลากร *', bind(h('select', { class: 'fit', value: f.who }, h('option', { value: '', text: '— เลือกบุคลากร —' }), D.headName ? h('option', { value: 'HEAD', text: name('HEAD') }) : null, team.map(function (m) { return h('option', { value: m.id, text: label(m) }); })), 'who')),
     h('b', { text: 'ประเภทการลา *' }), types,
     h('div', { class: 'row' }, field('ลาวันที่ *', bind(inp({ type: 'date', value: f.from }), 'from')), field('ถึงวันที่ (เว้นว่าง = วันเดียว)', bind(inp({ type: 'date', value: f.to }), 'to'))),
     field('หมายเหตุ', bind(inp({ value: f.note, maxlength: 300 }), 'note')),
@@ -1975,7 +1976,7 @@ VIEWS.leave = function (box) {
   };
   var sorted = all.slice().sort(function (a, b) { return a.from < b.from ? -1 : a.from > b.from ? 1 : 0; });
   var now = sorted.filter(function (v) { return v.to >= today; }), old = sorted.filter(function (v) { return v.to < today; }).reverse();
-  box.appendChild(h('div', { class: 'card' }, h('h2', { text: 'กำลังลาและลาล่วงหน้า (' + now.length + ')' }), now.map(item), now.length ? null : h('div', { class: 'muted', text: 'ไม่มีผู้ลา' }),
+  box.appendChild(h('div', { class: 'card narrow' }, h('h2', { text: 'กำลังลาและลาล่วงหน้า (' + now.length + ')' }), now.map(item), now.length ? null : h('div', { class: 'muted', text: 'ไม่มีผู้ลา' }),
     old.length ? h('button', { text: state.leaveOld ? 'ซ่อนวันลาที่ผ่านมา' : 'ดูวันลาที่ผ่านมา (' + old.length + ')', onclick: function () { state.leaveOld = !state.leaveOld; render(); } }) : null,
     state.leaveOld ? old.map(item) : null));
 };
@@ -2252,7 +2253,7 @@ VIEWS.evals = function (box) {
 };
 VIEWS.team = function (box) {
   var name = inp(), nick = inp(), role = inp();
-  var card = h('div', { class: 'card' }, h('div', { class: 'muted', text: 'ข้อมูลจากชีตแท็บ "บุคลากรในแผนก"' }),
+  var card = h('div', { class: 'card snug' }, h('div', { class: 'muted', text: 'ข้อมูลจากชีตแท็บ "บุคลากรในแผนก"' }),
     D.team.map(function (m) {
       var load = D.jobs.filter(function (j) { return (j['รหัสผู้ปฏิบัติ'] || '').split(',').indexOf(m.id) >= 0 && j['สถานะ'] !== 'ปิดงาน' && j['สถานะ'] !== 'ยกเลิก'; }).length;
       if (D.me.manage && state.editMember === m.id) return memberForm(m);
@@ -2332,7 +2333,7 @@ VIEWS.users = function (box) {
     close = popup(u ? 'แก้ไขผู้ใช้' : 'เพิ่มผู้ใช้', form);
   };
   find.oninput = pick.onchange = draw;
-  var card = h('div', { class: 'card' }, h('div', { class: 'calbar' }, h('h2', { text: 'ผู้ใช้และสิทธิ์' }), h('button', { class: 'blue', text: '+ เพิ่มผู้ใช้', onclick: function () { userForm(null); } })),
+  var card = h('div', { class: 'card narrow' }, h('div', { class: 'calbar' }, h('h2', { text: 'ผู้ใช้และสิทธิ์' }), h('button', { class: 'blue', text: '+ เพิ่มผู้ใช้', onclick: function () { userForm(null); } })),
     h('div', { class: 'row' }, field('ค้นหา', find), field('สิทธิ์', pick)), list);
   box.appendChild(card);
   call('userList', [SESSION], function (x) { users = x; draw(); }, card);
