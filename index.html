@@ -106,7 +106,9 @@ button.x{min-width:44px;min-height:44px;padding:0}.boxbody{overflow-y:auto;paddi
 @media (max-width:760px){.over{padding:8px 6px}}
 .titled{display:flex;align-items:center;gap:10px;min-width:0}.titled img{width:auto;height:50px;flex:none}.titled h2{min-width:0;overflow-wrap:anywhere}
 .boxhead .titled{flex:1;justify-content:center;padding-left:54px}.case .crew .item{padding-left:32px}
-@media (min-width:761px){.sheetbox.wide2:has(.case .act) .titled{flex:0 0 calc(100% - 360px);padding-left:0}.sheetbox.wide2:has(.case .act) .x{margin-left:auto}}
+@media (min-width:761px){.sheetbox:has(.case){width:fit-content}.sheetbox:has(.case) .boxhead{width:0;min-width:100%}.sheetbox.wide2 .case{grid-template-columns:minmax(0,max-content) 340px}.case .dt .item>span{max-width:460px}.case .crew{width:0;min-width:100%}
+.sheetbox.wide2 .boxbody{scrollbar-gutter:stable}.sheetbox.wide2:has(.case .act) .titled{flex:0 0 calc(100% - 373px);padding-left:0}.sheetbox.wide2:has(.case .act) .x{margin-left:auto}}
+@media (min-width:860px){.sheetbox.wide2 .case .dt{min-width:380px}}
 @media (max-width:760px){.case .crew .item{padding-left:20px}}
 .slip{display:flex;flex-wrap:wrap;gap:8px}.slip label{display:flex;flex-direction:row;align-items:center;gap:8px;border:1px solid #c5cde8;border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer;font-weight:600}.slip input{width:22px;height:22px;min-height:0;margin:0;flex:none}.slip .wait{background:#fff3d6;border-color:#b4500a;color:#7a3600}.slip .sent{background:#dcf5e4;border-color:#157f3c;color:#11652f}
 /* ดูใบ FM30-04 */
@@ -216,7 +218,7 @@ var BOOT = (function () {
   var q = new URLSearchParams(location.search), page = q.get('page'), form = {"types":["งานซ่อมบำรุงไฟฟ้า","งานซ่อมบำรุงประปา","งานซ่อมแซมครุภัณฑ์","งานซ่อมแซมอาคาร","งานขนย้ายวัสดุและจัดสถานที่","อื่น ๆ"],"places":[],"evalItems":[["1.1","การให้บริการเป็นไปตามระยะเวลาที่กำหนด"],["1.2","มีความตรงเวลาตามที่นัดหมาย"],["2.1","ปฏิบัติงานอย่างมีระบบ มีขั้นตอน"],["2.2","ขั้นตอนการให้บริการสะดวก รวดเร็ว ทันต่อการดำเนินงาน"],["2.3","สามารถติดต่อประสานงานโดยไม่มีอุปสรรค"],["2.4","มีการรับฟังความคิดเห็นและข้อเสนอแนะจากผู้ขอใช้บริการ"],["3.1","ให้บริการด้วยความสุภาพ เป็นมิตร"],["3.2","ดูแลเอาใจใส่ กระตือรือร้น เต็มใจให้บริการ"],["3.3","มีความซื่อสัตย์สุจริตในการปฏิบัติหน้าที่ เช่น ไม่รับค่าตอบแทน,อามิสสินจ้าง"],["4.1","สภาพห้องที่มาติดต่อเอื้ออำนวยต่อการให้บริการ"],["4.2","วัสดุอุปกรณ์เครื่องมือในการให้บริการมีความพร้อมเหมาะสมกับงาน"],["4.3","เอกสารและฟอร์มข้อมูลมีความชัดเจน เหมาะสม"],["5.1","การให้บริการแบบมืออาชีพและมีทักษะ"],["5.2","การให้บริการไม่มีข้อบกพร่องหรือต้องแก้ไข"],["5.3","การให้บริการคำแนะนำและช่วยแก้ไขอุปสรรค"]],"layouts":[]};
   try { form = JSON.parse(localStorage.getItem('fm30p:form')) || form; } catch (e) { }
   page = ['staff', 'calendar', 'track'].indexOf(page) >= 0 ? page : 'request';
-  return { page: page, k: '', job: page === 'track' ? q.get('job') || '' : '', api: 'https://script.google.com/macros/s/AKfycbxBAtG_1QZSNHs6jtt6tgZVNoAvfEI-WBCWpTHKGLR7mNLbZrJbdwBOq4_32KX2mEaC/exec', home: './', version: '5.1', sso: '', ssoError: '', form: form };
+  return { page: page, k: '', job: page === 'track' ? q.get('job') || '' : '', api: 'https://script.google.com/macros/s/AKfycbxBAtG_1QZSNHs6jtt6tgZVNoAvfEI-WBCWpTHKGLR7mNLbZrJbdwBOq4_32KX2mEaC/exec', home: './', version: '5.2', sso: '', ssoError: '', form: form };
 })();
 var app = document.getElementById('app');
 var LOGO = '';
