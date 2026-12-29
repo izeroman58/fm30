@@ -153,7 +153,7 @@ button.x{min-width:44px;min-height:44px;padding:0}.boxbody{overflow-y:auto;paddi
 /* รายงานไฟฟ้า / ประปา */
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
 .kpi{background:#fff;border:2px solid #dfe5f7;border-radius:16px;padding:16px;text-align:left;font-weight:400;min-height:0;display:flex;flex-direction:column;gap:10px;border-top:6px solid var(--k)}
-.kpi.sel{border-color:var(--k)}.kpi .hd{display:flex;align-items:center;gap:10px}.kpi .hd span{font-size:26px}.kpi .hd b{display:block;line-height:1.35}
+.kpi.sel{border-color:var(--k)}.kpi.sla{background:#fff right center/cover no-repeat;background-image:linear-gradient(90deg,rgba(255,255,255,.55) 45%,rgba(255,255,255,0) 72%),var(--pic);border-color:var(--l)}.kpi.sla.sel{border-color:var(--k);box-shadow:0 0 0 2px var(--k),0 8px 22px var(--l)}.kpi.sla .muted,.kpi.sla dt,.kpi.sla .big small{color:#3c466b}.tone-elec{--k:#e88a00;--l:#ffd48a;--bg:#ffe2ac;--soft:#fff6e4;--head:#ffd993;--btn:#a85400}.tone-water{--k:#0f86d6;--l:#a5dbfb;--bg:#bfe6fd;--soft:#eef9ff;--head:#aadefb;--btn:#0b66a8}.tone{display:flex;flex-direction:column;gap:14px;padding:14px;border-radius:18px;border:2px solid var(--k);border-top-width:6px;background:var(--bg)}.tone>.card:not(.wait){background:var(--soft)}.tone table.rep{background:#fff}.tone table.rep th{background:var(--head)}.tone table.rep tr.sum td{background:var(--bg)}.tone table.rep th,.tone table.rep td{border-color:var(--l)}.tone .btns .blue{background:var(--btn);border-color:var(--btn)}.tone .btns .line{border-color:var(--btn);color:var(--btn);background:#fff}.tone .muted{color:#3c466b}@media (max-width:760px){.kpi.sla{background-image:linear-gradient(90deg,rgba(255,255,255,.86) 30%,rgba(255,255,255,.5)),var(--pic)}.tone{padding:8px}}.kpi .hd{display:flex;align-items:center;gap:10px}.kpi .hd span{font-size:26px}.kpi .hd b{display:block;line-height:1.35}
 .kpi .big{font-size:34px;font-weight:700;line-height:1.1}.kpi .big small{font-size:14px;font-weight:400;color:#56618a}
 .kpi dl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0;font-size:12px}.kpi dt{color:#56618a}.kpi dd{margin:0;font-size:17px;font-weight:600}
 table.rep td.n,table.rep th.n{text-align:center}table.rep tr.sum td{font-weight:700;background:#f3f6ff}
@@ -218,7 +218,7 @@ var BOOT = (function () {
   var q = new URLSearchParams(location.search), page = q.get('page'), form = {"types":["งานซ่อมบำรุงไฟฟ้า","งานซ่อมบำรุงประปา","งานซ่อมแซมครุภัณฑ์","งานซ่อมแซมอาคาร","งานขนย้ายวัสดุและจัดสถานที่","อื่น ๆ"],"places":[],"evalItems":[["1.1","การให้บริการเป็นไปตามระยะเวลาที่กำหนด"],["1.2","มีความตรงเวลาตามที่นัดหมาย"],["2.1","ปฏิบัติงานอย่างมีระบบ มีขั้นตอน"],["2.2","ขั้นตอนการให้บริการสะดวก รวดเร็ว ทันต่อการดำเนินงาน"],["2.3","สามารถติดต่อประสานงานโดยไม่มีอุปสรรค"],["2.4","มีการรับฟังความคิดเห็นและข้อเสนอแนะจากผู้ขอใช้บริการ"],["3.1","ให้บริการด้วยความสุภาพ เป็นมิตร"],["3.2","ดูแลเอาใจใส่ กระตือรือร้น เต็มใจให้บริการ"],["3.3","มีความซื่อสัตย์สุจริตในการปฏิบัติหน้าที่ เช่น ไม่รับค่าตอบแทน,อามิสสินจ้าง"],["4.1","สภาพห้องที่มาติดต่อเอื้ออำนวยต่อการให้บริการ"],["4.2","วัสดุอุปกรณ์เครื่องมือในการให้บริการมีความพร้อมเหมาะสมกับงาน"],["4.3","เอกสารและฟอร์มข้อมูลมีความชัดเจน เหมาะสม"],["5.1","การให้บริการแบบมืออาชีพและมีทักษะ"],["5.2","การให้บริการไม่มีข้อบกพร่องหรือต้องแก้ไข"],["5.3","การให้บริการคำแนะนำและช่วยแก้ไขอุปสรรค"]],"layouts":[]};
   try { form = JSON.parse(localStorage.getItem('fm30p:form')) || form; } catch (e) { }
   page = ['staff', 'calendar', 'track'].indexOf(page) >= 0 ? page : 'request';
-  return { page: page, k: '', job: page === 'track' ? q.get('job') || '' : '', api: 'https://script.google.com/macros/s/AKfycbxBAtG_1QZSNHs6jtt6tgZVNoAvfEI-WBCWpTHKGLR7mNLbZrJbdwBOq4_32KX2mEaC/exec', home: './', version: '5.3', sso: '', ssoError: '', form: form };
+  return { page: page, k: '', job: page === 'track' ? q.get('job') || '' : '', api: 'https://script.google.com/macros/s/AKfycbxBAtG_1QZSNHs6jtt6tgZVNoAvfEI-WBCWpTHKGLR7mNLbZrJbdwBOq4_32KX2mEaC/exec', home: './', version: '5.4', sso: '', ssoError: '', form: form };
 })();
 var app = document.getElementById('app');
 var LOGO = '';
@@ -2578,13 +2578,13 @@ VIEWS.sla = function (box) {
     out.textContent = '';
     out.appendChild(h('div', { class: 'kpis' }, d.sets.map(function (s) {
       var k = slaSum(d, s), look = SLA_LOOK[s.key];
-      return h('button', { class: 'kpi' + (q.key === s.key ? ' sel' : ''), style: '--k:' + look[1], 'aria-pressed': q.key === s.key ? 'true' : 'false', onclick: function () { q.key = s.key; draw(d); } },
+      return h('button', { class: 'kpi sla tone-' + s.key + (q.key === s.key ? ' sel' : ''), style: '--pic:url("' + BOOT.home.replace(/[^\/]*$/, '') + 'card-' + s.key + '.webp")', 'aria-pressed': q.key === s.key ? 'true' : 'false', onclick: function () { q.key = s.key; draw(d); } },
         h('div', { class: 'hd' }, h('span', { 'aria-hidden': 'true', text: look[0] }), h('div', {}, h('b', { text: s.name }), h('div', { class: 'muted', text: 'เวลามาตรฐานไม่เกิน ' + s.std + ' นาที' }))),
         h('div', { class: 'big' }, k.pct === null ? '–' : fix2(k.pct) + '%', h('small', { text: ' ให้บริการได้ตามเวลา' })),
         h('dl', {}, [['ผู้รับบริการ', k.n + ' ราย'], ['เวลาเฉลี่ย', k.n ? fix2(k.avg) + ' นาที' : '–'], ['เร็วกว่ามาตรฐาน', k.cut === null ? '–' : fix2(k.cut) + '%']].map(function (x) { return h('div', {}, h('dt', { text: x[0] }), h('dd', { text: x[1] })); })));
     })));
-    var s = d.sets.filter(function (x) { return x.key === q.key; })[0], k = slaSum(d, s), look = SLA_LOOK[s.key];
-    if (s.missing.length) out.appendChild(h('div', { class: 'card wait' }, h('b', { text: 'เสร็จแล้วแต่ยังไม่มีเวลาให้บริการจริง ' + s.missing.length + ' งาน (ยังไม่นับในรายงาน)' }),
+    var s = d.sets.filter(function (x) { return x.key === q.key; })[0], k = slaSum(d, s), look = SLA_LOOK[s.key], pane = out.appendChild(h('div', { class: 'tone tone-' + s.key }));
+    if (s.missing.length) pane.appendChild(h('div', { class: 'card wait' }, h('b', { text: 'เสร็จแล้วแต่ยังไม่มีเวลาให้บริการจริง ' + s.missing.length + ' งาน (ยังไม่นับในรายงาน)' }),
       s.missing.map(function (x) {
         return h('div', { class: 'item' }, h('div', {}, h('b', { text: (x.no || 'ข้อมูลย้อนหลัง') + ' ' + x.detail.slice(0, 60) }), h('div', { class: 'muted', text: thShort(x.date) })),
           x.no ? h('button', { class: 'line', text: 'บันทึกเวลา', onclick: function () {
@@ -2595,14 +2595,14 @@ VIEWS.sla = function (box) {
           } }) : h('span', { class: 'muted', text: 'แก้ในชีตแท็บ "ข้อมูลย้อนหลัง"' }));
       })));
     var csv = slaCsv(d, s, k);
-    out.appendChild(h('div', { class: 'card' },
+    pane.appendChild(h('div', { class: 'card' },
       h('div', { class: 'calbar' }, h('h2', { text: look[0] + ' ' + look[2] + ' · สรุปรายเดือน' }), h('div', { class: 'btns' },
         h('button', { class: 'blue', text: 'พิมพ์ / PDF ' + look[2], onclick: function () { slaPrint(d, [s], q.thai, this); } }),
         h('button', { class: 'line', text: 'พิมพ์ทั้งสองงาน', onclick: function () { slaPrint(d, d.sets, q.thai, this); } }),
         h('a', { class: 'btn', href: 'data:text/csv;charset=utf-8,' + encodeURIComponent('\ufeff' + csv), download: 'รายงาน' + look[2] + '-' + d.year + '-รอบ' + d.round + '.csv', text: 'ดาวน์โหลด Excel (CSV)' }))),
       s.open ? h('div', { class: 'muted', text: 'ยังดำเนินการไม่เสร็จ ' + s.open + ' งาน (ไม่นับในรายงาน)' }) : null,
       h('div', { style: 'overflow-x:auto' }, slaMonths(k, 'rep'))));
-    out.appendChild(h('div', { class: 'card' }, h('h2', { text: 'รายการผู้รับบริการ ' + k.n + ' ราย' }), k.n ? h('div', { style: 'overflow-x:auto' }, h('table', { class: 'rep' },
+    pane.appendChild(h('div', { class: 'card' }, h('h2', { text: 'รายการผู้รับบริการ ' + k.n + ' ราย' }), k.n ? h('div', { style: 'overflow-x:auto' }, h('table', { class: 'rep' },
       h('tr', {}, ['ลำดับ', 'วันที่', 'ผู้รับบริการ', 'รายละเอียด', 'เวลา', 'นาที', 'ผล', 'หมายเหตุ'].map(function (x) { return h('th', { text: x }); })),
       s.rows.map(function (r, i) { return h('tr', {}, h('td', { class: 'n', text: i + 1 }), h('td', { style: 'white-space:nowrap', text: thShort(r.date) }), h('td', { text: r.who }), h('td', { text: r.detail }), h('td', { style: 'white-space:nowrap', text: r.start + '–' + r.end }), h('td', { class: 'n', text: r.min }),
         h('td', {}, h('span', { class: 'state' + (r.pass ? '' : ' late'), text: r.pass ? 'ผ่าน' : 'ไม่ผ่าน' })), h('td', { text: [r.no, r.note].filter(Boolean).join(' ') })); }))) : h('div', { class: 'muted', text: 'ยังไม่มีงานที่เสร็จและบันทึกเวลาในรอบนี้' })));

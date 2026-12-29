@@ -32,7 +32,7 @@ self.addEventListener('fetch', function (e) {
         return hit;
       });
     }));
-  } else if (u.href === ROOT + 'logo.png' || u.href === ROOT + 'seal.png' || u.href === ROOT + 'fm30-04-p2.svg' || /^fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)) {
+  } else if (u.href === ROOT + 'logo.png' || u.href === ROOT + 'seal.png' || u.href === ROOT + 'fm30-04-p2.svg' || u.href === ROOT + 'card-elec.webp' || u.href === ROOT + 'card-water.webp' || /^fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)) {
     e.respondWith(caches.open(C).then(function (c) {
       return c.match(q).then(function (hit) { return hit || fetch(q).then(function (r) { if (r.ok) c.put(q, r.clone()); return r; }); });
     }));
