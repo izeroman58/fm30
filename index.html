@@ -62,7 +62,7 @@ canvas.pad{width:100%;max-width:560px;aspect-ratio:20/11;border:2px dashed #8e9b
 table.q{width:100%;border-collapse:collapse;text-align:left}
 table.q th,table.q td{padding:10px 6px;border-top:1px solid #e3e8f6;vertical-align:top}
 .tag{display:inline-block;background:#e6ebff;color:#1f3bb3;border-radius:99px;padding:2px 10px;font-size:13px;white-space:nowrap}
-.tag.red{background:#be1e3c;color:#fff}
+button.del{background:#fff;border:1px solid #be1e3c;color:#be1e3c;margin-top:6px}.tag.amber{background:#fff3d6;color:#7a3600}.tag.red{background:#be1e3c;color:#fff}
 .ud button{display:block;min-height:28px;min-width:32px;padding:0;border-radius:6px}
 .teambox{background:#eef2fb;border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:6px;margin-top:6px}
 .teambox button{text-align:left;font-weight:400;font-size:13px}
@@ -88,6 +88,9 @@ button.ev b{display:inline}
 .evlink{border:1px solid #c9d2ee;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px}
 @media (hover:hover){button.ev:hover{transform:scale(1.07);box-shadow:0 5px 14px rgba(20,32,74,.35);position:relative;z-index:5}}
 @media (prefers-reduced-motion:reduce){button.ev{transition:none}}
+table.month{--cell:5px;--lane:26px}table.month button.daynum{height:22px;line-height:18px}table.month button.ev,.gap{height:var(--lane);box-sizing:border-box;margin-bottom:4px}
+.spanbar{position:relative;z-index:1;display:flex;height:var(--lane);margin-bottom:4px;border-radius:8px;overflow:hidden}table.month .spanbar button.ev{flex:1 1 0;width:0;min-width:0;height:100%;margin:0;border-radius:0;transform:none;box-shadow:none;border-left:0;border-right:0}
+.spanbar .txt{position:absolute;top:0;bottom:0;padding:4px 7px;color:#fff;font-size:12px;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}.spanbar .txt.off{color:#8e1b12;background:none;border:0;margin:0}.spanbar button.ev:hover{filter:brightness(1.18)}
 @media (max-width:760px){button.ev{font-size:10px;padding:2px 3px;text-overflow:clip}.wide-only{display:none}table.month th{font-size:11px}}
 .over{position:fixed;inset:0;z-index:60;background:rgba(10,18,48,.55);display:flex;align-items:center;justify-content:center;padding:16px}
 .sheetbox{width:100%;max-width:640px;max-height:100%;background:#fff;border-radius:14px;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.35)}
@@ -96,8 +99,8 @@ button.x{min-width:44px;min-height:44px;padding:0}.boxbody{overflow-y:auto;paddi
 @media (max-width:760px){.over{padding:8px 6px}}
 .titled{display:flex;align-items:center;gap:10px;min-width:0}.titled img{width:auto;height:50px;flex:none}.titled h2{min-width:0;overflow-wrap:anywhere}
 .btns.wd button{min-width:74px}
-.ev.late{box-shadow:inset 0 0 0 2px #ffd400}.ev.done{opacity:.72}.state{font-weight:600;color:#157f3c}.state.late{color:#c4001d}
-.card.overdue{border:2px solid #c4001d}.boxform{display:flex;flex-direction:column;gap:10px}
+.ev.done{opacity:.72}.state{font-weight:600;color:#157f3c}.state.wait{color:#8a4600}.ev small{font-weight:400;font-size:11px;opacity:.95}
+.card.follow{border:2px solid #e0a030}.askdone{display:flex;flex-direction:column;gap:10px}.askdone button{min-height:62px;font-size:20px;font-weight:700}.logform button.amber{background:#fff3d6;border:2px solid #b4500a;color:#7a3600}.boxform{display:flex;flex-direction:column;gap:10px}
 .tl{position:relative;height:8px;border-radius:4px;background:#86d3a0;margin:3px 0;overflow:hidden}.tl i{position:absolute;top:0;bottom:0}
 .free{font-size:11px;color:#157f3c;line-height:1.35}
 .review{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
@@ -120,7 +123,7 @@ button.x{min-width:44px;min-height:44px;padding:0}.boxbody{overflow-y:auto;paddi
  [data-cal] select{min-height:36px;padding:4px 8px;font-size:13px}
  [data-cal] .legend{order:9;gap:2px 8px;font-size:10px}[data-cal] .legend i{width:8px;height:8px;margin-right:2px}
  button.daynum{padding:1px 2px}button.daynum small{font-size:8px}
- table.month th{padding:3px 0}table.month td{height:96px;padding:1px}table.month button.ev{margin-bottom:2px;border-radius:5px}
+ table.month th{padding:3px 0}table.month td{height:96px;padding:1px}table.month{--cell:3px;--lane:19px}table.month button.daynum{height:18px;line-height:15px}table.month button.ev,.spanbar,.gap{margin-bottom:2px;border-radius:5px}.spanbar .txt{font-size:10px;padding:2px 3px;text-overflow:clip}
  table.q .hide{display:none}.m{display:block!important}
 }
 /* เมนูหมวดและแท็บย่อย */
@@ -200,7 +203,7 @@ var BOOT = (function () {
   var q = new URLSearchParams(location.search), page = q.get('page'), form = {"types":["งานซ่อมบำรุงไฟฟ้า","งานซ่อมบำรุงประปา","งานซ่อมแซมครุภัณฑ์","งานซ่อมแซมอาคาร","งานขนย้ายวัสดุและจัดสถานที่","อื่น ๆ"],"places":[],"evalItems":[["1.1","การให้บริการเป็นไปตามระยะเวลาที่กำหนด"],["1.2","มีความตรงเวลาตามที่นัดหมาย"],["2.1","ปฏิบัติงานอย่างมีระบบ มีขั้นตอน"],["2.2","ขั้นตอนการให้บริการสะดวก รวดเร็ว ทันต่อการดำเนินงาน"],["2.3","สามารถติดต่อประสานงานโดยไม่มีอุปสรรค"],["2.4","มีการรับฟังความคิดเห็นและข้อเสนอแนะจากผู้ขอใช้บริการ"],["3.1","ให้บริการด้วยความสุภาพ เป็นมิตร"],["3.2","ดูแลเอาใจใส่ กระตือรือร้น เต็มใจให้บริการ"],["3.3","มีความซื่อสัตย์สุจริตในการปฏิบัติหน้าที่ เช่น ไม่รับค่าตอบแทน,อามิสสินจ้าง"],["4.1","สภาพห้องที่มาติดต่อเอื้ออำนวยต่อการให้บริการ"],["4.2","วัสดุอุปกรณ์เครื่องมือในการให้บริการมีความพร้อมเหมาะสมกับงาน"],["4.3","เอกสารและฟอร์มข้อมูลมีความชัดเจน เหมาะสม"],["5.1","การให้บริการแบบมืออาชีพและมีทักษะ"],["5.2","การให้บริการไม่มีข้อบกพร่องหรือต้องแก้ไข"],["5.3","การให้บริการคำแนะนำและช่วยแก้ไขอุปสรรค"]],"layouts":[]};
   try { form = JSON.parse(localStorage.getItem('fm30p:form')) || form; } catch (e) { }
   page = ['staff', 'calendar', 'track'].indexOf(page) >= 0 ? page : 'request';
-  return { page: page, k: '', job: page === 'track' ? q.get('job') || '' : '', api: 'https://script.google.com/macros/s/AKfycbxBAtG_1QZSNHs6jtt6tgZVNoAvfEI-WBCWpTHKGLR7mNLbZrJbdwBOq4_32KX2mEaC/exec', home: './', version: '4.4', sso: '', ssoError: '', form: form };
+  return { page: page, k: '', job: page === 'track' ? q.get('job') || '' : '', api: 'https://script.google.com/macros/s/AKfycbxBAtG_1QZSNHs6jtt6tgZVNoAvfEI-WBCWpTHKGLR7mNLbZrJbdwBOq4_32KX2mEaC/exec', home: './', version: '4.5', sso: '', ssoError: '', form: form };
 })();
 var app = document.getElementById('app');
 var LOGO = '';
@@ -331,8 +334,8 @@ function paintNet() {
 
 /* ---------- บันทึกเบื้องหลัง: แก้บนจอก่อน เก็บคิวไว้ในเครื่อง แล้วส่งเข้าชีตทีละรายการตามลำดับ ---------- */
 var queue = [], waiting = [], saving = false, changes = 0, FORMS = {}, SCHED = {}, failed = [], retryIn = 0, retryTimer = 0, loadedFor = '';
-var SENT_AS = { signReview: 'ลงนาม', sendBack: 'ส่งกลับคำขอ', assignTeam: 'มอบหมายงาน', moveQueue: 'เลื่อนคิว', updateJob: 'บันทึกงาน', carryJob: 'ทำต่อวันอื่น', addMember: 'เพิ่มบุคลากร', updateMember: 'แก้ไขบุคลากร', setMemberActive: 'ปรับสถานะบุคลากร',
-  saveDuty: 'สั่งงาน', cancelDuty: 'ยกเลิกงาน', skipDuty: 'ยกเว้นวัน', finishDuty: 'ยืนยันงานเสร็จ', carryDuty: 'เลื่อนงาน', saveLeave: 'บันทึกวันลา', cancelLeave: 'ยกเลิกวันลา' };
+var SENT_AS = { signReview: 'ลงนาม', sendBack: 'ส่งกลับคำขอ', deleteJob: 'ลบงาน', assignTeam: 'มอบหมายงาน', moveQueue: 'เลื่อนคิว', updateJob: 'บันทึกงาน', carryJob: 'ทำต่อวันอื่น', addMember: 'เพิ่มบุคลากร', updateMember: 'แก้ไขบุคลากร', setMemberActive: 'ปรับสถานะบุคลากร',
+  saveDuty: 'สั่งงาน', cancelDuty: 'ยกเลิกงาน', skipDuty: 'ยกเว้นวัน', finishDuty: 'ยืนยันงานเสร็จ', reopenWork: 'เปิดงานกลับ', carryDuty: 'เลื่อนงาน', saveLeave: 'บันทึกวันลา', cancelLeave: 'ยกเลิกวันลา' };
 function taskName(t) { return (SENT_AS[t.f] || t.f) + (/^S\d/.test(t.a[1]) ? ' ' + t.a[1] : ''); }
 function toast(text, cls, tap) {
   var t = document.getElementById('toast');
@@ -850,12 +853,13 @@ function toggleSkip(x, day, on) {
   x.skip = x.skip.filter(function (v) { return v !== day; }); if (on) x.skip.push(day);
   syncDuties(); send('skipDuty', [SESSION, x.id, day, on]);
 }
-/* ---------- ค้างดำเนินการ / เสร็จแล้ว / ทำต่อวันอื่น ---------- */
+/* ---------- ผลงานจากการลงเวลา / ทำต่อวันอื่น ---------- */
 function nextWorkDay() { var d = addDays(todayStr(), 1); while (utc(d).getUTCDay() % 6 === 0) d = addDays(d, 1); return d; }
-function stateText(j) { return j.late ? 'ค้างดำเนินการ' : j.carried ? 'ยังไม่เสร็จ · ทำต่อวันที่ ' + thDate(j.carried) : j.done ? 'เสร็จแล้ว' : ''; }
-function jobMark(j) { return j.log && !j.done && !j.carried ? (j.late ? '⚠⏱' : '⏱') : j.late ? '⚠' : j.done ? '✓' : j.carried ? '↪' : ''; }
+var WAIT_TEXT = { more: 'ยังไม่เสร็จ ต้องทำต่อ', miss: 'ยังไม่ลงเวลา', sign: 'งานเสร็จแล้ว · รอลงนามหรืออนุมัติให้ครบ' };
+function stateText(j) { return j.carried ? 'ยังไม่เสร็จ · ทำต่อวันที่ ' + thDate(j.carried) : j.done ? 'เสร็จแล้ว' : WAIT_TEXT[j.wait] || ''; }
+function jobMark(j) { return j.carried ? '↪' : j.done || j.wait === 'sign' ? '✓' : j.wait === 'more' ? '…' : j.log && j.log.start ? '⏱' : ''; }
 var MAID_COLOR = '#5f6b0a';
-function jobBg(j, d) { return j.late ? '#c4001d' : j.carried ? '#6b7080' : j.duty && maidOnly(j, d) ? MAID_COLOR : color(j.type); }
+function jobBg(j, d) { return j.carried ? '#6b7080' : j.duty && maidOnly(j, d) ? MAID_COLOR : color(j.type); }
 /* สถานะการประเมินของผู้ขอ */
 var EV_TEXT = { done: 'ประเมินแล้ว', wait: 'ยังไม่ประเมิน' };
 function evMark(j) { return EV_TEXT[j.ev] && !j.carried ? h('span', { class: 'evb' + (j.ev === 'done' ? ' y' : ''), role: 'img', 'aria-label': EV_TEXT[j.ev], text: j.ev === 'done' ? '★' : '☆' }) : null; }
@@ -903,14 +907,14 @@ function logText(g) { return g.start ? g.end ? g.start + '–' + g.end + ' น.'
 function staffLog(j) { var x = SESSION && D && D.me && D.me.staff ? (j.duty ? findDuty(j.duty) : job(j.no)) : null; return x && (x.logs || {})[j.day] || null; }
 function logBlock(j, d) {
   if (j.carried) return null;
-  var g = j.log, full = staffLog(j), can = j.day <= todayStr() && j.day >= addDays(todayStr(), -7) && !(j.done && g && g.end);
+  var g = j.log, full = staffLog(j), can = j.day <= todayStr() && (canDuty() || j.day >= addDays(todayStr(), -7) && !(!j.duty && j.done && g && g.end));
   var early = j.day > todayStr();
   if (!g && !can && !early && j.done) return null;
-  return h('div', { class: 'worklog' }, h('b', { text: '⏱ เวลาปฏิบัติงานจริง' }), h('div', { text: g ? logText(g) : 'ยังไม่ได้บันทึก' }),
+  return h('div', { class: 'worklog' }, h('b', { text: '⏱ เวลาปฏิบัติงานจริง' }), h('div', { text: g && logText(g) || 'ยังไม่ได้บันทึก' }),
     full && full.note ? h('div', { style: 'white-space:pre-wrap', text: 'รายละเอียด / อุปสรรค: ' + full.note }) : null,
     full && full.by ? h('div', { class: 'muted', text: 'บันทึกโดย ' + full.by }) : null,
-    g && g.end && !j.done ? h('div', { class: 'muted', text: 'รอหัวหน้ายืนยันว่างานเสร็จ' }) : null,
-    can ? h('button', { class: 'green', text: g ? 'บันทึก / แก้เวลางาน' : 'บันทึกเวลางาน', onclick: function () { logForm(j, d); } }) : null,
+    j.wait === 'more' ? h('div', { class: 'muted', text: 'หัวหน้าจะมอบหมายให้ทำต่อ ถ้าทำเสร็จในวันนี้แล้วให้กดแก้ผลงาน' }) : null,
+    can ? h('button', { class: 'green', text: g && g.start ? 'บันทึก / แก้เวลางาน' : 'บันทึกเวลางาน', onclick: function () { logForm(j, d); } }) : null,
     early ? [h('button', { disabled: true, text: 'บันทึกเวลางาน' }), h('div', { class: 'muted', text: 'ปุ่มนี้เปิดให้กดในวันงาน ' + thDate(j.day) })] : null,
     !can && !early && !(g && g.end) ? h('div', { class: 'muted', text: 'เลยกำหนดบันทึกย้อนหลัง 7 วัน กรุณาแจ้งหัวหน้า' }) : null,
     can && !canDuty() ? h('div', { class: 'muted', text: 'สำหรับผู้ที่ได้รับมอบหมายงานนี้ ไม่ต้องเข้าระบบ' }) : null);
@@ -921,55 +925,85 @@ function logForm(j, d) {
   var people = d.team.filter(function (m) { return j.ids.indexOf(m.id) >= 0 && m.active && !leaveOn(m.id, j.day, d); }), last = lastWorker();
   var who = boss ? SESSION : people.length === 1 ? people[0].id : people.some(function (m) { return m.id === last; }) ? last : '';
   var a = inp({ type: 'time', value: was.start, 'aria-label': 'เวลาเริ่มงาน' }), b = inp({ type: 'time', value: was.end, 'aria-label': 'เวลาสิ้นสุดงาน' });
-  var old = boss && full ? full.note : '', note = area(old, { maxlength: 500, rows: 3, 'aria-label': 'รายละเอียดหรืออุปสรรค', placeholder: 'เช่น รออะไหล่ ฝนตก พื้นที่ไม่ว่าง' });
-  var time = function (label, el, text) { return h('div', { class: 'bigstep' }, h('b', { text: label }), h('div', { class: 'nowrow' }, el, j.day === todayStr() ? h('button', { type: 'button', class: 'blue', text: text, onclick: function () { var t = new Date(); el.value = ('0' + t.getHours()).slice(-2) + ':' + ('0' + t.getMinutes()).slice(-2); save.onclick(); } }) : null)); };
+  var old = boss && full ? full.note : '', note = area(old, { maxlength: 500, rows: 3, 'aria-label': 'รายละเอียดหรืออุปสรรค', placeholder: 'เช่น รออะไหล่ เหลือตรวจเช็ค ทาสีอีกเล็กน้อย' });
+  var time = function (label, el, text) { return h('div', { class: 'bigstep' }, h('b', { text: label }), h('div', { class: 'nowrow' }, el, j.day === todayStr() ? h('button', { type: 'button', class: 'blue', text: text, onclick: function () { var t = new Date(); el.value = ('0' + t.getHours()).slice(-2) + ':' + ('0' + t.getMinutes()).slice(-2); step(); if (ends()) verdict.scrollIntoView({ block: 'nearest' }); else save.onclick(); } }) : null)); };
   var warn = function (text) { say(box, text); box.querySelector(':scope > .msg').scrollIntoView({ block: 'nearest' }); }, calmDown = function () { var m = box.querySelector(':scope > .msg[role]'); if (m) m.remove(); };
   var names = h('div', { class: 'names', role: 'group', 'aria-label': 'ชื่อผู้ปฏิบัติงาน' });
   var paint = function () { names.textContent = ''; people.forEach(function (m) { var on = m.id === who; names.appendChild(h('button', { type: 'button', class: on ? 'on' : '', 'aria-pressed': String(on), text: (on ? '✓ ' : '') + m.name, onclick: function () { who = m.id; paint(); calmDown(); } })); }); };
-  var save = h('button', { class: 'green big', text: 'บันทึก', onclick: function () {
+  // งานประจำ: ลงเวลาสิ้นสุด = เสร็จ งานอื่นต้องตอบว่าเสร็จจริงหรือยัง
+  var asks = !(j.duty && j.repeat && j.repeat.length) && !(!j.duty && j.done), ends = function () { return asks && !!b.value; };
+  var step = function () { verdict.style.display = ends() ? '' : 'none'; save.style.display = ends() ? 'none' : ''; };
+  var pick = function (result) { return function () {
+    if (result === 'more' && !(note.value.trim() || g.res === 'more' && !boss)) { warn('กรุณาเขียนในช่องรายละเอียดว่าเหลืออะไรต้องทำต่อ'); note.focus(); return; }
+    save.onclick(null, result);
+  }; };
+  var yes = h('button', { type: 'button', class: 'green', text: 'งานเสร็จแล้ว', onclick: pick('done') }), not = h('button', { type: 'button', class: 'amber', text: 'ยังไม่เสร็จ ต้องทำต่อ', onclick: pick('more') });
+  var verdict = h('div', { class: 'bigstep askdone' }, h('b', { text: (boss ? '' : '5. ') + 'งานเสร็จหรือยัง กดเลือก 1 ปุ่ม' }), yes, not,
+    h('div', { class: 'muted', text: j.duty ? 'ถ้ายังไม่เสร็จ หัวหน้าจะมอบหมายให้ทำต่อ' : 'กดเสร็จแล้ว ระบบจะส่งแบบประเมินให้ผู้ขอ ถ้ายังไม่เสร็จ หัวหน้าจะมอบหมายให้ทำต่อ' }));
+  b.oninput = b.onchange = function () { step(); };
+  note.oninput = function () { calmDown(); };
+  var save = h('button', { class: 'green big', text: 'บันทึก', onclick: function (e, result) {
     var f = {};
     if (!who) return warn( 'กรุณาแตะเลือกชื่อของท่านก่อน');
     if (!a.value) return warn( 'กรุณาลงเวลาเริ่มงาน');
     if (b.value && b.value <= a.value) return warn( 'เวลาสิ้นสุดต้องหลังเวลาเริ่ม');
     if (a.value !== was.start) f.start = a.value; if (b.value !== was.end) f.end = b.value;
     if (note.value.trim() !== old) f.note = note.value.trim();
+    if (result) f.result = result;
     if (!Object.keys(f).length) return close();
-    save.disabled = true; save.textContent = 'กำลังบันทึก…';
+    if (result === 'done' && !confirm(j.duty ? 'ยืนยันว่างานเสร็จแล้ว?' : 'ยืนยันว่างานเสร็จแล้ว? ระบบจะส่งแบบประเมินให้ผู้ขอใช้บริการ')) return;
+    var busy = function (on) { [save, yes, not].forEach(function (x) { x.disabled = on; }); save.textContent = on ? 'กำลังบันทึก…' : 'บันทึก'; if (on) say(box, 'กำลังบันทึก…', true); };
+    busy(true);
     ask('saveWorkLog', [who, item, f], function (x) {
       if (!boss) lastWorker(who);
       changes++;
-      eachSched(function (s) { s.jobs.forEach(function (v) { if (v.day === j.day && !v.carried && (j.duty ? v.duty === j.duty : v.no === j.no)) v.log = x; }); });
-      close(); toast(x.end ? '✓ บันทึกเวลาครบแล้ว' : '✓ บันทึกเวลาเริ่มแล้ว เสร็จงานแล้วกลับมาลงเวลาสิ้นสุด', 'ok'); redraw(); if (SESSION && D) refresh(true);
-    }, function (text) { save.disabled = false; save.textContent = 'บันทึก'; if (text.indexOf('SESSION:') === 0) { close(); return expire(text); } warn(text); });
+      eachSched(function (s) { s.jobs.forEach(function (v) { if (v.day === j.day && !v.carried && (j.duty ? v.duty === j.duty : v.no === j.no)) logged(v, x); }); });
+      var mine = SESSION && D && !j.duty && D.jobs ? job(j.no) : null; if (mine && x.status) { mine['สถานะ'] = x.status; mine.wait = x.wait; }
+      if (SESSION && D && j.duty && x.end) D.pending = (D.pending || []).filter(function (p) { return x.res === 'more' || p.id !== j.duty || p.day !== j.day; });
+      close(); toast(x.res === 'more' ? '✓ บันทึกแล้ว หัวหน้าจะมอบหมายให้ทำต่อ' : x.end ? '✓ บันทึกเวลาครบแล้ว งานเสร็จเรียบร้อย' : '✓ บันทึกเวลาเริ่มแล้ว เสร็จงานแล้วกลับมาลงเวลาสิ้นสุด', 'ok'); redraw(); if (SESSION && D) refresh(true);
+    }, function (text) { busy(false); if (text.indexOf('SESSION:') === 0) { close(); return expire(text); } warn(text); });
   } });
   var box = h('div', { class: 'boxform logform' }, h('div', { text: (j.duty ? j.title : TYPES_SHORT[j.type] || j.type) + (j.place ? ' · ' + j.place : '') + ' · ' + thDate(j.day) }),
     boss ? h('div', {}, 'ผู้บันทึก ', h('b', { text: D.me.name })) : people.length ? h('div', { class: 'bigstep' }, h('b', { text: '1. แตะเลือกชื่อของท่าน' }), names) : h('div', { class: 'msg', text: 'ไม่มีผู้ปฏิบัติงานที่มาทำงานในวันนี้ กรุณาแจ้งหัวหน้า' }),
     time(boss ? 'เวลาเริ่มงาน' : '2. เวลาเริ่มงาน', a, 'เริ่มตอนนี้'),
-    h('div', { class: 'bigstep' }, h('b', { text: (boss ? '' : '3. ') + 'รายละเอียด / อุปสรรค (ถ้ามี)' }), note),
-    time(boss ? 'เวลาสิ้นสุดงาน' : '4. เวลาสิ้นสุดงาน', b, 'เสร็จตอนนี้'),
-    h('div', { class: 'muted', text: 'กดปุ่มสีน้ำเงิน ระบบบันทึกเวลาให้ทันที ทำงานเสร็จค่อยกลับมากด "เสร็จตอนนี้" ถ้าใส่เวลาเองให้กดบันทึก' }), save);
-  paint(); close = popup('บันทึกเวลางาน', box);
+    time(boss ? 'เวลาสิ้นสุดงาน' : '3. เวลาสิ้นสุดงาน', b, 'สิ้นสุดตอนนี้'),
+    h('div', { class: 'muted', text: 'เริ่มงานให้กด "เริ่มตอนนี้" ระบบบันทึกให้ทันที เลิกงานค่อยกลับมากด "สิ้นสุดตอนนี้"' }),
+    h('div', { class: 'bigstep' }, h('b', { text: (boss ? '' : '4. ') + 'รายละเอียด / อุปสรรค / งานที่เหลือ (ถ้ามี)' }), note), verdict, save);
+  paint(); step(); close = popup('บันทึกเวลางาน', box);
 }
-function stateLine(j) { var t = stateText(j); return t ? h('div', { class: 'state' + (j.late ? ' late' : ''), text: t }) : null; }
+function stateLine(j) { var t = stateText(j); return t ? h('div', { class: 'state' + (j.wait && !j.done && !j.carried && j.wait !== 'sign' ? ' wait' : ''), text: t }) : null; }
 function redraw() { if (screen === 'list') return render(); var box = document.querySelector('[data-cal]'); if (box) calendarBlock(box); }
 function historyList(list) {
   return list && list.length ? h('div', {}, h('b', { text: 'ประวัติการทำต่อ' }), list.map(function (x) {
     return h('div', { class: 'muted', text: thDate(x.day) + ' ' + x.start + '–' + x.end + ' ยังไม่เสร็จ → ทำต่อ ' + thDate(x.to) + (x.reason ? ' : ' + x.reason : '') });
   })) : null;
 }
-function carryForm(title, start, end, save, ids) {
-  var day = inp({ type: 'date', value: nextWorkDay(), min: todayStr() }), a = inp({ type: 'time', value: start || '08:30' }), b = inp({ type: 'time', value: end || '16:30' });
-  var why = area('', { maxlength: 300, placeholder: 'เช่น รออะไหล่ ฝนตก งานมากกว่าที่ประเมิน' }), close;
-  var box = h('div', { class: 'boxform' }, field('ทำต่อวันที่ *', day), h('div', { class: 'row' }, field('เวลาเริ่ม', a), field('เวลาสิ้นสุด', b)), field('เหตุผลที่ยังไม่เสร็จ *', why),
+function carryForm(title, start, end, save, ids, reason, from) {
+  var least = from && from >= todayStr() ? addDays(from, 1) : todayStr(), sel = (ids || []).slice(), who = h('div', { class: 'who btns' });
+  var day = inp({ type: 'date', value: nextWorkDay() < least ? least : nextWorkDay(), min: least }), a = inp({ type: 'time', value: start || '08:30' }), b = inp({ type: 'time', value: end || '16:30' });
+  var why = area((reason || '').slice(0, 300), { maxlength: 300, placeholder: 'เช่น รออะไหล่ ฝนตก งานมากกว่าที่ประเมิน' }), close;
+  var box = h('div', { class: 'boxform' }, field('ทำต่อวันที่ *', day), h('div', { class: 'row' }, field('เวลาเริ่ม', a), field('เวลาสิ้นสุด', b)), h('div', { class: 'lb', text: 'ผู้ปฏิบัติงาน (แตะเพื่อเปลี่ยน)' }), who, field('งานที่เหลือ / เหตุผลที่ยังไม่เสร็จ *', why),
     h('button', { class: 'blue', text: 'บันทึกการทำต่อ', onclick: function () {
       if (!day.value) return say(box, 'กรุณาเลือกวันที่');
       if (!(a.value && b.value && a.value < b.value)) return say(box, 'เวลาสิ้นสุดต้องหลังเวลาเริ่ม');
       if (new Date(day.value + 'T' + b.value + ':00+07:00') <= new Date()) return say(box, 'กรุณาเลือกวันและเวลาใหม่ที่ยังไม่เลย');
+      if (day.value < least) return say(box, 'วันเดิมลงเวลาไว้แล้ว กรุณาเลือกวันถัดไป');
+      if (!sel.length) return say(box, 'กรุณาเลือกผู้ปฏิบัติงานอย่างน้อย 1 คน');
       if (!why.value.trim()) return say(box, 'กรุณาระบุเหตุผล');
-      var away = awayNames(ids || [], [day.value]);
+      var away = awayNames(sel, [day.value]);
       if (away) return say(box, 'วันที่เลือกมีผู้ลา: ' + away + ' กรุณาเลือกวันอื่น หรือเปลี่ยนผู้ปฏิบัติงานก่อน');
-      save({ day: day.value, start: a.value, end: b.value, reason: why.value.trim() }, box, close, this);
+      save({ day: day.value, start: a.value, end: b.value, reason: why.value.trim(), ids: sel }, box, close, this);
     } }));
+  var paint = function () {
+    who.textContent = '';
+    D.team.filter(function (m) { return m.active && !m.pending || sel.indexOf(m.id) >= 0; }).forEach(function (m) {
+      var on = sel.indexOf(m.id) >= 0, v = leaveOn(m.id, day.value);
+      who.appendChild(h('button', { type: 'button', class: v ? 'away' : on ? 'on' : '', 'aria-pressed': String(on), disabled: !!v && !on, text: (on ? '✓ ' : '') + label(m) + (v ? ' · ' + v.type : ''), onclick: function () {
+        if (on) sel.splice(sel.indexOf(m.id), 1); else sel.push(m.id); paint();
+      } }));
+    });
+  };
+  day.oninput = day.onchange = paint; paint();
   close = popup('ทำต่อวันอื่น · ' + title, box);
 }
 /* งานไฟฟ้า/ประปา: ต้องมีเวลาให้บริการจริง เพื่อใช้ในรายงานตามเวลามาตรฐาน */
@@ -985,63 +1019,66 @@ function serviceForm(title, x, save, done) {
     } }));
   close = popup(title, box);
 }
-function finishJobNow(no, holder, btn, then) {
-  var w = job(no), no2 = whyNot(no, { status: 'รอตรวจรับ' });
-  if (no2) return say(holder, no2);
-  if (w && isSla(w['ประเภทงาน'])) return serviceForm('งานเสร็จแล้ว · ' + no, w.svcDay ? { day: w.svcDay, start: w.svcStart, end: w.svcEnd } : { day: w.workDay, start: w.start, end: w.end }, '✓ บันทึกและแจ้งผู้ขอให้ประเมิน', function (v, box, close) {
-    v.status = 'รอตรวจรับ'; saveJob(no, v); close(); then(); redraw();
-  });
-  if (!confirm('ยืนยันว่างาน ' + no + ' เสร็จแล้ว? สถานะจะเป็น "รอตรวจรับ" และแจ้งผู้ขอให้ประเมิน')) return;
-  saveJob(no, { status: 'รอตรวจรับ' }); then(); redraw();
+/* กดเสร็จผิด: เปิดกลับมาลงผลใหม่ (ก่อนผู้ขอประเมิน) */
+function reopenBtn(j, close) {
+  if (!canDuty() || j.carried || !j.done || (!j.duty && (j.ev !== 'wait' || !job(j.no)))) return null;
+  return h('button', { class: 'line', text: 'เปิดงานกลับ (กรณีกดเสร็จผิด)', onclick: function () {
+    if (!confirm('เปิดงานนี้กลับเป็นยังไม่เสร็จ? เวลาสิ้นสุดที่ลงไว้จะถูกล้าง' + (j.duty ? '' : ' และผู้ขอจะยังประเมินไม่ได้'))) return;
+    var x = j.duty ? findDuty(j.duty) : job(j.no), g = (x.logs || {})[j.day];
+    if (g) { g.end = ''; g.res = ''; }
+    if (j.duty) { x.done = (x.done || []).filter(function (v) { return v !== j.day; }); syncDuties(); }
+    else { x['สถานะ'] = 'กำลังดำเนินการ'; x.svcDay = x.svcStart = x.svcEnd = ''; x.wait = new Date(x.workDay + 'T' + (x.end || '16:30') + ':00+07:00') < new Date() ? 'miss' : ''; if (D.evals) delete D.evals[j.no]; syncJob(j.no); }
+    send('reopenWork', [SESSION, j.duty ? { duty: j.duty, day: j.day } : { no: j.no, day: j.day }]); close(); redraw();
+  } });
 }
 function carryJobForm(no, start, end) {
+  var w = job(no) || {}, g = (w.logs || {})[w.workDay];
   carryForm(no, start, end, function (v, box, close) {
     var x = job(no);
-    if (x) { x.history = (x.history || []).concat({ day: x.workDay, start: x.start, end: x.end, to: v.day, reason: v.reason }); x.workDay = v.day; x.start = v.start; x.end = v.end; x.overdue = false; }
-    syncJob(no, v.day); send('carryJob', [SESSION, no, v.day, v.start, v.end, v.reason]); close(); redraw();
-  }, ((job(no) || {})['รหัสผู้ปฏิบัติ'] || '').split(','));
+    if (x) {
+      x.history = (x.history || []).concat({ day: x.workDay, start: x.start, end: x.end, to: v.day, reason: v.reason }); x.workDay = v.day; x.start = v.start; x.end = v.end; x.wait = '';
+      var picked = D.team.filter(function (m) { return v.ids.indexOf(m.id) >= 0; });
+      x['รหัสผู้ปฏิบัติ'] = picked.map(function (m) { return m.id; }).join(','); x['ผู้ปฏิบัติงาน'] = picked.map(label).join(', ');
+      if (x['สถานะ'] === 'มอบหมายแล้ว') x['สถานะ'] = 'กำลังดำเนินการ';
+    }
+    syncJob(no, v.day); send('carryJob', [SESSION, no, v.day, v.start, v.end, v.reason, v.ids]); close(); redraw();
+  }, (w['รหัสผู้ปฏิบัติ'] || '').split(',').filter(Boolean), g && g.note, g && w.workDay);
 }
 function findDuty(id) { return (D.duties || []).filter(function (v) { return v.id === id; })[0]; }
-function confirmDuty(items, on) {
-  items.forEach(function (it) {
-    var x = findDuty(it.id);
-    if (x) { x.done = (x.done || []).filter(function (v) { return v !== it.day; }); if (on) x.done.push(it.day); }
-  });
-  if (on) D.pending = (D.pending || []).filter(function (p) { return !items.some(function (it) { return it.id === p.id && it.day === p.day; }); });
-  syncDuties(); send('finishDuty', [SESSION, items, on]);
-}
 function carryDutyForm(x, day, after) {
   carryForm(x.title, x.start, x.end, function (v, box, close) {
     var fresh = newId();
     x.moved = x.moved || {}; x.moved[day] = { to: v.day, reason: v.reason };
-    D.duties.push({ id: fresh, title: x.title, detail: x.detail, place: x.place, ids: x.ids.slice(), days: [], from: v.day, to: v.day, start: v.start, end: v.end, skip: [], done: [], moved: {} });
+    D.duties.push({ id: fresh, title: x.title, detail: x.detail, place: x.place, ids: v.ids, days: [], from: v.day, to: v.day, start: v.start, end: v.end, skip: [], done: [], moved: {} });
     D.pending = (D.pending || []).filter(function (p) { return p.id !== x.id || p.day !== day; });
-    syncDuties(); send('carryDuty', [SESSION, x.id, day, fresh, v.day, v.start, v.end, v.reason]); close(); after();
-  }, x.ids);
+    syncDuties(); send('carryDuty', [SESSION, x.id, day, fresh, v.day, v.start, v.end, v.reason, v.ids]); close(); after();
+  }, x.ids, ((x.logs || {})[day] || {}).note);
 }
-function overdueCard() {
+/* งานที่หัวหน้าต้องจัดการต่อ: ยังไม่เสร็จก่อน แล้วจึงงานที่ยังไม่ลงเวลา */
+function followCard() {
   if (!canDuty()) return null;
-  var jobs = D.jobs.filter(function (j) { return j.overdue && isOpen(j); }), duty = D.pending || [];
-  if (!jobs.length && !duty.length) return null;
-  var names = function (ids) { return D.team.filter(function (m) { return ids.indexOf(m.id) >= 0; }).map(label).join(', '); };
-  var item = function (title, sub, buttons) { return h('div', { class: 'item' }, h('div', { style: 'flex:1 1 240px' }, h('b', { text: title }), h('div', { class: 'muted', text: sub })), h('div', { class: 'btns' }, buttons)); };
-  var card = h('div', { class: 'card overdue' }, h('h2', { text: '⚠ งานค้างดำเนินการ (' + (jobs.length + duty.length) + ')' }),
-    h('div', { class: 'muted', text: 'เลยเวลาที่มอบหมายแล้ว และยังไม่ได้ยืนยันว่าเสร็จ' }));
-  jobs.forEach(function (j) {
-    var no = j['เลขงาน'];
-    card.appendChild(item(no + ' ' + j['รายละเอียด'].slice(0, 60), thDate(j.workDay) + ' · ' + j.start + '–' + j.end + ' น. · ' + names(j['รหัสผู้ปฏิบัติ'].split(',')) + (logOf(j, j.workDay) ? ' · ⏱ เวลาจริง ' + logText(logOf(j, j.workDay)) : ''), [
-      h('button', { class: 'green', text: '✓ เสร็จแล้ว', onclick: function () { finishJobNow(no, card, this, function () {}); } }),
-      D.me.manage ? h('button', { text: 'ทำต่อวันอื่น', onclick: function () { carryJobForm(no, j.start, j.end); } }) : null]));
+  var d = { team: D.team, leaves: D.leaves }, names = function (ids) { return D.team.filter(function (m) { return ids.indexOf(m.id) >= 0; }).map(label).join(', '); };
+  var all = (D.me.manage ? D.jobs : []).filter(function (j) { return isOpen(j) && (j.wait === 'more' || j.wait === 'miss'); }).map(function (j) {
+    var no = j['เลขงาน'], ids = j['รหัสผู้ปฏิบัติ'].split(',');
+    return { wait: j.wait, day: j.workDay, title: no + ' ' + j['รายละเอียด'].slice(0, 60), ids: ids, start: j.start, end: j.end, log: logOf(j, j.workDay), note: ((j.logs || {})[j.workDay] || {}).note,
+      go: function () { carryJobForm(no, j.start, j.end); }, time: function () { logForm({ no: no, day: j.workDay, ids: ids, type: j['ประเภทงาน'], place: j['อาคาร/สถานที่'], log: logOf(j, j.workDay) }, d); } };
+  }).concat((D.pending || []).map(function (q) {
+    var x = findDuty(q.id);
+    return x && { wait: q.wait, day: q.day, title: q.title + (q.place ? ' · ' + q.place : ''), ids: q.ids, start: q.start, end: q.end, log: logOf(x, q.day), note: q.note,
+      go: function () { carryDutyForm(x, q.day, render); }, time: function () { logForm({ duty: q.id, day: q.day, ids: q.ids, type: 'งานมอบหมาย', title: q.title, place: q.place, repeat: [], log: logOf(x, q.day) }, d); } };
+  })).filter(Boolean);
+  if (!all.length) return null;
+  var card = h('div', { class: 'card follow' });
+  [['more', 'ยังไม่เสร็จ ต้องมอบหมายต่อ', 'ผู้ปฏิบัติงานแจ้งว่างานยังไม่เสร็จ ยังไม่ส่งแบบประเมินให้ผู้ขอ'], ['miss', 'ยังไม่ลงเวลา', 'เลยเวลาที่มอบหมายแล้ว เตือนผู้ปฏิบัติงานให้ลงเวลาบนปฏิทิน หรือลงแทนได้']].forEach(function (t) {
+    var list = all.filter(function (x) { return x.wait === t[0]; });
+    if (!list.length) return;
+    card.appendChild(h('h2', { text: t[1] + ' (' + list.length + ')' })); card.appendChild(h('div', { class: 'muted', text: t[2] }));
+    list.forEach(function (x) {
+      card.appendChild(h('div', { class: 'item' }, h('div', { style: 'flex:1 1 240px' }, h('b', { text: x.title }), h('div', { class: 'muted', text: thDate(x.day) + ' · ' + x.start + '–' + x.end + ' น. · ' + names(x.ids) + (x.log && x.log.start ? ' · ⏱ เวลาจริง ' + logText(x.log) : '') }),
+        t[0] === 'more' && x.note ? h('div', { style: 'white-space:pre-wrap', text: 'งานที่เหลือ: ' + x.note }) : null),
+        h('div', { class: 'btns' }, t[0] === 'more' ? h('button', { class: 'blue', text: 'มอบหมายต่อ', onclick: x.go }) : [h('button', { class: 'blue', text: 'ลงเวลาแทน', onclick: x.time }), h('button', { text: 'ทำต่อวันอื่น', onclick: x.go })])));
+    });
   });
-  duty.forEach(function (q) {
-    card.appendChild(item(q.title + (q.place ? ' · ' + q.place : ''), thDate(q.day) + ' · ' + q.start + '–' + q.end + ' น. · ' + names(q.ids) + (logOf(findDuty(q.id) || {}, q.day) ? ' · ⏱ เวลาจริง ' + logText(logOf(findDuty(q.id), q.day)) : ''), [
-      h('button', { class: 'green', text: '✓ เสร็จแล้ว', onclick: function () { confirmDuty([{ id: q.id, day: q.day }], true); render(); } }),
-      h('button', { text: 'ทำต่อวันอื่น', onclick: function () { var x = findDuty(q.id); if (x) carryDutyForm(x, q.day, function () { render(); }); } })]));
-  });
-  if (duty.length > 1) card.appendChild(h('button', { text: 'ยืนยันงานสั่ง/ประจำว่าเสร็จทั้งหมด (' + duty.length + ')', onclick: function () {
-    if (!confirm('ยืนยันว่างานสั่ง/งานประจำที่ค้างทั้ง ' + duty.length + ' รายการ เสร็จแล้ว?')) return;
-    confirmDuty(duty.map(function (q) { return { id: q.id, day: q.day }; }), true); render();
-  } }));
   return card;
 }
 function showDuty(j, d) {
@@ -1056,16 +1093,10 @@ function showDuty(j, d) {
     x && j.carried && x.moved && x.moved[j.day] ? kv('เหตุผล', x.moved[j.day].reason) : null,
     h('h2', { text: 'บุคลากรที่ปฏิบัติงาน (' + people.length + ' คน)' }),
     people.map(function (m, i) { return person(m, i, j.day, d); }),
-    x && !j.done && !j.carried && j.day <= todayStr() ? h('div', { class: 'btns' },
-      h('button', { class: 'green', text: '✓ เสร็จแล้ว', onclick: function () {
-        close(); confirmDuty([{ id: x.id, day: j.day }], true); redraw();
-      } }),
-      h('button', { text: 'ทำต่อวันอื่น', onclick: function () {
-        close(); carryDutyForm(x, j.day, redraw);
-      } })) : null,
-    x && j.done ? h('button', { text: 'ยกเลิกการยืนยันว่าเสร็จ', onclick: function () {
-      close(); confirmDuty([{ id: x.id, day: j.day }], false); redraw();
-    } }) : null,
+    x && !j.done && !j.carried && j.day <= todayStr() ? h('div', { class: 'btns' }, h('button', { class: j.wait === 'more' ? 'blue' : '', text: j.wait === 'more' ? 'มอบหมายต่อ' : 'ทำต่อวันอื่น', onclick: function () {
+      close(); carryDutyForm(x, j.day, redraw);
+    } })) : null,
+    x ? reopenBtn(j, function () { close(); }) : null,
     x ? h('div', { class: 'btns' },
       h('button', { class: 'blue', text: 'แก้ไขงาน', onclick: function () { close(); editDuty(x); } }),
       isSeries(x) ? h('button', { text: 'ยกเลิกเฉพาะวันที่ ' + thDate(j.day), onclick: function () {
@@ -1081,24 +1112,82 @@ function showJob(j, d) {
   if (j.duty) return showDuty(j, d);
   var people = d.team.filter(function (m) { return j.ids.indexOf(m.id) >= 0; });
   // ผู้ที่เข้าระบบเห็นรายละเอียดของผู้ขอด้วย
-  var full = SESSION && D && D.me.staff ? job(j.no) : null, close, holder = h('div', {});
+  var full = SESSION && D && D.me.staff ? job(j.no) : null, close;
   close = popup((TYPES_SHORT[j.type] || j.type) + ' · ' + j.no, [
     h('div', { class: 'ev', style: 'background:' + color(j.type), text: thDate(j.day) + ' · ' + timeText(j) }),
     kv('สถานที่', j.place), kv('ชั้น / ห้อง', (j.floor || '-') + ' / ' + (j.room || '-')), kv('สถานะ', j.status), stateLine(j), logBlock(j, d), evalBlock(j),
     h('h2', { text: 'บุคลากรที่ปฏิบัติงาน (' + people.length + ' คน)' }),
     people.map(function (m, i) { return person(m, i, j.day, d); }),
-    full && !j.done && !j.carried && j.day <= todayStr() ? [h('div', { class: 'btns' },
-      h('button', { class: 'green', text: '✓ เสร็จแล้ว', onclick: function () { finishJobNow(j.no, holder, this, close); } }),
-      D.me.manage ? h('button', { text: 'ทำต่อวันอื่น', onclick: function () { carryJobForm(j.no, j.start, j.end); } }) : null), holder] : null,
+    full && D.me.manage && !j.done && !j.carried && j.wait !== 'sign' && j.day <= todayStr() ? h('div', { class: 'btns' },
+      h('button', { class: j.wait === 'more' ? 'blue' : '', text: j.wait === 'more' ? 'มอบหมายต่อ' : 'ทำต่อวันอื่น', onclick: function () { close(); carryJobForm(j.no, j.start, j.end); } })) : null,
+    reopenBtn(j, function () { close(); }),
     full ? historyList(full.history) : null,
     full ? [h('h2', { text: 'รายละเอียดคำขอ' }), h('div', { style: 'white-space:pre-wrap', text: full['รายละเอียด'] }),
       h('div', { class: 'muted', text: 'ผู้ขอ ' + full['ชื่อผู้ขอ'] + ' โทร ' + full['โทรศัพท์'] }),
       h('button', { class: 'blue', text: 'เปิดหน้าจัดการงาน', onclick: function () { close(); manageNo(j.no); } })] : null]);
 }
-function jobChip(j, d) {
+function chipText(j) { return j.duty ? j.title + (j.place ? ' · ' + j.place : '') : (TYPES_SHORT[j.type] || j.type) + ' · ' + j.place; }
+function chipTitle(j, d) {
   var names = d.team.filter(function (m) { return j.ids.indexOf(m.id) >= 0; }).map(function (m) { var v = leaveOn(m.id, j.day, d); return m.name + (v ? ' (' + (v.type || 'ลา') + ')' : ''); }).join(', ');
-  return h('button', { type: 'button', class: 'ev' + (j.late ? ' late' : '') + (j.done ? ' done' : ''), style: 'background:' + jobBg(j, d), title: (stateText(j) ? stateText(j) + ' · ' : '') + (EV_TEXT[j.ev] && !j.carried ? EV_TEXT[j.ev] + ' · ' : '') + timeText(j) + ' · ' + names, onclick: function () { showJob(j, d); } },
-    evMark(j), h('b', {}, jobMark(j), j.late ? h('span', { class: 'wide-only', text: ' ค้าง ' }) : '', j.start || '—'), h('span', { class: 'wide-only', text: j.end ? '–' + j.end : '' }), ' ' + (j.duty ? j.title + (j.place ? ' · ' + j.place : '') : (TYPES_SHORT[j.type] || j.type) + ' · ' + j.place));
+  return (stateText(j) ? stateText(j) + ' · ' : '') + (EV_TEXT[j.ev] && !j.carried ? EV_TEXT[j.ev] + ' · ' : '') + timeText(j) + ' · ' + names;
+}
+function jobChip(j, d) {
+  return h('button', { type: 'button', class: 'ev' + (j.done ? ' done' : ''), style: 'background:' + jobBg(j, d), title: chipTitle(j, d), onclick: function () { showJob(j, d); } },
+    evMark(j), h('b', {}, jobMark(j), j.start || '—'), h('span', { class: 'wide-only', text: j.end ? '–' + j.end : '' }), j.wait === 'miss' ? h('small', { class: 'wide-only', text: ' (ยังไม่ลงเวลา)' }) : null, ' ' + chipText(j));
+}
+/* จัดรายการในสัปดาห์เป็นชั้น งานเดียวกันวันติดกันรวมเป็นแถบเดียว แตะที่วันไหนเปิดของวันนั้น */
+function sameWork(a, b) {
+  if ((a.start || '') !== (b.start || '') || (a.end || '') !== (b.end || '')) return false;
+  return a.duty ? !!b.duty && (a.duty === b.duty || a.title === b.title && a.place === b.place && a.ids.join() === b.ids.join()) : !b.duty && a.no === b.no;
+}
+function weekLanes(week, on, d) {
+  var runs = [];
+  week.forEach(function (day, n) {
+    var add = function (x, same) {
+      var r = runs.filter(function (v) { return v.at + v.list.length === n && !!v.leave === !!x.m && same(v.list[v.list.length - 1]); });
+      r = r.filter(function (v) { return !x.duty || v.list[v.list.length - 1].duty === x.duty; })[0] || r[0];
+      if (r) r.list.push(x); else runs.push({ at: n, leave: !!x.m, list: [x] });
+    };
+    awayOn(day, d).forEach(function (x) { add(x, function (y) { return y.m.id === x.m.id && y.type === x.type; }); });
+    on(day).forEach(function (j) { add(j, function (y) { return sameWork(y, j); }); });
+  });
+  var used = [];
+  runs.sort(function (a, b) { return b.leave - a.leave || (b.list.length > 1) - (a.list.length > 1) || a.at - b.at || (a.leave ? 0 : byTime(a.list[0], b.list[0])); }).forEach(function (r) {
+    var k = 0, free = function () { return r.list.every(function (_, i) { return !(used[k] || {})[r.at + i]; }); };
+    while (!free()) k++;
+    used[k] = used[k] || {}; r.list.forEach(function (_, i) { used[k][r.at + i] = r; });
+  });
+  return used;
+}
+function spanBar(r, week, on, d) {
+  var n = r.list.length, marks = r.list.map(function (j) { return r.leave ? [] : [evMark(j), jobMark(j) || null, j.wait === 'miss' ? h('small', { class: 'wide-only', text: 'ยังไม่ลงเวลา' }) : null].filter(Boolean); });
+  // ชื่องานอยู่ในช่วงที่ว่างจากเครื่องหมายยาวที่สุด
+  var best = { from: 0, to: 0 }, from = 0;
+  for (var i = 1; i <= n; i++) if (i === n || marks[i].length) { if (i - from > best.to - best.from) best = { from: from, to: i }; from = i; }
+  var pad = marks[best.from].length * 17 + (r.list[best.from].wait === 'miss' ? 52 : 0), first = r.list[best.from];
+  return h('div', { class: 'spanbar', style: 'width:calc(' + n * 100 + '% + ' + (n - 1) + ' * var(--cell))' }, r.list.map(function (j, i) {
+    var day = week[r.at + i];
+    return r.leave ? h('button', { type: 'button', class: 'ev off', title: j.m.name + ' ' + j.type, 'aria-label': thDate(day) + ' ' + j.m.name + ' ' + j.type, onclick: function () { showDay(day, on(day), d); } })
+      : h('button', { type: 'button', class: 'ev' + (j.done ? ' done' : ''), style: 'background:' + jobBg(j, d), title: thDate(day) + ' · ' + chipTitle(j, d), 'aria-label': thDate(day) + ' ' + chipText(j) + (stateText(j) ? ' ' + stateText(j) : ''), onclick: function () { showJob(j, d); } }, marks[i]);
+  }), h('div', { class: 'txt' + (r.leave ? ' off' : ''), 'aria-hidden': 'true', style: 'left:calc(' + best.from / n * 100 + '% + ' + pad + 'px);right:' + (n - best.to) / n * 100 + '%' },
+    r.leave ? [h('b', { text: shortName(first.m.name) }), ' ' + first.type] : [h('b', { text: first.start || '—' }), h('span', { class: 'wide-only', text: first.end ? '–' + first.end : '' }), ' ' + chipText(first)]));
+}
+function weekRow(week, on, d) {
+  var lanes = weekLanes(week, on, d);
+  return week.map(function (day, n) {
+    var last = -1; lanes.forEach(function (x, k) { if (x[n]) last = k; });
+    return lanes.slice(0, last + 1).map(function (x) {
+      var r = x[n];
+      if (!r || r.at !== n) return h('div', { class: 'gap' });
+      if (r.list.length > 1) return spanBar(r, week, on, d);
+      return r.leave ? leaveChips(day, on(day), d).filter(function (_, i) { return awayOn(day, d)[i].m.id === r.list[0].m.id; }) : jobChip(r.list[0], d);
+    });
+  });
+}
+function logged(v, x) {
+  v.log = x; v.wait = v.duty ? (x.res === 'more' ? 'more' : '') : x.wait;
+  if (v.duty) v.done = !!x.end && x.res !== 'more';
+  else { v.status = x.status; v.done = x.status === 'รอตรวจรับ' || x.status === 'ปิดงาน'; if (v.done && !v.ev) v.ev = 'wait'; }
 }
 /* ป้ายวันลาในช่องวัน */
 function awayOn(day, d) { return !showing('leave') ? [] : d.team.filter(function (m) { return (!CAL.who || m.id === CAL.who) && leaveOn(m.id, day, d); }).map(function (m) { return { m: m, type: leaveOn(m.id, day, d).type || 'ลา' }; }); }
@@ -1175,17 +1264,18 @@ function calendarBlock(box) {
     box.appendChild(h('div', { class: 'btns cats', role: 'group', 'aria-label': 'เลือกประเภทที่แสดง' }, CATS.map(function (x) {
       return h('button', { class: CAL.show === x[0] ? 'on' : '', 'aria-pressed': String(CAL.show === x[0]), text: x[1], onclick: function () { go({ show: x[0] }); } });
     })));
-    box.appendChild(h('div', { class: 'legend' }, Object.keys(TYPES_SHORT).concat(Object.keys(DUTY_COLORS)).map(function (t) { return h('span', {}, h('i', { style: 'background:' + color(t) }), TYPES_SHORT[t] || t); }), h('span', {}, h('i', { style: 'background:' + MAID_COLOR }), 'งานแม่บ้าน'), h('span', {}, h('i', { style: 'background:#c4001d' }), '⚠ ค้างดำเนินการ'), h('span', { text: '✓ เสร็จแล้ว' }), h('span', { text: '⏱ บันทึกเวลาแล้ว' }), h('span', { text: '↪ ทำต่อวันอื่น' }), h('span', {}, evMark({ ev: 'done' }), EV_TEXT.done), h('span', {}, evMark({ ev: 'wait' }), EV_TEXT.wait), h('span', {}, h('i', { style: 'background:#fdeaea;border:1px solid #e3a5a5' }), 'ลา')));
+    box.appendChild(h('div', { class: 'legend' }, Object.keys(TYPES_SHORT).concat(Object.keys(DUTY_COLORS)).map(function (t) { return h('span', {}, h('i', { style: 'background:' + color(t) }), TYPES_SHORT[t] || t); }), h('span', {}, h('i', { style: 'background:' + MAID_COLOR }), 'งานแม่บ้าน'), h('span', { text: '⏱ เริ่มงานแล้ว' }), h('span', { text: '✓ เสร็จแล้ว' }), h('span', { text: '… ยังไม่เสร็จ ต้องทำต่อ' }), h('span', { text: '↪ ทำต่อวันอื่น' }), h('span', {}, evMark({ ev: 'done' }), EV_TEXT.done), h('span', {}, evMark({ ev: 'wait' }), EV_TEXT.wait), h('span', {}, h('i', { style: 'background:#fdeaea;border:1px solid #e3a5a5' }), 'ลา')));
     var all = d.jobs.filter(function (j) { return !CAL.who || j.ids.indexOf(CAL.who) >= 0; }), jobs = all.filter(function (j) { return inShow(j, d); }), onlyLeave = CAL.show === 'leave';
     var on = function (day) { return jobs.filter(function (j) { return j.day === day; }).sort(byTime); };
     if (mode === 'month') {
       var rows = [];
       for (var i = 0; i < d.days.length; i += 7) {
+        var cells = weekRow(d.days.slice(i, i + 7), on, d);
         rows.push(h('tr', {}, d.days.slice(i, i + 7).map(function (day, n) {
           var list = on(day);
           return h('td', { class: (n > 4 ? 'we ' : '') + (day === d.today ? 'today ' : '') + (day.slice(0, 7) !== month ? 'other' : '') },
             h('button', { type: 'button', class: 'daynum', 'aria-label': 'งานวันที่ ' + thDate(day), text: String(Number(day.slice(8))), onclick: function () { showDay(day, list, d); } }, day === d.today ? h('small', { text: ' วันนี้' }) : null),
-            leaveChips(day, list, d), list.map(function (j) { return jobChip(j, d); }));
+            cells[n]);
         })));
       }
       box.appendChild(h('table', { class: 'month' }, h('tr', {}, DOW.map(function (x, i) { return h('th', { class: i > 4 ? 'we' : '', text: x }); })), rows));
@@ -1393,10 +1483,10 @@ function syncJob(no, carried) {
     d.jobs = d.jobs.filter(function (j) {
       if (j.no !== no || j.carried) return true;
       if (!carried) return false;
-      j.carried = carried; j.late = false; return true;
+      j.carried = carried; j.wait = ''; return true;
     });
     if (st === 'ยกเลิก' || !x.workDay || !ids || d.days.indexOf(x.workDay) < 0) return;
-    d.jobs.push({ no: no, day: x.workDay, ids: ids.split(','), start: x.start, end: x.end, type: x['ประเภทงาน'], status: st, log: logOf(x, x.workDay), place: x['อาคาร/สถานที่'], floor: x['ชั้น'], room: x['ห้อง'], done: st === 'รอตรวจรับ' || st === 'ปิดงาน', late: !!x.overdue,
+    d.jobs.push({ no: no, day: x.workDay, ids: ids.split(','), start: x.start, end: x.end, type: x['ประเภทงาน'], status: st, log: logOf(x, x.workDay), place: x['อาคาร/สถานที่'], floor: x['ชั้น'], room: x['ห้อง'], done: st === 'รอตรวจรับ' || st === 'ปิดงาน', wait: x.wait || '',
       ev: st === 'รอตรวจรับ' || (st === 'ปิดงาน' && !x.scored) ? 'wait' : st === 'ปิดงาน' ? 'done' : '' });
   });
 }
@@ -1404,7 +1494,7 @@ function dutyOn(x, day) {
   if (day < x.from || (x.to && day > x.to) || (x.skip || []).indexOf(day) >= 0) return false;
   return !x.days.length || x.days.indexOf(String(utc(day).getUTCDay() || 7)) >= 0;
 }
-function logOf(x, day) { var g = (x.logs || {})[day]; return g ? { start: g.start, end: g.end } : null; }
+function logOf(x, day) { var g = (x.logs || {})[day]; return g ? { start: g.start, end: g.end, res: g.res === 'เสร็จแล้ว' ? 'done' : g.res === 'ยังไม่เสร็จ' ? 'more' : g.res || '' } : null; }
 function syncDuties() {
   if (!D || !D.me.staff) return;
   var now = new Date();
@@ -1413,8 +1503,8 @@ function syncDuties() {
     (D.duties || []).forEach(function (x) {
       d.days.forEach(function (day) {
         if (!dutyOn(x, day)) return;
-        var done = (x.done || []).indexOf(day) >= 0, moved = (x.moved || {})[day];
-        d.jobs.push({ log: logOf(x, day), done: done, late: !done && !moved && new Date(day + 'T' + (x.end || '16:30') + ':00+07:00') < now, carried: !done && moved ? moved.to : '', duty: x.id, no: '', day: day, ids: x.ids, start: x.start, end: x.end,
+        var moved = (x.moved || {})[day], g = logOf(x, day), more = !moved && !!g && g.res === 'more', done = !moved && !more && ((x.done || []).indexOf(day) >= 0 || !!(g && g.start && g.end));
+        d.jobs.push({ log: g, done: done, wait: more ? 'more' : !done && !moved && !x.days.length && new Date(day + 'T' + (x.end || '16:30') + ':00+07:00') < now ? 'miss' : '', carried: moved ? moved.to : '', duty: x.id, no: '', day: day, ids: x.ids, start: x.start, end: x.end,
           type: x.days.length ? 'งานประจำ' : 'งานมอบหมาย', title: x.title, detail: x.detail, repeat: x.days, place: x.place, floor: '', room: '', status: '' });
       });
     });
@@ -1430,7 +1520,7 @@ function saveJob(no, f) {
   if (x) {
     Object.keys(f).forEach(function (k) { if (JOB_COLS[k]) x[JOB_COLS[k]] = String(f[k]).trim(); });
     if (f.photo) x.hasAfter = true;
-    if (['รอตรวจรับ', 'ปิดงาน', 'ยกเลิก'].indexOf(x['สถานะ']) >= 0) { x.overdue = false; x.late = false; }
+    if (['รอตรวจรับ', 'ปิดงาน', 'ยกเลิก'].indexOf(x['สถานะ']) >= 0) { x.wait = ''; x.late = false; }
     syncJob(no);
     if (!isOpen(x) && !state.closed) D.jobs.splice(D.jobs.indexOf(x), 1);
   }
@@ -1507,7 +1597,7 @@ VIEWS.queue = function (box) {
         h('div', { class: 'muted', text: (w.j['ความเร่งด่วน'] === 'เร่งด่วน' ? 'ด่วน · ' : '') + w.j['อาคาร/สถานที่'] + ' · แจ้ง ' + w.j.created })),
         h('button', { class: 'green', text: 'เปิดใบ พิจารณา / ลงนาม', onclick: function () { review(w.j['เลขงาน'], w.step); } }));
     })));
-  var od = overdueCard(); if (od) box.appendChild(od);
+  var od = followCard(); if (od) box.appendChild(od);
   var count = function (f) { return D.jobs.filter(f).length; };
   var st = function (s) { return function (j) { return j['สถานะ'] === s; }; };
   box.appendChild(h('div', { class: 'stats' }, [['งานใหม่', count(st('แจ้งใหม่')), '#2a57d6'], ['รอ ผอ. พิจารณา', count(st('รออนุมัติ')), '#b4500a'],
@@ -1532,7 +1622,7 @@ function jobRow(j, i) {
   if (names && j.start) names += ' · ' + j.start + '–' + j.end + ' น.';
   var move = function (dir) { return function () { if (moveLocal(no, dir)) { send('moveQueue', [SESSION, no, dir]); render(); } }; };
   var cell = h('td', {}, h('b', { text: j['รายละเอียด'].slice(0, 70) }), h('div', { class: 'muted', text: no }),
-    j.overdue ? h('div', {}, h('span', { class: 'tag red', text: 'ค้างดำเนินการ' })) : null,
+    WAIT_TEXT[j.wait] ? h('div', {}, h('span', { class: 'tag' + (j.wait === 'sign' ? '' : ' amber'), text: WAIT_TEXT[j.wait] })) : null,
     h('div', { class: 'm muted', style: 'display:none', text: j['อาคาร/สถานที่'] + ' · ' + j['สถานะ'] }),
     D.me.manage ? h('button', { class: 'line', style: 'font-weight:400;font-size:13px', text: names ? 'ผู้ปฏิบัติ: ' + names : 'มอบหมายบุคลากร', onclick: function () { state.openTeam = open ? '' : no; render(); } })
       : names ? h('div', { class: 'muted', text: 'ผู้ปฏิบัติ: ' + names }) : null);
@@ -1558,15 +1648,17 @@ function jobRow(j, i) {
     };
     day.oninput = day.onchange = paint; paint();
     if (!D.team.length) tb.appendChild(h('div', { class: 'muted', text: 'ยังไม่มีรายชื่อ เพิ่มได้ที่เมนูจัดการระบบ > บุคลากรในแผนก' }));
-    if (j.overdue) tb.appendChild(h('div', { class: 'muted', text: 'เลยเวลาที่มอบหมายเดิมแล้ว ถ้าเลือกวันใหม่ ระบบจะเก็บวันเดิมไว้ในประวัติ' }));
+    if (j.wait === 'more') tb.appendChild(h('div', { class: 'muted', text: 'งานวันที่ ' + thDate(j.workDay) + ' ยังไม่เสร็จ: ' + (((j.logs || {})[j.workDay] || {}).note || '') + ' กรุณาเลือกวันถัดไป' }));
+    if (j.wait === 'miss') tb.appendChild(h('div', { class: 'muted', text: 'เลยเวลาที่มอบหมายเดิมแล้ว ถ้าเลือกวันใหม่ ระบบจะเก็บวันเดิมไว้ในประวัติ' }));
     tb.appendChild(h('div', { class: 'row' }, field('เวลาเริ่ม', from), field('เวลาสิ้นสุด', till)));
     tb.appendChild(h('button', { class: 'blue', text: 'บันทึกการมอบหมาย', onclick: function () {
       if (sel.length && !day.value) return say(tb, 'กรุณาเลือกวันปฏิบัติงาน');
       if (sel.length && !(from.value && till.value && from.value < till.value)) return say(tb, 'เวลาสิ้นสุดต้องหลังเวลาเริ่ม');
+      if (sel.length && j.wait === 'more' && day.value <= j.workDay) return say(tb, 'งานวันเดิมลงผลแล้วว่ายังไม่เสร็จ กรุณาเลือกวันถัดไป');
       var x = job(no), picked = D.team.filter(function (m) { return sel.indexOf(m.id) >= 0; });
       x['รหัสผู้ปฏิบัติ'] = picked.map(function (m) { return m.id; }).join(',');
       x['ผู้ปฏิบัติงาน'] = picked.map(label).join(', ');
-      x.workDay = day.value; x.start = from.value; x.end = till.value; x.overdue = false; state.openTeam = '';
+      x.workDay = day.value; x.start = from.value; x.end = till.value; x.wait = ''; state.openTeam = '';
       syncJob(no); send('assignTeam', [SESSION, no, sel, day.value, from.value, till.value]); render();
     } }));
     cell.appendChild(tb);
@@ -1576,7 +1668,8 @@ function jobRow(j, i) {
       h('button', { 'aria-label': 'เลื่อนคิวขึ้น', text: '▲', onclick: move(-1) }), h('button', { 'aria-label': 'เลื่อนคิวลง', text: '▼', onclick: move(1) })) : null),
     cell, h('td', { class: 'hide', text: j['อาคาร/สถานที่'] }), h('td', { class: 'hide', style: j.late ? 'color:#be1e3c' : '', text: j.due || '-' }),
     h('td', { class: 'hide' }, h('span', { class: 'tag' + (j.late ? ' red' : ''), text: j['สถานะ'] }), j['ความเร่งด่วน'] === 'เร่งด่วน' ? h('div', {}, h('span', { class: 'tag red', text: 'เร่งด่วน' })) : null),
-    h('td', {}, h('button', { class: 'blue', text: 'จัดการ', onclick: function () { manage(j); } })));
+    h('td', {}, h('button', { class: 'blue', text: 'จัดการ', onclick: function () { manage(j); } }),
+      canDuty() && (!j.scored || D.me.admin) ? h('button', { class: 'del', text: 'ลบงาน', 'aria-label': 'ลบงาน ' + no, onclick: function () { deleteForm(j); } }) : null));
 }
 
 /* ---------- พิจารณาและลงนาม ---------- */
@@ -1645,6 +1738,22 @@ function attachments(no, j, box) {
         }, box, this);
       } });
     })), shown);
+}
+/* ลบคำขอทดสอบหรือขอซ้ำ ข้อมูลย้ายไปแท็บ "งานที่ลบ" ในชีต */
+function deleteForm(j) {
+  var no = j['เลขงาน'], why = inp({ maxlength: 300, placeholder: 'เหตุผลอื่น' }), close;
+  var go = function (reason) {
+    if (!reason) return say(box, 'กรุณาพิมพ์เหตุผล หรือกดปุ่มด้านบน');
+    if (!confirm('ลบงาน ' + no + ' (' + reason + ')? งานจะหายจากคิว ปฏิทิน และรายงาน')) return;
+    eachSched(function (d) { d.jobs = d.jobs.filter(function (x) { return x.no !== no; }); });
+    D.jobs.splice(D.jobs.indexOf(j), 1); if (D.evals) delete D.evals[no];
+    send('deleteJob', [SESSION, no, reason]); close(); render();
+  };
+  var box = h('div', { class: 'boxform' }, h('b', { text: j['รายละเอียด'].slice(0, 120) }), h('div', { class: 'muted', text: j['อาคาร/สถานที่'] + ' · ผู้ขอ ' + j['ชื่อผู้ขอ'] + ' · แจ้ง ' + j.created }),
+    h('div', { text: 'เลือกเหตุผลที่ลบ' }), h('div', { class: 'btns' }, ['งานทดสอบ', 'ขอซ้ำ'].map(function (t) { return h('button', { class: 'del', text: t, onclick: function () { go(t); } }); })),
+    h('div', { class: 'row' }, why, h('button', { class: 'del', text: 'ลบด้วยเหตุผลนี้', onclick: function () { go(why.value.trim()); } })),
+    h('div', { class: 'muted', text: 'ไม่มีอีเมลแจ้งผู้ขอ ข้อมูลเดิมเก็บไว้ในแท็บ "งานที่ลบ" ของชีต' }));
+  close = popup('ลบงาน ' + no, box);
 }
 function manageNo(no) { var j = D.jobs.filter(function (x) { return x['เลขงาน'] === no; })[0]; if (j) manage(j); }
 function manage(j) {
@@ -1764,7 +1873,7 @@ VIEWS.duty = function (box) {
       editing ? h('button', { text: 'เลิกแก้ไข', onclick: function () { state.dutyForm = null; render(); } }) : null)
   ].forEach(function (el) { [].concat(el).forEach(function (x) { if (x) card.appendChild(x); }); });
   paintWho();
-  var od = overdueCard(); if (od) box.appendChild(od);
+  var od = followCard(); if (od) box.appendChild(od);
   box.appendChild(card);
 
   var names = function (x) { return D.team.filter(function (m) { return x.ids.indexOf(m.id) >= 0; }).map(label).join(', '); };
@@ -1923,7 +2032,7 @@ VIEWS.stats = function (box) {
     s.work ? [h('h2', { text: 'เวลาปฏิบัติงานจริงเฉลี่ยต่องาน' }),
       s.workJobs ? [['ทุกประเภท', s.workJobs, s.workMins]].concat(s.work.map(function (x) { return [TYPES_SHORT[x[0]] || x[0], x[1], x[2]]; })).filter(function (x) { return x[1]; }).map(function (x) {
         return h('div', { class: 'item' }, h('b', { text: x[0] }), h('span', { text: minText(x[2] / x[1]) + ' (' + x[1] + ' งาน)' })); }) : h('div', { class: 'muted', text: 'ยังไม่มีงานที่เสร็จและลงเวลาครบในเดือนนี้' })] : null,
-    h('div', { class: 'muted', text: 'คิดจากเวลาที่ผู้ปฏิบัติงานหรือหัวหน้าบันทึกไว้ งานที่ไม่มีเวลาจริงใช้เวลาที่หัวหน้ากดว่าเสร็จในการหาวันเฉลี่ย' })));
+    h('div', { class: 'muted', text: 'คิดจากเวลาที่ผู้ปฏิบัติงานหรือหัวหน้าบันทึกไว้ งานที่ไม่มีเวลาจริงใช้เวลาที่ปิดงานในการหาวันเฉลี่ย' })));
 };
 /* ---------- รายงานความพึงพอใจ ---------- */
 var EV_GROUPS = ['ด้านเวลา', 'ด้านกระบวนการ ขั้นตอนการให้บริการ', 'ด้านการให้บริการของเจ้าหน้าที่', 'ด้านสิ่งอำนวยความสะดวก', 'คุณภาพการให้บริการ'], EV_WORD = { 5: 'มากที่สุด', 4: 'มาก', 3: 'ปานกลาง', 2: 'น้อย', 1: 'น้อยที่สุด' };
@@ -2402,7 +2511,7 @@ VIEWS.report = function (box) {
         return r.map(function (x) { var s = String(x); if (/^[=+\-@]/.test(s) && s !== '-') s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; }).join(',');
       }).join('\r\n');
       out.appendChild(h('div', { class: 'card' }, h('h2', { text: title }), h('div', { style: 'overflow-x:auto' }, table(HEAD, peopleRows(d))),
-        h('div', { class: 'muted', text: 'เวลาที่มีคำว่า (จริง) คือเวลาที่ผู้ปฏิบัติงานหรือหัวหน้าลงไว้ งานที่ยังไม่ลงเวลาคิดตามเวลาที่มอบหมาย · ผลงานเฉลี่ย: งานที่ทำร่วมกัน เช่น 3 คน นับคนละ 0.33 งาน · ชั่วโมงและคะแนนประเมินนับเต็มทุกคนที่ร่วมงาน · งานสั่ง/ประจำ: จำนวนครั้งและชั่วโมงนับตามตารางถึงวันนี้ ช่อง "เสร็จแล้ว" นับเฉพาะที่หัวหน้ายืนยัน' }),
+        h('div', { class: 'muted', text: 'เวลาที่มีคำว่า (จริง) คือเวลาที่ผู้ปฏิบัติงานหรือหัวหน้าลงไว้ งานที่ยังไม่ลงเวลาคิดตามเวลาที่มอบหมาย · ผลงานเฉลี่ย: งานที่ทำร่วมกัน เช่น 3 คน นับคนละ 0.33 งาน · ชั่วโมงและคะแนนประเมินนับเต็มทุกคนที่ร่วมงาน · งานสั่ง/ประจำ: จำนวนครั้งและชั่วโมงนับตามตารางถึงวันนี้ ช่อง "เสร็จแล้ว" นับเฉพาะวันที่ลงเวลาครบ' }),
         h('div', { class: 'btns' }, h('button', { class: 'blue', text: 'พิมพ์รายงาน', onclick: function () {
           var pr = document.getElementById('print'); pr.textContent = '';
           pr.appendChild(h('div', { class: 'sheet' }, h('h2', { text: title }), table(HEAD, peopleRows(d)), h('h3', { text: 'รายการงาน' }), table(HEAD2, jobRows(d))));
@@ -2437,7 +2546,7 @@ VIEWS.signature = function (box) {
 };
 VIEWS.help = function (box) {
   if (!D.me.staff) return void box.appendChild(helpCard());
-  box.appendChild(h('div', { class: 'card' }, [['1. ตั้งค่าลายเซ็น', 'เมนูโปรไฟล์ > ลายเซ็น ทำครั้งเดียวก่อนใช้งาน'], ['2. กล่องสีเหลือง', 'ใบที่รอท่านลงนาม ตามลำดับหัวหน้าแผนก แล้วหัวหน้างาน'], ['3. ตารางคิว', 'จัดลำดับ มอบหมายบุคลากร และกด "จัดการ" เพื่อบันทึกผล'], ['รายงานความพึงพอใจ', 'เมนูรายงาน > ความพึงพอใจ เลือกช่วงวันที่ ดูกราฟ และพิมพ์แบบประเมิน FM30-04 หน้า 2 ที่ผู้ขอลงนามแล้ว'], ['4. จัดซื้อ/จัดจ้าง', 'พิมพ์เสนอ ผอ. แล้วบันทึกชื่อและวันที่อนุมัติ'], ['5. งานเร่งด่วน', 'เริ่มทำก่อนลงนามได้'], ['6. งานนอกใบคำขอและงานประจำ', 'เมนูปฏิทินงาน > สั่งงาน / งานประจำ เลือกคน วัน เวลา แล้วบันทึก งานจะขึ้นปฏิทินให้ทุกคนดู'], ['วันลาของบุคลากร', 'เมนูปฏิทินงาน > บันทึกวันลา คนที่ลาจะมอบหมายงานในวันนั้นไม่ได้'], ['7. งานค้างดำเนินการ', 'งานที่เลยเวลามอบหมายจะขึ้นสีแดง กด "เสร็จแล้ว" หรือ "ทำต่อวันอื่น" พร้อมเหตุผล วันเดิมยังเก็บไว้']]
+  box.appendChild(h('div', { class: 'card' }, [['1. ตั้งค่าลายเซ็น', 'เมนูโปรไฟล์ > ลายเซ็น ทำครั้งเดียวก่อนใช้งาน'], ['2. กล่องสีเหลือง', 'ใบที่รอท่านลงนาม ตามลำดับหัวหน้าแผนก แล้วหัวหน้างาน'], ['3. ตารางคิว', 'จัดลำดับ มอบหมายบุคลากร และกด "จัดการ" เพื่อบันทึกผล'], ['รายงานความพึงพอใจ', 'เมนูรายงาน > ความพึงพอใจ เลือกช่วงวันที่ ดูกราฟ และพิมพ์แบบประเมิน FM30-04 หน้า 2 ที่ผู้ขอลงนามแล้ว'], ['4. จัดซื้อ/จัดจ้าง', 'พิมพ์เสนอ ผอ. แล้วบันทึกชื่อและวันที่อนุมัติ'], ['5. งานเร่งด่วน', 'เริ่มทำก่อนลงนามได้'], ['6. งานนอกใบคำขอและงานประจำ', 'เมนูปฏิทินงาน > สั่งงาน / งานประจำ เลือกคน วัน เวลา แล้วบันทึก งานจะขึ้นปฏิทินให้ทุกคนดู'], ['วันลาของบุคลากร', 'เมนูปฏิทินงาน > บันทึกวันลา คนที่ลาจะมอบหมายงานในวันนั้นไม่ได้'], ['7. งานเสร็จ / ยังไม่เสร็จ', 'ผู้ปฏิบัติงานลงเวลาบนปฏิทินแล้วเลือก "งานเสร็จแล้ว" ระบบปิดงานและส่งแบบประเมินให้ผู้ขอเอง ถ้าเลือก "ยังไม่เสร็จ" งานจะขึ้นที่นี่ให้กด "มอบหมายต่อ" ถ้ากดผิดให้กด "เปิดงานกลับ" ในรายละเอียดงานบนปฏิทิน']]
     .map(function (x) { return h('div', { class: 'item' }, h('b', { text: x[0] }), h('span', { text: x[1] })); })));
 };
 
