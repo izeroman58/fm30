@@ -2853,6 +2853,8 @@ function showPapers(box, forms, part) {
 }
 function partButtons(now, pick) { return h('div', { class: 'btns', role: 'group', 'aria-label': 'เลือกหน้า' }, PARTS.map(function (x) { return h('button', { type: 'button', class: x[0] === now ? 'on' : '', 'aria-pressed': String(x[0] === now), text: x[1], onclick: function () { pick(x[0]); } }); })); }
 function printPapers(name, forms, part, btn) { evPrint(name, btn, function (p) { forms.forEach(function (v) { formPages(p, v, part); }); }); }
+/* ตัวอักษรของใบต้องพร้อมก่อนวัดขนาด ไม่เช่นนั้นข้อความล้นช่อง */
+function withFonts(fn) { (document.fonts && document.fonts.load ? Promise.all([document.fonts.load('400 14px Sarabun', 'กA1'), document.fonts.load('700 14px Sarabun', 'กA1')]).catch(function () {}) : Promise.resolve()).then(fn); }
 function viewForm(no, back) {
   if (!queue.length) delete FORMS[no]; // ผู้ขออาจเพิ่งประเมิน ต้องได้ใบล่าสุด
   withForm(no, function (v) {
@@ -2863,7 +2865,7 @@ function viewForm(no, back) {
         back ? h('button', { text: '← กลับรายละเอียดงาน', onclick: back }) : null, v.scored || part === '1' ? null : h('div', { class: 'muted', text: 'ผู้ขอยังไม่ประเมิน หน้า 2 จึงยังว่าง' })].forEach(function (x) { if (x) bar.appendChild(x); });
       papers.textContent = ''; showPapers(papers, [v], part);
     };
-    popup('ใบ FM30-04 · ' + no, [bar, papers], 'paper'); draw();
+    popup('ใบ FM30-04 · ' + no, [bar, papers], 'paper'); withFonts(draw);
   });
 }
 /* หลายใบ: โหลดทีละ 5 งาน แสดงไปเรื่อย ๆ ปิดหน้าต่าง = หยุดโหลด */
@@ -2872,7 +2874,7 @@ function viewForms(rows, part, name) {
   var print = h('button', { class: 'blue', disabled: true, text: 'พิมพ์ / บันทึก PDF', onclick: function () { printPapers(name, forms, part, this); } });
   withLogo(function () {
     popup('ใบ FM30-04 · ' + all + ' งาน', [h('div', { class: 'bar' }, print, note), papers], 'paper');
-    (function next() {
+    withFonts(function next() {
       if (!papers.isConnected) return;
       if (!nos.length) { print.disabled = !forms.length; note.textContent = PARTS.filter(function (x) { return x[0] === part; })[0][1] + ' · ' + forms.length + ' งาน' + (rows.length > MAX ? ' (แสดง ' + MAX + ' งานแรกจาก ' + rows.length + ' งาน กรุณาลดช่วงวันที่เพื่อดูที่เหลือ)' : ''); return; }
       note.textContent = 'กำลังโหลดใบ ' + forms.length + ' / ' + all + ' งาน…';
@@ -2887,7 +2889,7 @@ function viewForms(rows, part, name) {
         if (text.indexOf('SESSION:') === 0) return expire(text);
         note.textContent = 'โหลดไม่สำเร็จ: ' + text + ' '; note.appendChild(h('button', { text: 'ลองใหม่', onclick: next }));
       });
-    })();
+    });
   }, null);
 }
 VIEWS.forms = function (box) {
