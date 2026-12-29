@@ -83,6 +83,8 @@ table.month td.today{background:#fff3cd}table.month td.other>.daynum{opacity:.35
 button.daynum{display:block;margin-left:auto;min-height:0;padding:1px 4px;border:0;background:transparent;font-size:12px;font-weight:600;color:#2547c9;white-space:nowrap}
 button.ev{display:block;width:100%;min-height:0;border:0;text-align:left;font-weight:400;color:#fff;line-height:1.5;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:transform .15s,box-shadow .15s}
 button.ev b{display:inline}
+.evb{display:inline-block;min-width:1.5em;padding:0 .2em;margin-right:3px;border-radius:5px;background:#fff;color:#b4500a;text-align:center;font-weight:700;line-height:1.35}.evb.y{background:#ffd400;color:#14204a}
+.evlink{border:1px solid #c9d2ee;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px}
 @media (hover:hover){button.ev:hover{transform:scale(1.07);box-shadow:0 5px 14px rgba(20,32,74,.35);position:relative;z-index:5}}
 @media (prefers-reduced-motion:reduce){button.ev{transition:none}}
 @media (max-width:760px){button.ev{font-size:10px;padding:2px 3px;text-overflow:clip}.wide-only{display:none}table.month th{font-size:11px}}
@@ -197,7 +199,7 @@ var BOOT = (function () {
   var q = new URLSearchParams(location.search), page = q.get('page'), form = {"types":["งานซ่อมบำรุงไฟฟ้า","งานซ่อมบำรุงประปา","งานซ่อมแซมครุภัณฑ์","งานซ่อมแซมอาคาร","งานขนย้ายวัสดุและจัดสถานที่","อื่น ๆ"],"places":[],"evalItems":[["1.1","การให้บริการเป็นไปตามระยะเวลาที่กำหนด"],["1.2","มีความตรงเวลาตามที่นัดหมาย"],["2.1","ปฏิบัติงานอย่างมีระบบ มีขั้นตอน"],["2.2","ขั้นตอนการให้บริการสะดวก รวดเร็ว ทันต่อการดำเนินงาน"],["2.3","สามารถติดต่อประสานงานโดยไม่มีอุปสรรค"],["2.4","มีการรับฟังความคิดเห็นและข้อเสนอแนะจากผู้ขอใช้บริการ"],["3.1","ให้บริการด้วยความสุภาพ เป็นมิตร"],["3.2","ดูแลเอาใจใส่ กระตือรือร้น เต็มใจให้บริการ"],["3.3","มีความซื่อสัตย์สุจริตในการปฏิบัติหน้าที่ เช่น ไม่รับค่าตอบแทน,อามิสสินจ้าง"],["4.1","สภาพห้องที่มาติดต่อเอื้ออำนวยต่อการให้บริการ"],["4.2","วัสดุอุปกรณ์เครื่องมือในการให้บริการมีความพร้อมเหมาะสมกับงาน"],["4.3","เอกสารและฟอร์มข้อมูลมีความชัดเจน เหมาะสม"],["5.1","การให้บริการแบบมืออาชีพและมีทักษะ"],["5.2","การให้บริการไม่มีข้อบกพร่องหรือต้องแก้ไข"],["5.3","การให้บริการคำแนะนำและช่วยแก้ไขอุปสรรค"]],"layouts":[]};
   try { form = JSON.parse(localStorage.getItem('fm30p:form')) || form; } catch (e) { }
   page = ['staff', 'calendar', 'track'].indexOf(page) >= 0 ? page : 'request';
-  return { page: page, k: '', job: page === 'track' ? q.get('job') || '' : '', api: 'https://script.google.com/macros/s/AKfycbxBAtG_1QZSNHs6jtt6tgZVNoAvfEI-WBCWpTHKGLR7mNLbZrJbdwBOq4_32KX2mEaC/exec', home: './', version: '3.7', sso: '', ssoError: '', form: form };
+  return { page: page, k: '', job: page === 'track' ? q.get('job') || '' : '', api: 'https://script.google.com/macros/s/AKfycbxBAtG_1QZSNHs6jtt6tgZVNoAvfEI-WBCWpTHKGLR7mNLbZrJbdwBOq4_32KX2mEaC/exec', home: './', version: '3.8', sso: '', ssoError: '', form: form };
 })();
 var app = document.getElementById('app');
 var LOGO = '';
@@ -846,6 +848,46 @@ function nextWorkDay() { var d = addDays(todayStr(), 1); while (utc(d).getUTCDay
 function stateText(j) { return j.late ? 'ค้างดำเนินการ' : j.carried ? 'ยังไม่เสร็จ · ทำต่อวันที่ ' + thDate(j.carried) : j.done ? 'เสร็จแล้ว' : ''; }
 function jobMark(j) { return j.late ? '⚠' : j.done ? '✓' : j.carried ? '↪' : ''; }
 function jobBg(j) { return j.late ? '#c4001d' : j.carried ? '#6b7080' : color(j.type); }
+/* สถานะการประเมินของผู้ขอ */
+var EV_TEXT = { done: 'ประเมินแล้ว', wait: 'ยังไม่ประเมิน' };
+function evMark(j) { return EV_TEXT[j.ev] && !j.carried ? h('span', { class: 'evb' + (j.ev === 'done' ? ' y' : ''), role: 'img', 'aria-label': EV_TEXT[j.ev], text: j.ev === 'done' ? '★' : '☆' }) : null; }
+function copyText(input, done) {
+  var old = function () { input.focus(); input.select(); var ok = false; try { ok = document.execCommand('copy'); } catch (e) { } done(ok); };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(input.value).then(function () { done(true); }, old); else old();
+}
+/* ลิงก์ประเมินให้คัดลอกส่งผู้ขอเอง เมื่ออีเมลไม่ถึงหรือผู้ขอไม่ได้อ่าน */
+function evalBlock(j) {
+  if (!EV_TEXT[j.ev] || j.carried) return null;
+  var line = h('div', { class: 'item' }, h('b', { text: 'การประเมิน' }), h('span', {}, evMark(j), ' ' + EV_TEXT[j.ev]));
+  if (j.ev !== 'wait' || !(SESSION && D && D.me && (D.me.staff || D.me.buyer))) return line;
+  var box = h('div', { class: 'evlink' }), t0 = Date.now();
+  var draw = function () {
+    var k = (D && D.evals || {})[j.no];
+    if (!k) return false;
+    var url = D.evalBase + '?page=eval&job=' + encodeURIComponent(j.no) + '&k=' + encodeURIComponent(k), link = inp({ readonly: true, value: url, 'aria-label': 'ลิงก์ประเมิน', onclick: function () { this.select(); } });
+    var btn = h('button', { class: 'blue', text: 'คัดลอกลิงก์ประเมิน', onclick: function () {
+      copyText(link, function (ok) {
+        btn.textContent = ok ? '✓ คัดลอกแล้ว นำไปวางส่งผู้ขอได้เลย' : 'คัดลอกไม่ได้ กรุณากดค้างที่ลิงก์แล้วคัดลอก';
+        setTimeout(function () { btn.textContent = 'คัดลอกลิงก์ประเมิน'; }, 3000);
+      });
+    } });
+    box.textContent = '';
+    [h('b', { text: 'ส่งลิงก์ให้ผู้ขอประเมิน' }), h('div', { class: 'muted', text: 'ใช้เมื่ออีเมลไม่ถึงหรือผู้ขอไม่ได้อ่าน ส่งให้เฉพาะผู้ขอของงานนี้' }), link,
+      h('div', { class: 'btns' }, btn, navigator.share ? h('button', { text: 'ส่งต่อ…', onclick: function () { navigator.share({ text: 'กรุณาประเมินความพึงพอใจงาน ' + j.no, url: url }).catch(function () { }); } }) : null)
+    ].forEach(function (e) { box.appendChild(e); });
+    return true;
+  };
+  if (!draw()) {
+    var note = h('div', { class: 'muted', role: 'status', text: 'กำลังออกลิงก์ประเมิน…' }); box.appendChild(note);
+    refresh(true);
+    var timer = setInterval(function () {
+      if (Date.now() - t0 > 1000 && !box.isConnected || draw()) return clearInterval(timer);
+      if (!queue.length && lastSync > t0) { note.textContent = 'ไม่มีลิงก์ที่รอประเมินแล้ว ผู้ขออาจประเมินไปแล้ว กรุณาเปิดปฏิทินใหม่'; clearInterval(timer); }
+      else if (Date.now() - t0 > 12000) note.textContent = 'ยังเชื่อมต่อระบบไม่ได้ ลิงก์จะขึ้นเองเมื่อบันทึกข้อมูลเสร็จ';
+    }, 400);
+  }
+  return [line, box];
+}
 function stateLine(j) { var t = stateText(j); return t ? h('div', { class: 'state' + (j.late ? ' late' : ''), text: t }) : null; }
 function redraw() { if (screen === 'list') return render(); var box = document.querySelector('[data-cal]'); if (box) calendarBlock(box); }
 function historyList(list) {
@@ -980,7 +1022,7 @@ function showJob(j, d) {
   var full = SESSION && D && D.me.staff ? job(j.no) : null, close, holder = h('div', {});
   close = popup((TYPES_SHORT[j.type] || j.type) + ' · ' + j.no, [
     h('div', { class: 'ev', style: 'background:' + color(j.type), text: thDate(j.day) + ' · ' + timeText(j) }),
-    kv('สถานที่', j.place), kv('ชั้น / ห้อง', (j.floor || '-') + ' / ' + (j.room || '-')), kv('สถานะ', j.status), stateLine(j),
+    kv('สถานที่', j.place), kv('ชั้น / ห้อง', (j.floor || '-') + ' / ' + (j.room || '-')), kv('สถานะ', j.status), stateLine(j), evalBlock(j),
     h('h2', { text: 'บุคลากรที่ปฏิบัติงาน (' + people.length + ' คน)' }),
     people.map(function (m, i) { return person(m, i, j.day, d); }),
     full && !j.done && !j.carried && j.day <= todayStr() ? [h('div', { class: 'btns' },
@@ -993,8 +1035,8 @@ function showJob(j, d) {
 }
 function jobChip(j, d) {
   var names = d.team.filter(function (m) { return j.ids.indexOf(m.id) >= 0; }).map(function (m) { var v = leaveOn(m.id, j.day, d); return m.name + (v ? ' (' + (v.type || 'ลา') + ')' : ''); }).join(', ');
-  return h('button', { type: 'button', class: 'ev' + (j.late ? ' late' : '') + (j.done ? ' done' : ''), style: 'background:' + jobBg(j), title: (stateText(j) ? stateText(j) + ' · ' : '') + timeText(j) + ' · ' + names, onclick: function () { showJob(j, d); } },
-    h('b', {}, jobMark(j), j.late ? h('span', { class: 'wide-only', text: ' ค้าง ' }) : '', j.start || '—'), h('span', { class: 'wide-only', text: j.end ? '–' + j.end : '' }), ' ' + (j.duty ? j.title + (j.place ? ' · ' + j.place : '') : (TYPES_SHORT[j.type] || j.type) + ' · ' + j.place));
+  return h('button', { type: 'button', class: 'ev' + (j.late ? ' late' : '') + (j.done ? ' done' : ''), style: 'background:' + jobBg(j), title: (stateText(j) ? stateText(j) + ' · ' : '') + (EV_TEXT[j.ev] && !j.carried ? EV_TEXT[j.ev] + ' · ' : '') + timeText(j) + ' · ' + names, onclick: function () { showJob(j, d); } },
+    evMark(j), h('b', {}, jobMark(j), j.late ? h('span', { class: 'wide-only', text: ' ค้าง ' }) : '', j.start || '—'), h('span', { class: 'wide-only', text: j.end ? '–' + j.end : '' }), ' ' + (j.duty ? j.title + (j.place ? ' · ' + j.place : '') : (TYPES_SHORT[j.type] || j.type) + ' · ' + j.place));
 }
 /* ป้ายวันลาในช่องวัน */
 function awayOn(day, d) { return CAL.show === 'jobs' ? [] : d.team.filter(function (m) { return (!CAL.who || m.id === CAL.who) && leaveOn(m.id, day, d); }).map(function (m) { return { m: m, type: leaveOn(m.id, day, d).type || 'ลา' }; }); }
@@ -1070,7 +1112,7 @@ function calendarBlock(box) {
     box.appendChild(h('div', { class: 'btns' }, [['', 'งานและวันลา'], ['jobs', 'เฉพาะงาน'], ['leave', 'เฉพาะวันลา']].map(function (x) {
       return h('button', { class: (CAL.show || '') === x[0] ? 'on' : '', 'aria-pressed': String((CAL.show || '') === x[0]), text: x[1], onclick: function () { go({ show: x[0] }); } });
     })));
-    box.appendChild(h('div', { class: 'legend' }, Object.keys(TYPES_SHORT).concat(Object.keys(DUTY_COLORS)).map(function (t) { return h('span', {}, h('i', { style: 'background:' + color(t) }), TYPES_SHORT[t] || t); }), h('span', {}, h('i', { style: 'background:#c4001d' }), '⚠ ค้างดำเนินการ'), h('span', { text: '✓ เสร็จแล้ว' }), h('span', { text: '↪ ทำต่อวันอื่น' }), h('span', {}, h('i', { style: 'background:#fdeaea;border:1px solid #e3a5a5' }), 'ลา')));
+    box.appendChild(h('div', { class: 'legend' }, Object.keys(TYPES_SHORT).concat(Object.keys(DUTY_COLORS)).map(function (t) { return h('span', {}, h('i', { style: 'background:' + color(t) }), TYPES_SHORT[t] || t); }), h('span', {}, h('i', { style: 'background:#c4001d' }), '⚠ ค้างดำเนินการ'), h('span', { text: '✓ เสร็จแล้ว' }), h('span', { text: '↪ ทำต่อวันอื่น' }), h('span', {}, evMark({ ev: 'done' }), EV_TEXT.done), h('span', {}, evMark({ ev: 'wait' }), EV_TEXT.wait), h('span', {}, h('i', { style: 'background:#fdeaea;border:1px solid #e3a5a5' }), 'ลา')));
     var jobs = d.jobs.filter(function (j) { return CAL.show !== 'leave' && (!CAL.who || j.ids.indexOf(CAL.who) >= 0); });
     var on = function (day) { return jobs.filter(function (j) { return j.day === day; }).sort(byTime); };
     if (mode === 'month') {
@@ -1288,7 +1330,8 @@ function syncJob(no, carried) {
       j.carried = carried; j.late = false; return true;
     });
     if (st === 'ยกเลิก' || !x.workDay || !ids || d.days.indexOf(x.workDay) < 0) return;
-    d.jobs.push({ no: no, day: x.workDay, ids: ids.split(','), start: x.start, end: x.end, type: x['ประเภทงาน'], status: st, place: x['อาคาร/สถานที่'], floor: x['ชั้น'], room: x['ห้อง'], done: st === 'รอตรวจรับ' || st === 'ปิดงาน', late: !!x.overdue });
+    d.jobs.push({ no: no, day: x.workDay, ids: ids.split(','), start: x.start, end: x.end, type: x['ประเภทงาน'], status: st, place: x['อาคาร/สถานที่'], floor: x['ชั้น'], room: x['ห้อง'], done: st === 'รอตรวจรับ' || st === 'ปิดงาน', late: !!x.overdue,
+      ev: st === 'รอตรวจรับ' || (st === 'ปิดงาน' && !x.scored) ? 'wait' : st === 'ปิดงาน' ? 'done' : '' });
   });
 }
 function dutyOn(x, day) {
