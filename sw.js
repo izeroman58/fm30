@@ -1,7 +1,7 @@
 // เก็บตัวหน้าเว็บไว้ในเครื่อง เปิดได้ทันที แล้วตรวจเวอร์ชันใหม่เบื้องหลัง (ไม่เก็บข้อมูลงานที่นี่)
 var C = 'fm30-page-1', ROOT = new URL('./', self.location).href;
 self.addEventListener('install', function (e) {
-  e.waitUntil(caches.open(C).then(function (c) { return c.addAll([ROOT, ROOT + 'logo.png'].map(function (u) { return new Request(u, { cache: 'no-cache' }); })); }).then(function () { return self.skipWaiting(); }));
+  e.waitUntil(caches.open(C).then(function (c) { return c.addAll([ROOT, ROOT + 'logo.png', ROOT + 'seal.png'].map(function (u) { return new Request(u, { cache: 'no-cache' }); })); }).then(function () { return self.skipWaiting(); }));
 });
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (all) { return Promise.all(all.filter(function (k) { return k.indexOf('fm30-page-') === 0 && k !== C; }).map(function (k) { return caches.delete(k); })); }).then(function () { return self.clients.claim(); }));
@@ -32,7 +32,7 @@ self.addEventListener('fetch', function (e) {
         return hit;
       });
     }));
-  } else if (u.href === ROOT + 'logo.png' || /^fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)) {
+  } else if (u.href === ROOT + 'logo.png' || u.href === ROOT + 'seal.png' || /^fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)) {
     e.respondWith(caches.open(C).then(function (c) {
       return c.match(q).then(function (hit) { return hit || fetch(q).then(function (r) { if (r.ok) c.put(q, r.clone()); return r; }); });
     }));

@@ -85,10 +85,11 @@ button.ev b{display:inline}
 @media (prefers-reduced-motion:reduce){button.ev{transition:none}}
 @media (max-width:760px){button.ev{font-size:10px;padding:2px 3px;text-overflow:clip}.wide-only{display:none}table.month th{font-size:11px}}
 .over{position:fixed;inset:0;z-index:60;background:rgba(10,18,48,.55);display:flex;align-items:center;justify-content:center;padding:16px}
-.sheetbox{width:100%;max-width:640px;height:100%;max-height:100%;background:#fff;border-radius:14px;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.35)}
-.boxhead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid #e3e8f6}.boxhead h2{margin:0}
+.sheetbox{width:100%;max-width:640px;max-height:100%;background:#fff;border-radius:14px;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.boxhead{flex:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid #e3e8f6}.boxhead h2{margin:0}
 button.x{min-width:44px;min-height:44px;padding:0}.boxbody{overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}.boxbody button.ev{white-space:normal;font-size:13px}.boxbody .wide-only{display:inline}
-@media (max-width:760px){.over{padding:8px 6px}.sheetbox{height:auto}}
+@media (max-width:760px){.over{padding:8px 6px}}
+.titled{display:flex;align-items:center;gap:10px;min-width:0}.titled img{width:auto;height:50px;flex:none}.titled h2{min-width:0;overflow-wrap:anywhere}
 .btns.wd button{min-width:74px}
 .ev.late{box-shadow:inset 0 0 0 2px #ffd400}.ev.done{opacity:.72}.state{font-weight:600;color:#157f3c}.state.late{color:#c4001d}
 .card.overdue{border:2px solid #c4001d}.boxform{display:flex;flex-direction:column;gap:10px}
@@ -706,7 +707,7 @@ function pageTrack() {
   btn.onclick = function () {
     out.textContent = ''; var m = card.querySelector('.msg'); if (m) m.remove();
     call('trackJob', [no.value], function (j) {
-      out.appendChild(h('div', { class: 'card' }, h('h2', { text: j.job + ' : ' + j.status }), h('div', { text: j.type + ' | ' + j.place }),
+      out.appendChild(h('div', { class: 'card' }, titled(j.job + ' : ' + j.status), h('div', { text: j.type + ' | ' + j.place }),
         h('div', { text: 'แจ้งเมื่อ ' + j.created + (j.scheduled ? ' | วันปฏิบัติงาน ' + j.scheduled : '') + (j.done ? ' | เสร็จ ' + j.done : '') }),
         j.reason ? h('div', { class: 'msg', text: 'ส่งกลับเพราะ: ' + j.reason }) : null,
         j.status === 'รอตรวจรับ' ? evalGate(j.job) : null));
@@ -756,6 +757,12 @@ function color(type) { return DUTY_COLORS[type] || COLORS[Math.max(0, Object.key
 function byTime(a, b) { return (a.start || '99') < (b.start || '99') ? -1 : 1; }
 function timeText(j) { return j.start && j.end ? j.start + '–' + j.end + ' น.' : 'ไม่ระบุเวลา'; }
 
+/* หัวเรื่องรายละเอียดพร้อมตรามหาวิทยาลัย */
+function titled(text) {
+  var m = h('img', { src: BOOT.home.replace(/[^\/]*$/, '') + 'seal.png', alt: 'ตรามหาวิทยาลัย', width: 28, height: 50 });
+  m.onerror = function () { m.remove(); };
+  return h('div', { class: 'titled' }, m, h('h2', { text: text }));
+}
 /* หน้าต่างรายละเอียดลอยกลางจอ ปิดด้วย X แตะพื้นหลัง หรือปุ่ม Esc */
 function popup(title, children) {
   var old = document.querySelector('.over'); if (old) old.remove();
@@ -765,7 +772,7 @@ function popup(title, children) {
   var x = h('button', { class: 'x', 'aria-label': 'ปิดหน้าต่าง', text: '✕', onclick: close });
   var over = h('div', { class: 'over', onclick: function (e) { if (e.target === over) close(); } },
     h('div', { class: 'sheetbox', role: 'dialog', 'aria-modal': 'true', 'aria-label': title },
-      h('div', { class: 'boxhead' }, h('h2', { text: title }), x), h('div', { class: 'boxbody' }, children)));
+      h('div', { class: 'boxhead' }, titled(title), x), h('div', { class: 'boxbody' }, children)));
   document.addEventListener('keydown', key);
   app.appendChild(over); x.focus();
   return close;
@@ -903,7 +910,7 @@ function showDuty(j, d) {
     stateLine(j),
     x && j.carried && x.moved && x.moved[j.day] ? kv('เหตุผล', x.moved[j.day].reason) : null,
     h('h2', { text: 'บุคลากรที่ปฏิบัติงาน (' + people.length + ' คน)' }),
-    people.map(function (m) { return h('div', { class: 'item' }, h('span', { text: m.name })); }),
+    people.map(function (m, i) { return h('div', { class: 'item' }, h('span', { text: (i + 1) + '. ' + m.name })); }),
     x && !j.done && !j.carried && j.day <= todayStr() ? h('div', { class: 'btns' },
       h('button', { class: 'green', text: '✓ เสร็จแล้ว', onclick: function () {
         close(); confirmDuty([{ id: x.id, day: j.day }], true); redraw();
@@ -934,7 +941,7 @@ function showJob(j, d) {
     h('div', { class: 'ev', style: 'background:' + color(j.type), text: thDate(j.day) + ' · ' + timeText(j) }),
     kv('สถานที่', j.place), kv('ชั้น / ห้อง', (j.floor || '-') + ' / ' + (j.room || '-')), kv('สถานะ', j.status), stateLine(j),
     h('h2', { text: 'บุคลากรที่ปฏิบัติงาน (' + people.length + ' คน)' }),
-    people.map(function (m) { return h('div', { class: 'item' }, h('span', { text: m.name })); }),
+    people.map(function (m, i) { return h('div', { class: 'item' }, h('span', { text: (i + 1) + '. ' + m.name })); }),
     full && !j.done && !j.carried && j.day <= todayStr() ? [h('div', { class: 'btns' },
       h('button', { class: 'green', text: '✓ เสร็จแล้ว', onclick: function () { finishJobNow(j.no, holder, this, close); } }),
       D.me.manage ? h('button', { text: 'ทำต่อวันอื่น', onclick: function () { carryJobForm(j.no, j.start, j.end); } }) : null), holder] : null,
@@ -1488,7 +1495,7 @@ function manage(j) {
         saveJob(no, o); load(); window.scrollTo(0, 0);
       }, card);
     } }));
-  first = read(); page([h('h2', { text: no }), card]);
+  first = read(); page([titled(no), card]);
 }
 
 VIEWS.calendar = function (box) {
